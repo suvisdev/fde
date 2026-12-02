@@ -3,6 +3,7 @@
 > 자동으로 읽히지 않는다. 필요할 때만 연다. **작업이 끝날 때 맨 위에 추가한다** (최신이 위).
 
 ## 2026-12-02
+- 깃허브 연결: suvisdev/fde(공개)에 첫 푸시 (689개 파일). .gitignore·README·.env.example·requirements.txt 추가, 키·대회 원본·개인정보 든 bug_triage 데이터는 제외.
 - rag/best: 요약서 좁은 규칙 훑기 (허용폭 0.01~1.0). 0.03에서 dev 0.946 / holdout 0.964 / stress 0.891 (b3 대비 순 +2문항), 넓히면 dev·holdout 손해.
 - rag/best: b3 제출 → 리더보드 MRR 0.9317 / H@1 0.892 / H@5 0.984 (09:28, 최고. r68 0.9213).
 - rag/best: train_reranker.py에 중간 저장·이어하기(ckpt.pt, ft_part)와 --freeze-emb 추가, 짧은 시험으로 저장→이어하기 확인.

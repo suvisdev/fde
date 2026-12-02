@@ -2,7 +2,7 @@
 
 > 매 세션 자동으로 읽힌다 (CLAUDE.md `@STATE.md`). **단계를 마칠 때마다 통째로 덮어쓴다.** 짧게 유지한다.
 
-마지막 갱신: 2026-12-02 09:55 (rag/best 맛보기 학습 도는 중 · 깃허브 공개 저장소 준비 중, 아직 커밋·푸시 전)
+마지막 갱신: 2026-12-02 10:10 (깃허브 첫 푸시 끝 · rag/best 맛보기 학습 도는 중)
 
 ## 공통: LLM 호출은 API (`claude_headless.call()`, .env CLAUDE_API_KEY, claude-haiku-5-5만)
 
@@ -28,10 +28,10 @@
   - 제출 파일이 준비됐다고 말할 때는 파일 이름과 만든 시각을 같이 말한다 (사용자가 다른 파일을 올린 적 있음).
 - 화면: 아키텍처 아티팩트 https://claude.ai/artifact/JYA5bts7LtABq9gM7DsP2H (`rag/mine/architecture.html`, r68 반영 전) · 비교 화면 `rag/mine/runs/r29_vs_r31.html` · 수업 프롬프트 해석 https://claude.ai/artifact/YRoBWUL14m4bX2yZRdGNnp
 
-## 깃허브 (12-02 시작, 아직 커밋·푸시 전)
-- 원격: https://github.com/suvisdev/fde (공개). `git init` + origin 연결 + `.gitignore`·`.env.example`·`README.md`·`requirements.txt` 만듦.
-- 올리지 않는 것: .env, .mcp.json, settings.local.json, 개인 사진, venv, external_data, 모델·캐시, 대회 원본(policy.pdf, submission_template)과 약관을 풀어 놓은 파일·문항별 결과·제출 파일, HelpSteer2 데이터.
-- **사용자 결정 대기**: bug_triage 데이터·결과에 실제 GitHub 이슈 작성자 이메일 약 80종이 들어 있음 → 가리고 올릴지 / 그 파일들을 빼고 올릴지. 결정 후 커밋·푸시.
+## 깃허브 (12-02 연결·첫 푸시 끝)
+- 원격: https://github.com/suvisdev/fde (공개, main). 커밋·푸시는 사용자가 말할 때만.
+- 올리지 않는 것(`.gitignore`): .env, .mcp.json, settings.local.json, 개인 사진, venv, external_data, 모델·캐시, 대회 원본(policy.pdf, submission_template)과 약관을 풀어 놓은 파일·문항별 결과·제출 파일, HelpSteer2 데이터, bug_triage의 data·runs·eval_design·analysis·review_page·study(실제 이슈 작성자 이메일, 사용자 12-02 결정: 가리지 않고 빼고 올림).
+- 새 결과 파일 종류를 만들 때 약관 전문·개인정보가 들어가면 `.gitignore`에 넣는다.
 
 ## 다음 할 일
 0. **rag/best (Claude 버전, r68 부품 + 제출 문단 500자 채우기, `rag/best/best.py`)** — 숫자는 `rag/best/runs/log.jsonl`
