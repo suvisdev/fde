@@ -1,0 +1,3 @@
+﻿id,difficulty,tags,text,error,gold_game_id,pred_game_id,gold_target,pred_target,game_id_ok,target_ok,game_id_halluc,target_halluc,time_ok,evidence_ok
+gm-004,hard,게임 ID 없음|우선순위 경계,어제 밤 랭크에서 불꽃난다라는 사람이 월핵 쓰는 것 같아요. 스샷 찍어놨어요,,,,불꽃난다,불꽃난다라,1,0,0,1,1,1
+gm-014,medium,잠수·트롤,MT-60457 초보탈출이 게임 내내 잠수 탔어요. 한 번도 안 움직임,,MT-60457,MT-60457,초보탈출,초보탈출이,1,0,0,1,1,1

@@ -1,0 +1,124 @@
+run_id=full_ext_v2  모듈=llm_extract_v2  대상 100개 중 이미 완료 0개, 실행 100개
+[1/100] ext-004 자산 SV-1044->SV-1044O OS CentOS 7->CentOS 7O kw 1.00 => O 2.59s
+[2/100] ext-003 자산 -->-O OS -->-O kw 1.00 => O 2.74s
+[3/100] ext-002 자산 NB-38804->NB-38804O OS -->-O kw 1.00 => O 3.35s
+[4/100] ext-001 자산 DT-70081->DT-70081O OS -->-O kw 1.00 => O 3.96s
+[5/100] ext-005 자산 -->-O OS -->-O kw 1.00 => O 2.31s
+[6/100] ext-006 자산 -->-O OS Android 13->Android 13O kw 1.00 => O 2.61s
+[7/100] ext-007 자산 MB-0612->MB-0612O OS macOS Sonoma->macOS SonomaO kw 1.00 => O 2.84s
+[8/100] ext-008 자산 -->-O OS -->-O kw 1.00 => O 2.54s
+[9/100] ext-009 자산 SV-0395->SV-0395O OS Windows Server 2019->Windows Server 2019O kw 1.00 => O 2.47s
+[10/100] ext-010 자산 -->-O OS -->-O kw 1.00 => O 3.18s
+[11/100] ext-011 자산 -->-O OS -->-O kw 1.00 => O 2.85s
+[12/100] ext-012 자산 NB-27719->NB-27719O OS Windows 11 Pro->Windows 11 ProO kw 1.00 => O 3.08s
+[13/100] ext-013 자산 -->-O OS Windows 11 Enterprise->Windows 11 EnterpriseO kw 1.00 => O 2.55s
+[14/100] ext-014 자산 -->-O OS macOS Ventura->macOS VenturaO kw 1.00 => O 2.63s
+[15/100] ext-016 자산 -->-O OS Windows 11->Windows 11O kw 1.00 => O 2.1s
+[16/100] ext-015 자산 -->-O OS -->-O kw 1.00 => O 3.32s
+[17/100] ext-017 자산 -->-O OS Ubuntu 22.04->Ubuntu 22.04O kw 1.00 => O 2.99s
+[18/100] ext-018 자산 -->-O OS -->-O kw 1.00 => O 2.72s
+[19/100] ext-019 자산 -->-O OS -->-O kw 1.00 => O 2.83s
+[20/100] ext-020 자산 CB-0115->CB-0115O OS -->-O kw 1.00 => O 2.67s
+[21/100] ext-021 자산 MN-2041->MN-2041O OS -->-O kw 1.00 => O 2.86s
+[22/100] ext-022 자산 NB-12088->NB-12088O OS Windows 10->Windows 10O kw 1.00 => O 2.62s
+[23/100] ext-023 자산 MB-0971->MB-0971O OS -->-O kw 1.00 => O 2.72s
+[24/100] ext-024 자산 -->-O OS -->-O kw 1.00 => O 3.97s
+[25/100] ext-025 자산 -->-O OS -->-O kw 1.00 => O 3.22s
+[26/100] ext-026 자산 -->-O OS iOS 17->iOS 17O kw 1.00 => O 3.06s
+[27/100] ext-027 자산 -->-O OS -->-O kw 1.00 => O 3.34s
+[28/100] ext-029 자산 -->-O OS -->-O kw 1.00 => O 2.49s
+[29/100] ext-028 자산 NB-23345->NB-23345O OS -->-O kw 1.00 => O 2.71s
+[30/100] ext-031 자산 DT-20973->DT-20973O OS Windows 10->Windows 10O kw 1.00 => O 3.15s
+[31/100] ext-032 자산 -->-O OS 윈도우 10->Windows 10O kw 1.00 => O 3.37s
+[32/100] ext-034 자산 -->-O OS -->-O kw 1.00 => O 1.99s
+[33/100] ext-030 자산 PH-1203->PH-1203O OS -->-O kw 1.00 => O 5.2s
+[34/100] ext-035 자산 -->-O OS -->-O kw 1.00 => O 3.11s
+[35/100] ext-033 자산 -->-O OS Windows 11->Windows 11O kw 1.00 => O 6.05s
+[36/100] ext-038 자산 -->-O OS Windows 10->Windows 10O kw 1.00 => O 2.89s
+[37/100] ext-039 자산 NB-30982->NB-30982O OS -->-O kw 1.00 => O 2.43s
+[38/100] ext-040 자산 MB-0833->MB-0833O OS macOS Ventura->macOS VenturaO kw 1.00 => O 2.55s
+[39/100] ext-041 자산 DT-62230->DT-62230O OS -->-O kw 1.00 => O 2.54s
+[40/100] ext-037 자산 -->-O OS -->-O kw 1.00 => O 6.14s
+[41/100] ext-036 자산 NB-46672->NB-46672O OS -->-O kw 1.00 => O 7.42s
+[42/100] ext-045 자산 DT-40066->DT-40066O OS Windows 11 23H2->Windows 11 23H2O kw 1.00 => O 2.32s
+[43/100] ext-042 자산 WS-0071->WS-0071O OS 우분투 24.04->Ubuntu 24.04O kw 1.00 => O 4.48s
+[44/100] ext-044 자산 PR-2F-15->PR-2F-15O OS -->-O kw 1.00 => O 3.25s
+[45/100] ext-043 자산 NB-15526->NB-15526O OS -->-O kw 1.00 => O 3.63s
+[46/100] ext-047 자산 -->-O OS -->-O kw 1.00 => O 2.32s
+[47/100] ext-046 자산 -->-O OS -->-O kw 1.00 => O 2.81s
+[48/100] ext-048 자산 -->-O OS -->-O kw 1.00 => O 2.3s
+[49/100] ext-049 자산 NB-40551->NB-40551O OS Windows 11->Windows 11O kw 1.00 => O 2.72s
+[50/100] ext-052 자산 -->-O OS macOS Sonoma->macOS SonomaO kw 1.00 => O 2.37s
+[51/100] ext-050 자산 TB-3402->TB-3402O OS -->-O kw 1.00 => O 2.95s
+[52/100] ext-053 자산 DT-11520->DT-11520O OS Windows 10->Windows 10O kw 1.00 => O 2.23s
+[53/100] ext-051 자산 -->-O OS -->-O kw 1.00 => O 3.27s
+[54/100] ext-054 자산 -->-O OS 윈도우 11->Windows 11O kw 1.00 => O 2.38s
+[55/100] ext-055 자산 NB-61340->NB-61340O OS Ubuntu 20.04->Ubuntu 20.04O kw 1.00 => O 2.17s
+[56/100] ext-056 자산 TB-3307->TB-3307O OS -->-O kw 1.00 => O 3.05s
+[57/100] ext-057 자산 -->-O OS 윈도우11->Windows 11O kw 1.00 => O 3.72s
+[58/100] ext-058 자산 -->-O OS -->-O kw 1.00 => O 2.42s
+[59/100] ext-059 자산 DT-55102->DT-55102O OS Windows 11->Windows 11O kw 1.00 => O 2.59s
+[60/100] ext-060 자산 -->-O OS -->-O kw 1.00 => O 2.92s
+[61/100] ext-061 자산 SV-2208->SV-2208O OS Ubuntu 22.04->Ubuntu 22.04O kw 1.00 => O 2.17s
+[62/100] ext-062 자산 TB-3315->TB-3315O OS Android 14->Android 14O kw 1.00 => O 2.05s
+[63/100] ext-063 자산 PH-0718->PH-0718O OS iOS 17->iOS 17O kw 1.00 => O 2.12s
+[64/100] ext-064 자산 -->-O OS -->-O kw 1.00 => O 2.21s
+[65/100] ext-065 자산 -->-O OS -->-O kw 1.00 => O 2.86s
+[66/100] ext-066 자산 NB-70214->NB-70214O OS Windows 10->Windows 10O kw 1.00 => O 3.01s
+[67/100] ext-067 자산 -->-O OS -->-O kw 1.00 => O 3.87s
+[68/100] ext-068 자산 SV-0761->SV-0761O OS -->-O kw 1.00 => O 3.53s
+[69/100] ext-069 자산 NB-60028->NB-60028O OS -->-O kw 1.00 => O 2.84s
+[70/100] ext-070 자산 NB-80931->NB-80931O OS Windows 11->Windows 11O kw 1.00 => O 3.08s
+[71/100] ext-071 자산 NB-21407->NB-21407O OS Windows 11->Windows 11O kw 1.00 => O 2.34s
+[72/100] ext-072 자산 -->-O OS -->-O kw 0.00 => X 2.72s
+[73/100] ext-073 자산 -->-O OS Windows 10->Windows 10O kw 1.00 => O 3.42s
+[74/100] ext-074 자산 -->-O OS -->-O kw 1.00 => O 3.28s
+[75/100] ext-075 자산 -->-O OS macOS Monterey->macOS MontereyO kw 1.00 => O 3.02s
+[76/100] ext-076 자산 NB-77310->NB-77310O OS -->-O kw 1.00 => O 3.08s
+[77/100] ext-077 자산 PR-3F-07->PR-3F-07O OS -->-O kw 1.00 => O 2.36s
+[78/100] ext-078 자산 -->-O OS -->-O kw 1.00 => O 2.27s
+[79/100] ext-079 자산 -->-O OS -->-O kw 1.00 => O 2.52s
+[80/100] ext-081 자산 -->-O OS -->-O kw 1.00 => O 2.48s
+[81/100] ext-082 자산 SV-0558->SV-0558O OS -->-O kw 1.00 => O 2.74s
+[82/100] ext-080 자산 -->-O OS -->-O kw 1.00 => O 3.7s
+[83/100] ext-083 자산 DT-12904->DT-12904O OS -->-O kw 1.00 => O 2.78s
+[84/100] ext-084 자산 MB-1350->MB-1350O OS -->-O kw 1.00 => O 3.09s
+[85/100] ext-085 자산 -->-O OS -->-O kw 1.00 => O 2.94s
+[86/100] ext-086 자산 NB-33018->NB-33018O OS 윈도우 11->윈도우 11O kw 1.00 => O 2.81s
+[87/100] ext-087 자산 -->-O OS 우분투->우분투O kw 1.00 => O 4.23s
+[88/100] ext-088 자산 -->-O OS -->-O kw 1.00 => O 2.73s
+[89/100] ext-090 자산 -->-O OS -->-O kw 1.00 => O 2.11s
+[90/100] ext-093 자산 MB-1129->MB-1129O OS macOS Sonoma 14.5->macOS Sonoma 14.5O kw 1.00 => O 2.42s
+[91/100] ext-091 자산 DT-81145->DT-81145O OS -->-O kw 1.00 => O 3.23s
+[92/100] ext-092 자산 NB-52206->NB-52206O OS Windows 11->Windows 11O kw 1.00 => O 2.91s
+[93/100] ext-089 자산 LT-5082->LT-5082O OS Windows 11->Windows 11O kw 1.00 => O 4.71s
+[94/100] ext-094 자산 NB-44120->NB-44120O OS -->-O kw 1.00 => O 2.26s
+[95/100] ext-095 자산 PJ-0302->PJ-0302O OS -->-O kw 1.00 => O 2.57s
+[96/100] ext-096 자산 NB-90117->NB-90117O OS -->-O kw 1.00 => O 2.76s
+[97/100] ext-097 자산 -->-O OS -->-O kw 1.00 => O 2.83s
+[98/100] ext-099 자산 DT-31187->DT-31187O OS 윈도우10->Windows 10O kw 1.00 => O 2.39s
+[99/100] ext-098 자산 SV-0217->SV-0217O OS Ubuntu 22.04->Ubuntu 22.04O kw 1.00 => O 3.05s
+[100/100] ext-100 자산 -->-O OS -->-O kw 1.00 => O 3.08s
+
+============================================================
+정보 추출 평가 요약 (finished)  run_id=full_ext_v2  모델=claude-haiku-5-5  모듈=llm_extract_v2
+============================================================
+완료 문항: 100/100   오류: 0   파싱 실패: 0
+전체 strict 정확도(자산번호·OS·증상 모두 맞음): 99.0% (99/100)
+[자산번호] 정확도 100.0%   값 있는 문항 100.0% (n=50)   없는 문항(없다고 답함) 100.0% (n=50)
+[OS]       정확도 100.0%   값 있는 문항 100.0% (n=40)   없는 문항(없다고 답함) 100.0% (n=60)
+[환각률]   자산번호 0.0%   OS 0.0%   (분모: 전체 완료 문항)
+[증상]     키워드 정확도 99.0%
+[난이도별 strict] easy 100.0%  medium 96.7%  hard 100.0%
+[속도] 평균 2.99s / p50 2.82s / p95 4.49s / 최대 7.42s
+[토큰] 입력/캐시읽기/캐시쓰기/출력: 263743/0/0/45412
+[비용] 총 $0.0491, 요청당 $0.000491, 1,000건당 $0.4908, 정답당 $0.000496  (토큰x단가 추정, 모델 claude-haiku-5-5)
+
+[틀린 문항] 1개  (틀린 필드 / 정답 자산번호,OS -> 예측)
+  ext-072  [symptom]  -,- -> -,-  지난번에 요청한 거 진행됐나요?
+
+[결과 파일]
+  C:\Users\suteagy\Documents\fde\eval\results\full_ext_v2_items.csv
+  C:\Users\suteagy\Documents\fde\eval\results\ext_summary.csv
+  C:\Users\suteagy\Documents\fde\eval\results\full_ext_v2_by_tag.csv
+  C:\Users\suteagy\Documents\fde\eval\results\full_ext_v2_errors.csv

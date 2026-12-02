@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG 평가 리포트</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--text:#1d2129;--muted:#667085;--line:#e3e6eb;--accent:#2f6fde;--chip:#eef3fd;
+  --ok:#0a7a2f;--okbg:#e6f6ec;--warn:#9a6700;--warnbg:#fff4d6;--bad:#c0362c;--badbg:#fde8e6;--hold:#6b5bd2;--holdbg:#efecfd}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171b;--panel:#1d2025;--text:#e6e8eb;--muted:#9aa3ae;--line:#30343b;--accent:#6ea1ff;--chip:#24324a;
+  --ok:#4cc674;--okbg:#13301f;--warn:#e3b341;--warnbg:#3a3014;--bad:#ff7b6e;--badbg:#3d1c19;--hold:#b3a7ff;--holdbg:#29244a}}
+:root[data-theme="dark"]{--bg:#15171b;--panel:#1d2025;--text:#e6e8eb;--muted:#9aa3ae;--line:#30343b;--accent:#6ea1ff;--chip:#24324a;
+  --ok:#4cc674;--okbg:#13301f;--warn:#e3b341;--warnbg:#3a3014;--bad:#ff7b6e;--badbg:#3d1c19;--hold:#b3a7ff;--holdbg:#29244a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+.wrap{padding:16px;max-width:1240px;margin:0 auto}
+h1{font-size:19px;margin:0 0 4px} h2{font-size:16px;margin:0 0 8px} h3{font-size:14px;margin:0 0 6px}
+.muted{color:var(--muted);font-size:12px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.tile b{font-size:19px;font-variant-numeric:tabular-nums}
+.tile .vs{font-size:12px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.badge{font-size:11.5px;border-radius:4px;padding:1px 7px;font-weight:600;white-space:nowrap}
+.ok{background:var(--okbg);color:var(--ok)} .warn{background:var(--warnbg);color:var(--warn)} .bad{background:var(--badbg);color:var(--bad)} .holdb{background:var(--holdbg);color:var(--hold)}
+.find li{margin-bottom:6px}
+.qnav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.qnav button,select{font:inherit;font-size:12px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--text);cursor:pointer}
+.qnav button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.qnav button.x{border-style:dashed}
+.answer{background:var(--bg);border-radius:6px;padding:8px 10px;white-space:pre-wrap}
+.answer sup{color:var(--accent);font-weight:700}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.off{opacity:.45}
+@media (max-width:800px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>RAG 검색·답변 평가</h1>
+  <div class="muted">answer.py의 answer(question) · 검색 = retrieve(query, 5) (Hybrid 20 → 리랭커 Top-5) · 답변·채점 = claude-haiku-5-5 · 같은 설정을 4번씩 돌림 (LLM 답이 매번 달라서)</div>
+
+  <div class="box" style="margin-top:12px">
+    <h2>v1 → v2 (각 4번 평균)</h2>
+    <div class="tiles" id="tiles"></div>
+    <div class="muted" style="margin-top:8px">v1 = 처음 answer.py (answer_v1.py로 보관) · v2 = 평가 후 고친 answer.py. 검색(Recall@5·MRR)은 두 버전이 같은 retrieve를 써서 같음.</div>
+  </div>
+
+  <div class="box">
+    <h2>평가에서 찾은 문제와 answer.py 반영</h2>
+    <ol class="find">
+      <li><b>인용 번호 뒤바뀜</b> (q07): 같은 쪽·조항(p.43 제4조) 청크 3개가 나란히 들어가자, 문장은 [2]에 있는데 [1]로 다는 일이 반복됨. 쪽·조항 대조로는 못 잡고 quote 문자열 검사로만 잡힘.
+        → v2: quote가 다른 청크 한 곳에만 있으면 번호를 코드로 고침(답변 속 [번호]도 같이) + 프롬프트에 "번호 달기 전에 quote가 그 doc에 있는지 확인".</li>
+      <li><b>잘린 청크를 추측으로 채움</b> (q06): "1년 미만에 크라운치료보험금… 삭감" 문장의 "1년"은 44쪽 맨 끝에 있고, 청크는 "미만에…"부터 시작함. 모델이 "1년"을 넣음 — 실제로 맞는 숫자지만 받은 문서에는 없어 judge가 1점. 이 청크는 리랭커 5위(−2.12, 1위보다 5.2점 낮음).
+        → v2: 1위보다 4점 넘게 낮은 청크는 뺌(상대 컷) + 프롬프트 "잘린 앞뒤 숫자·조건을 추측해 채우지 않는다".</li>
+      <li><b>quote가 너무 짧음</b> ("치열교정과정", "제3자는 의료법 "): 검사는 통과해도 근거가 되지 못함. → v2: quote는 15자 이상 완결된 문장, 짧으면 quote_short 표시.</li>
+      <li><b>보류 기준</b>: 원래 10문항의 약관 밖 질문 2개는 치아와 너무 멀어(해외여행·자동차) 기준을 시험하지 못함 → 치과 관련인데 색인 범위에 답이 없는 질문 6개를 추가(h01~h06, Claude 추가). 결과: 모두 보류 성공(5개는 threshold, h05는 모델 판단). 다만 정답 없는 질문의 리랭커 1위가 −3.35 ~ −3.98로 threshold −3에서 1점 안쪽 → 여유가 작음. 정답 있는 질문 중 가장 낮은 1위는 h03 −2.78, q07 −1.41.
+        → v2: threshold는 그대로(이 16문항으로는 옮길 근거가 없음). 대신 "인용이 하나도 본문 검사를 통과하지 못하면 보류"를 추가해 2단계 보류를 3단계로.</li>
+      <li><b>평가셋 라벨 오류</b> (h03): Claude가 "미백·라미네이트는 약관에 없음"으로 붙였는데, 답변기가 44쪽 제4조 "라미네이트 등 미용 상의 치료" 제외 사유를 찾아 답함. 라벨이 틀렸음 → 정답 44쪽으로 정정(미백은 없음 → 부분 답변이 정답).</li>
+      <li><b>쪽 번호 채점 방식</b>: 청크의 시작 쪽만 보면 q02가 놓침(청크가 38쪽에서 시작해 39쪽의 "치열교정과정"까지 걸침). 청크가 걸친 쪽 전부(page~page_end)로 채점. 시작 쪽만 보면 Recall@5 0.89.</li>
+    </ol>
+    <div class="muted">남은 것: 근거 충실도 평균은 v1·v2 모두 1.89로 그대로. 감점은 매번 다른 질문에서 1~2건씩(q02 조항 명칭 바꿔 옮김, h03 "특약명 확인 불가" 덧붙임 등) → 이번 수정으로 줄어든 게 아니라 LLM 실행마다 흔들리는 폭 안. 16문항·4번으로는 0.1점 차이를 가릴 수 없음.</div>
+  </div>
+
+  <div class="box">
+    <h2>실행별 결과</h2>
+    <div class="scroll"><table id="runs"></table></div>
+  </div>
+
+  <div class="box">
+    <h2>질문별 상세</h2>
+    <div class="qnav"><select id="runSel"></select><span id="qnav" class="qnav" style="margin:0"></span></div>
+    <div id="detail"></div>
+  </div>
+
+  <div class="box">
+    <h2>평가셋 (eval_set.json)</h2>
+    <div class="muted" style="margin-bottom:6px">정답 쪽 = 색인한 주계약 본문(36~45쪽) 안에서 답이 있는 쪽. 근거 문구가 그 쪽에 있는지 PDF에서 코드로 확인. 같은 문구는 상품요약서(16~19쪽)·부표(78~79쪽)·특약(86쪽~)에도 반복되지만 색인 밖이라 정답에서 뺌.</div>
+    <div class="scroll"><table id="es"></table></div>
+  </div>
+</div>
+<script>
+const P = __DATA__, RUNS = P.runs, ES = P.eval_set;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ver = r => r.config.module === 'answer_v1' ? 'v1' : 'v2';
+const f = (x, d = 2) => x == null ? '-' : x.toFixed(d);
+
+// 요약 타일 (버전별 평균)
+const agg = v => {
+  const rs = RUNS.filter(r => ver(r) === v), S = rs.map(r => r.summary);
+  const sum = k => S.reduce((a, s) => a + s[k], 0);
+  const judged = rs.reduce((a, r) => a + r.results.filter(x => x.judge).length, 0);
+  return {n: rs.length, recall: sum('recall5') / rs.length, mrr: sum('mrr') / rs.length, faith: sum('faith_avg') / rs.length,
+    quote: [sum('quote_ok'), sum('quote_n')], cite: [sum('cite_ok'), judged], hold: [sum('out_held'), sum('out_n')], ans: [sum('in_answered'), sum('in_n')]};
+};
+const A1 = agg('v1'), A2 = agg('v2');
+const frac = a => `${a[0]}/${a[1]}`;
+$('tiles').innerHTML = [
+  ['Recall@5 · MRR', `${f(A2.recall)} · ${f(A2.mrr)}`, `v1 ${f(A1.recall)} · ${f(A1.mrr)}`],
+  ['근거 충실도 (0~2)', f(A2.faith), `v1 ${f(A1.faith)}`],
+  ['quote 검사 통과', frac(A2.quote), `v1 ${frac(A1.quote)}`],
+  ['인용 번호 맞음 (judge)', frac(A2.cite), `v1 ${frac(A1.cite)}`],
+  ['보류해야 할 질문 보류', frac(A2.hold), `v1 ${frac(A1.hold)}`],
+  ['답해야 할 질문 답함', frac(A2.ans), `v1 ${frac(A1.ans)}`],
+  ['실행 횟수', `${A2.n}번`, `v1 ${A1.n}번`],
+  ['실행당 비용 (답변+채점)', `$${f(RUNS.filter(r => ver(r) === 'v2').reduce((a, r) => a + r.summary.cost_usd, 0) / A2.n, 4)}`, `v1 $${f(RUNS.filter(r => ver(r) === 'v1').reduce((a, r) => a + r.summary.cost_usd, 0) / A1.n, 4)}`],
+].map(([k, v, vs]) => `<div class="tile"><div class="muted">${k}</div><b>${v}</b> <span class="muted">(v2)</span><div class="vs">${vs}</div></div>`).join('');
+
+// 실행별 표
+const ids = RUNS[0].results.map(x => x.id);
+$('runs').innerHTML = `<tr><th>실행</th><th class="n">Recall@5</th><th class="n">MRR</th><th class="n">충실도</th><th class="n">quote</th><th class="n">인용번호</th><th class="n">보류</th>${ids.map(i => `<th class="n">${i}</th>`).join('')}</tr>` +
+  RUNS.map(r => {
+    const s = r.summary;
+    const cells = r.results.map(x => {
+      if (x.held) return `<td class="n"><span class="badge ${x.hold_ok ? 'holdb' : 'bad'}">${x.hold_ok ? '보류' : '잘못 보류'}</span></td>`;
+      const sc = x.judge.score;
+      return `<td class="n"><span class="badge ${!x.hold_ok ? 'bad' : sc === 2 ? 'ok' : sc === 1 ? 'warn' : 'bad'}">${x.hold_ok ? sc : '답함✗'}</span></td>`;
+    }).join('');
+    const judged = r.results.filter(x => x.judge).length;
+    return `<tr><td>${r.tag} <span class="muted">${r.time.slice(11)}</span></td><td class="n">${f(s.recall5)}</td><td class="n">${f(s.mrr)}</td><td class="n">${f(s.faith_avg)}</td><td class="n">${s.quote_ok}/${s.quote_n}</td><td class="n">${s.cite_ok}/${judged}</td><td class="n">${s.out_held}/${s.out_n}</td>${cells}</tr>`;
+  }).join('') + `<tr><td colspan="${7 + ids.length}" class="muted">칸 숫자 = 근거 충실도 0·1·2 (2 모두 근거 / 1 일부만 / 0 근거와 어긋남) · 보류 = 보류해야 할 질문을 보류함 · h01~h06 = 보류 점검용(Claude 추가), h03은 라벨 정정 후 답해야 할 질문</td></tr>`;
+
+// 질문별 상세
+$('runSel').innerHTML = RUNS.map((r, i) => `<option value="${i}" ${i === RUNS.length - 1 ? 'selected' : ''}>${r.tag}</option>`).join('');
+let cur = 0;
+$('qnav').innerHTML = ids.map((id, i) => `<button data-i="${i}" class="${id.startsWith('h') ? 'x' : ''}">${id}</button>`).join('');
+$('qnav').querySelectorAll('button').forEach(b => b.onclick = () => { cur = +b.dataset.i; show(); });
+$('runSel').onchange = show;
+const CHECK = {exact: ['ok', '그대로 있음'], space: ['warn', '공백만 다름'], missing: ['bad', '본문에 없음'], bad_number: ['bad', '없는 번호']};
+
+function show() {
+  const run = RUNS[+$('runSel').value], x = run.results[cur];
+  $('qnav').querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === cur));
+  const gold = new Set(x.gold_pages);
+  const rows = x.ranked.map((c, i) => {
+    const hit = c.pages.some(p => gold.has(p)), kept = x.kept.includes(c.chunk_id);
+    return `<tr class="${kept ? '' : 'off'}"><td class="n">${i + 1}</td><td class="n">${c.score.toFixed(2)}</td><td>${c.pages.join('~')}쪽 ${hit ? '<span class="badge ok">정답 쪽</span>' : ''}</td><td>${esc(c.clause || '(조항 없음)')}</td><td>${kept ? '모델에 넣음' : '<span class="muted">컷</span>'}</td></tr>`;
+  }).join('');
+  const ret = x.retrieval ? `Recall@5 <b>${f(x.retrieval.recall)}</b> · RR <b>${f(x.retrieval.rr)}</b> (첫 정답 ${x.retrieval.first_hit ?? '없음'}위) · 시작 쪽만 보면 Recall ${f(x.retrieval.recall_start)}` : '정답 없음 → 검색 지표 제외';
+  const cites = x.citations.map(c => `<tr><td>[${c.n}]${c.renumbered ? ' <span class="badge warn">번호 교정됨</span>' : ''}</td><td>p.${c.page} ${esc(c.clause)}</td><td>${esc(c.quote)}${c.quote_short ? ' <span class="badge warn">짧음</span>' : ''}</td><td><span class="badge ${CHECK[c.quote_check][0]}">${CHECK[c.quote_check][1]}</span></td></tr>`).join('');
+  const j = x.judge;
+  const judge = j ? `<h3>LLM 채점: <span class="badge ${j.score === 2 ? 'ok' : j.score === 1 ? 'warn' : 'bad'}">${j.score}점</span> · 인용 번호 ${j.citation_ok ? '맞음' : '<span class="badge bad">어긋남</span>'}</h3><div>${esc(j.reason)}</div>${j.unsupported.length ? `<div style="margin-top:6px"><b>근거 없는 문장</b><ul>${j.unsupported.map(u => `<li>${esc(u)}</li>`).join('')}</ul></div>` : ''}` :
+    `<h3>보류: <span class="badge ${x.hold_ok ? 'holdb' : 'bad'}">${x.hold_ok ? '정상 (보류해야 할 질문)' : '잘못 보류 (답이 있는 질문)'}</span></h3><div class="muted">${esc(x.hold_reason)}</div>`;
+  $('detail').innerHTML = `<h3>${x.id}. ${esc(x.question)} <span class="badge ${x.expect === 'answer' ? 'ok' : 'holdb'}">정답: ${x.expect === 'answer' ? `답변 (${x.gold_pages.join('·')}쪽 ${esc(x.gold_clause)})` : '보류'}</span></h3>
+    ${x.note ? `<div class="muted">${esc(x.note)}</div>` : ''}
+    <div class="grid2" style="margin-top:8px">
+      <div><h3>검색 Top-5</h3><div class="muted">${ret}</div><table><tr><th class="n">순위</th><th class="n">리랭커</th><th>쪽</th><th>조항</th><th></th></tr>${rows}</table></div>
+      <div><h3>답변</h3><div class="answer">${esc(x.answer).replace(/\[(\d+)\]/g, '<sup>[$1]</sup>')}</div>
+        ${cites ? `<table style="margin-top:6px"><tr><th>번호</th><th>쪽·조항</th><th>quote</th><th>검사</th></tr>${cites}</table>` : ''}
+        <div style="margin-top:10px">${judge}</div></div>
+    </div>`;
+}
+show();
+
+// 평가셋
+$('es').innerHTML = '<tr><th>id</th><th>질문</th><th>정답</th><th>근거 문구</th><th>같은 문구가 있는 다른 쪽 (색인 밖)</th></tr>' + ES.map(q => `<tr><td>${q.id}${q.set === 'extra' ? ' <span class="muted">추가</span>' : ''}</td><td>${esc(q.question)}${q.note ? `<div class="muted">${esc(q.note)}</div>` : ''}</td>
+  <td>${q.expect === 'answer' ? `${q.gold_pages.join('·')}쪽 ${esc(q.gold_clause)}` : '<span class="badge holdb">보류</span>'}</td><td>${q.evidence.map(esc).join(' / ')}</td>
+  <td class="muted">${q.same_text_elsewhere.map(e => `${e.page}(${e.section})`).join(', ')}</td></tr>`).join('');
+</script>
+</body>
+</html>

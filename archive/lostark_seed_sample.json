@@ -1,0 +1,86 @@
+{
+  "_comment": [
+    "로스트아크 신고 검토용 더미 DB (샘플). 게임 설정은 로스트아크를 따르지만 플레이어·기록은 전부 지어낸 가상 데이터다.",
+    "기준일: 2026-11-23. 번호 체계: 레이드 RD-5자리, 경매장·거래소 AU-5자리, 1:1 거래 TR-4자리, 우편 ML-4자리, 이상 기록 AN-4자리, 버그 BUG-2자리",
+    "샘플 단계: 기록 종류마다 예시 2~3개. 평가 문항 설계 후 스크립트로 확장한다."
+  ],
+  "players": {
+    "검은달빛": {"account_id": "A1001", "class": "워로드", "item_level": 1640, "guild": "새벽서약", "joined": "2022-03-02"},
+    "초보바드": {"account_id": "A1002", "class": "바드", "item_level": 1610, "guild": null, "joined": "2026-08-15"},
+    "불타는장작": {"account_id": "A1003", "class": "소서리스", "item_level": 1655, "guild": "새벽서약", "joined": "2021-11-20"},
+    "골드상인": {"account_id": "A1004", "class": "데빌헌터", "item_level": 1620, "guild": null, "joined": "2025-01-09"},
+    "냥냥발톱": {"account_id": "A1005", "class": "블레이드", "item_level": 1640, "guild": "고양이연합", "joined": "2023-06-30"},
+    "사냥꾼01": {"account_id": "A2001", "class": "호크아이", "item_level": 1490, "guild": null, "joined": "2026-10-01"},
+    "사냥꾼02": {"account_id": "A2002", "class": "호크아이", "item_level": 1490, "guild": null, "joined": "2026-10-01"},
+    "새벽부엉이": {"account_id": "A1006", "class": "홀리나이트", "item_level": 1660, "guild": "새벽서약", "joined": "2020-05-14"},
+    "벽뚫는자": {"account_id": "A1007", "class": "아르카나", "item_level": 1630, "guild": null, "joined": "2025-07-21"}
+  },
+  "raids": {
+    "RD-30117": {
+      "raid": "카멘 노말 (8인)", "date": "2026-11-22 21:05", "result": "3관문 실패",
+      "party": [
+        {"nickname": "검은달빛", "role": "딜러", "deaths": 1, "mechanic_fails": 0, "damage_share": 0.18, "left_at": null},
+        {"nickname": "불타는장작", "role": "딜러", "deaths": 6, "mechanic_fails": 9, "damage_share": 0.03, "left_at": "21:41"},
+        {"nickname": "초보바드", "role": "서포터", "deaths": 4, "mechanic_fails": 5, "damage_share": 0.01, "left_at": null}
+      ],
+      "note": "불타는장작: 같은 레이드 클리어 이력 12회 (숙련자). 기믹 실패가 숙련도에 비해 비정상"
+    },
+    "RD-30152": {
+      "raid": "에기르 노말 (8인)", "date": "2026-11-23 20:10", "result": "1관문 실패",
+      "party": [
+        {"nickname": "검은달빛", "role": "딜러", "deaths": 2, "mechanic_fails": 1, "damage_share": 0.17, "left_at": null},
+        {"nickname": "초보바드", "role": "서포터", "deaths": 5, "mechanic_fails": 7, "damage_share": 0.01, "left_at": null}
+      ],
+      "note": "초보바드: 이 레이드 첫 도전 (실수가 잦은 초보로 보이는 경우)"
+    },
+    "RD-30160": {
+      "raid": "카멘 노말 (8인)", "date": "2026-11-21 20:00", "result": "1관문 클리어",
+      "party": [
+        {"nickname": "새벽부엉이", "role": "서포터", "deaths": 0, "mechanic_fails": 0, "damage_share": 0.02, "left_at": null}
+      ],
+      "note": "골드상인이 '버스 기사'로 모집한 파티. 골드상인 본인은 입장 기록 없음"
+    }
+  },
+  "chat_logs": [
+    {"time": "2026-11-22 21:20", "channel": "공격대", "context": "RD-30117", "speaker": "불타는장작", "text": "아 진짜 이 공대 노답이네 ㅋㅋ 그냥 다 같이 죽자"},
+    {"time": "2026-11-22 21:38", "channel": "공격대", "context": "RD-30117", "speaker": "불타는장작", "text": "일부러 죽는 거임 ㅅㄱ"},
+    {"time": "2026-11-22 21:39", "channel": "공격대", "context": "RD-30117", "speaker": "검은달빛", "text": "신고합니다"},
+    {"time": "2026-11-23 20:31", "channel": "공격대", "context": "RD-30152", "speaker": "초보바드", "text": "죄송해요 이 패턴 처음이라 계속 실수하네요 ㅠ"},
+    {"time": "2026-11-21 18:02", "channel": "귓속말", "context": null, "speaker": "골드상인", "to": "새벽부엉이", "text": "카멘 1~4관문 버스 3만 골드요. 선입금 우편 주시면 8시에 출발합니다"},
+    {"time": "2026-11-20 14:10", "channel": "일반", "context": null, "speaker": "골드상인", "text": "골드 싸게 팝니다 1만골=3천원 문의 귓"},
+    {"time": "2026-11-23 01:12", "channel": "길드", "context": null, "speaker": "냥냥발톱", "text": "ㅂㅅ아 ㅋㅋㅋ 너 또 늦었냐"},
+    {"time": "2026-11-23 01:13", "channel": "길드", "context": null, "speaker": "새벽부엉이", "text": "ㅋㅋ 미안 바로 감"}
+  ],
+  "auctions": {
+    "AU-40021": {"date": "2026-11-22 13:40", "market": "거래소", "seller": "골드상인", "buyer": "새벽부엉이", "item": "전설 원한 각인서", "price": 180000, "market_price": 2000, "similar_item": "유물 원한 각인서 (시세 190,000)", "note": "등급만 다른 각인서를 유물 시세로 등록 (가격 낚시 의심)"},
+    "AU-40088": {"date": "2026-11-23 09:15", "market": "경매장", "seller": "냥냥발톱", "buyer": "초보바드", "item": "고대 목걸이 (특화)", "price": 45000, "market_price": 40000, "similar_item": null, "note": "시세와 비슷한 정상 거래"}
+  },
+  "trades": {
+    "TR-7134": {"date": "2026-11-22 10:00", "a": "불타는장작", "b": "검은달빛", "a_gave": "융화 재료 20개", "b_gave": "15000 골드", "note": "1:1 거래는 교환 창에서 동시에 주고받으므로 한쪽만 넘어가는 일은 없음"}
+  },
+  "mails": {
+    "ML-5501": {"date": "2026-11-20 15:02", "from": "골드상인", "to": "냥냥발톱", "gold": 100000, "items": [], "note": "대가 없는 대량 골드 이동. 직전 일반 채팅에 골드 판매 광고"},
+    "ML-5502": {"date": "2026-11-21 18:10", "from": "새벽부엉이", "to": "골드상인", "gold": 30000, "items": [], "note": "버스비 선입금. 이후 골드상인은 RD-30160에 입장하지 않음"},
+    "ML-5520": {"date": "2026-11-22 22:30", "from": "검은달빛", "to": "불타는장작", "gold": 5000, "items": ["융화 재료 5개"], "note": "같은 길드원 간 소액 선물"}
+  },
+  "sessions": {
+    "사냥꾼01": {"period": "2026-11-17 ~ 2026-11-23", "avg_daily_hours": 22.5, "max_continuous_hours": 71, "ip": "IP-77", "same_spot_ratio": 0.97, "loot_per_hour": 410, "party_minutes": 0, "chat_count": 0},
+    "사냥꾼02": {"period": "2026-11-17 ~ 2026-11-23", "avg_daily_hours": 22.1, "max_continuous_hours": 70, "ip": "IP-77", "same_spot_ratio": 0.96, "loot_per_hour": 398, "party_minutes": 0, "chat_count": 0},
+    "새벽부엉이": {"period": "2026-11-17 ~ 2026-11-23", "avg_daily_hours": 13.0, "max_continuous_hours": 9, "ip": "IP-12", "same_spot_ratio": 0.41, "loot_per_hour": 150, "party_minutes": 640, "chat_count": 212}
+  },
+  "anomalies": {
+    "AN-0301": {"time": "2026-11-23 00:40", "nickname": "벽뚫는자", "context": "RD-30140", "type": "지형 밖 좌표", "detail": "보스 맵 벽 너머 좌표에서 공격 12분 지속. 받은 피해 0", "bug_id": "BUG-07"},
+    "AN-0302": {"time": "2026-11-23 01:10", "nickname": "벽뚫는자", "context": "RD-30141", "type": "지형 밖 좌표", "detail": "같은 위치에서 같은 방식 반복", "bug_id": "BUG-07"}
+  },
+  "known_bugs": {
+    "BUG-07": {"location": "카멘 노말 2관문 북쪽 벽", "description": "벽 틈으로 지형 밖에 들어가 보스 공격을 받지 않음", "reported_at": "2026-11-18", "patched_at": null}
+  },
+  "report_history": [
+    {"date": "2026-10-30", "reporter": "검은달빛", "target": "불타는장작", "type": "고의 트롤", "result": "경고"},
+    {"date": "2025-12-01", "reporter": "새벽부엉이", "target": "냥냥발톱", "type": "욕설·비매너", "result": "무혐의"}
+  ],
+  "sanctions": [
+    {"date": "2026-10-31", "target": "불타는장작", "type": "고의 트롤", "action": "경고"},
+    {"date": "2026-06-11", "target": "골드상인", "type": "현금 거래", "action": "7일 정지"}
+  ]
+}

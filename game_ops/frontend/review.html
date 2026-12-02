@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>신고 검토 큐</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#1c2128;--sub:#5f6b76;--line:#d8dde3;--acc:#0f7b72;
+  --hi:#c0392b;--hi-s:#fbe7e5;--mid:#b9770e;--mid-s:#fcf1dc;--lo:#5f6b76;--lo-s:#eceff2;--ok:#2e7d32;--ok-s:#e3f2e5;--fact:#e6f1ff;--claim:#fff6e0}
+@media (prefers-color-scheme:dark){:root{--bg:#14181c;--card:#1d2328;--ink:#e6e9ec;--sub:#9aa5ae;--line:#343c43;--acc:#4fc1b5;
+  --hi:#f08a7e;--hi-s:#3d2321;--mid:#f1c06b;--mid-s:#3a2f1a;--lo:#a8b2ba;--lo-s:#2a3036;--ok:#82cf87;--ok-s:#1f3322;--fact:#1b2a3d;--claim:#3a3220}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif;font-size:14px}
+header{padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:18px;margin:0}
+header a{color:var(--acc)}
+.wrap{display:grid;grid-template-columns:380px 1fr;gap:16px;padding:16px;max-width:1400px;margin:0 auto}
+.list,.detail{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.list{max-height:calc(100vh - 100px);overflow:auto}
+.row{padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.row:hover,.row.sel{background:var(--bg)}
+.row .top{display:flex;gap:6px;align-items:center;margin-bottom:4px;flex-wrap:wrap}
+.row .txt{color:var(--sub);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:700}
+.p-높음{background:var(--hi-s);color:var(--hi)} .p-보통{background:var(--mid-s);color:var(--mid)} .p-낮음{background:var(--lo-s);color:var(--lo)}
+.p-proc{background:var(--lo-s);color:var(--sub)} .p-err{background:var(--hi-s);color:var(--hi)}
+.tag{background:var(--bg);border:1px solid var(--line);color:var(--ink);font-weight:500}
+.detail{padding:20px;min-height:400px}
+.detail h2{margin:0 0 4px;font-size:18px}
+.meta{color:var(--sub);font-size:12px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sec{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.sec h3{margin:0 0 8px;font-size:14px}
+.claim{background:var(--claim)} .fact{background:var(--fact)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{color:var(--sub);font-weight:600;width:30%}
+.score{display:flex;gap:8px;flex-wrap:wrap}
+.score div{border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-align:center;min-width:72px;background:var(--card)}
+.score b{display:block;font-size:18px}
+.hl{background:var(--hi-s);color:var(--hi);font-weight:600}
+ul{margin:4px 0;padding-left:18px}
+textarea{width:100%;min-height:60px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+button{padding:8px 14px;border:0;border-radius:8px;background:var(--acc);color:#fff;font-weight:700;cursor:pointer;margin-top:6px}
+.empty{color:var(--sub);padding:40px;text-align:center}
+.mono{font-family:Consolas,monospace;font-size:12px}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.list{max-height:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>신고 검토 큐</h1>
+  <span style="color:var(--sub)">우선순위 높은 순 · 5초마다 갱신</span>
+  <a href="/">신고 접수 화면</a>
+</header>
+<div class="wrap">
+  <div class="list" id="list"><div class="empty">불러오는 중…</div></div>
+  <div class="detail" id="detail"><div class="empty">왼쪽에서 신고를 고르세요.</div></div>
+</div>
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let selected = location.hash.slice(1) || null;
+const FC = {supported: ["기록이 신고를 뒷받침", "ok"], contradicted: ["기록이 신고와 다름", "hl"], unverifiable: ["확인 불가", ""]};
+
+async function loadList() {
+  const rows = await (await fetch("/api/reports")).json();
+  const el = document.getElementById("list");
+  if (!rows.length) { el.innerHTML = '<div class="empty">접수된 신고가 없습니다.</div>'; return; }
+  el.innerHTML = rows.map(r => {
+    const pr = r.status === "processing" ? '<span class="badge p-proc">분석 중</span>'
+      : r.status === "error" ? '<span class="badge p-err">오류</span>'
+      : `<span class="badge p-${r.priority}">${r.priority}</span>`;
+    return `<div class="row ${r.report_id === selected ? "sel" : ""}" data-id="${r.report_id}">
+      <div class="top">${pr}${r.primary ? `<span class="badge tag">${esc(r.primary)}</span>` : ""}
+      ${r.type_mismatch ? '<span class="badge p-보통">신고유형 다름</span>' : ""}
+      ${r.target ? `<span class="badge tag">대상 ${esc(r.target)}</span>` : ""}</div>
+      <div class="txt">${esc(r.text)}</div>
+      <div class="txt">${r.report_id} · ${r.created_at.replace("T", " ")}</div></div>`;
+  }).join("");
+  el.querySelectorAll(".row").forEach(d => d.onclick = () => { selected = d.dataset.id; location.hash = selected; loadList(); loadDetail(); });
+}
+
+const COLS = {nickname: "닉네임", class: "직업", role: "역할", deaths: "사망", mechanic_fails: "기믹 실패", damage_share: "딜 비중",
+  clear_count: "클리어", left_at: "탈주", disconnected_at: "접속 끊김", time: "시각", channel: "채널", speaker: "보낸 사람",
+  recipient: "받는 사람", text: "내용", date: "일시", sender: "보낸 사람", gold: "골드", items: "아이템", mail_id: "우편",
+  raid_id: "레이드", raid: "레이드", leader: "모집자", result: "결과", type: "종류", detail: "상세", skill: "스킬", effect: "효과", action: "조치"};
+function table(rows, target) {
+  if (!rows.length) return "<p>없음</p>";
+  const ks = Object.keys(rows[0]).filter(k => !["context", "bug_id"].includes(k));
+  return `<table><tr>${ks.map(k => `<th>${COLS[k] || k}</th>`).join("")}</tr>${rows.map(r =>
+    `<tr class="${Object.values(r).includes(target) ? "hl" : ""}">${ks.map(k => `<td>${esc(Array.isArray(r[k]) ? r[k].join(", ") : r[k] ?? "-")}</td>`).join("")}</tr>`).join("")}</table>`;
+}
+function factsHtml(facts, target) {
+  const out = [];
+  for (const [k, v] of Object.entries(facts || {})) {
+    const tool = k.split(":")[0], arg = k.slice(k.indexOf(":") + 1);
+    if (!v.found) { out.push(`<p><b>${esc(tool)}</b> ${esc(arg)}: ${esc(v.message || "결과 없음")}</p>`); continue; }
+    const isList = x => Array.isArray(x) && x.length && typeof x[0] === "object";
+    const lists = Object.entries(v).filter(([, x]) => isList(x));
+    const scalars = Object.entries(v).filter(([kk, x]) => kk !== "found" && !isList(x) && typeof x !== "object");
+    out.push(`<p><b>${esc(tool)}</b> ${esc(arg)}</p><p class="mono">${scalars.map(([kk, x]) => `${esc(COLS[kk] || kk)}: ${esc(x)}`).join(" · ")}</p>`
+      + lists.map(([kk, x]) => `<p style="margin:8px 0 4px"><b>${esc(COLS[kk] || kk)}</b></p>${table(x, target)}`).join(""));
+  }
+  return out.join("<hr style='border:0;border-top:1px solid var(--line)'>") || "<p>조회한 기록이 없습니다.</p>";
+}
+
+async function loadDetail() {
+  const el = document.getElementById("detail");
+  if (!selected) return;
+  const r = await fetch("/api/reports/" + selected);
+  if (!r.ok) { el.innerHTML = '<div class="empty">신고를 찾을 수 없습니다.</div>'; return; }
+  const d = await r.json(), f = d.form;
+  const head = `<h2>${d.report_id}</h2><div class="meta">접수 ${d.created_at.replace("T", " ")} · 신고자 ${esc(d.reporter || "미기재")} · 상태 ${d.status}</div>`;
+  const claim = `<div class="sec claim"><h3>📝 신고자 주장 (접수 폼)</h3><table>
+    <tr><th>고른 유형</th><td>${esc(f.type || "-")}</td></tr>
+    <tr><th>대상</th><td>${f.target_unknown ? "모름" : esc(f.target || "-")}</td></tr><tr><th>발생 시각</th><td>${esc(f.occurred_at || "-")}</td></tr>
+    <tr><th>증거</th><td>${esc((f.evidence || []).join(", ") || "-")}</td></tr></table>
+    <p>${esc(f.detail)}</p>${d.supplements.map(s => `<p>➕ 운영자 보충: ${esc(s)}</p>`).join("")}</div>`;
+  if (d.status !== "done") {
+    el.innerHTML = head + claim + (d.status === "error" ? `<div class="sec">오류: ${esc(d.error)}</div>` : '<div class="empty">분석 중입니다…</div>');
+    return;
+  }
+  const a = d.analysis, c = a.classification, x = a.extraction, s = a.scoring, m = a.meta;
+  const fc = FC[s.fact_check];
+  const usage = m.usage_total;
+  const cost = (usage.input * 0.10 + usage.output * 0.50 + usage.cache_write * 0.125 + usage.cache_read * 0.01) / 1e6;
+  el.innerHTML = head + `
+  <div class="sec"><h3>검토 판단</h3>
+    <div class="score">
+      <div>우선순위<b><span class="badge p-${s.priority}">${s.priority}</span></b></div>
+      <div>기록 대조<b class="${fc[1]}" style="font-size:13px">${fc[0]}</b></div>
+      <div>신고유형<b style="font-size:13px">${c.type_mismatch ? "폼과 다름" : "일치"}</b></div>
+    </div>
+  </div>
+  <div class="grid">
+    <div>${claim}
+      <div class="sec"><h3>🔎 분류 · 추출 (LLM)</h3><table>
+        <tr><th>대표 유형</th><td>${esc(c.primary)}</td></tr><tr><th>함께 해당</th><td>${esc(c.secondary.join(", ") || "없음")}</td></tr>
+        <tr><th>글에서 찾은 번호</th><td>${esc(x.related_id ?? "없음")}</td></tr><tr><th>신고 대상</th><td>${x.target_unknown ? "모름" : esc(x.target ?? "없음")}</td></tr>
+        <tr><th>발생 날짜</th><td>${esc(x.occurred_date ?? "없음")}</td></tr></table></div>
+      <div class="sec"><h3>보충 정보</h3><textarea id="sup" placeholder="예: 대상은 불타는장작, 저녁 9시쯤 카멘 하드 3관문"></textarea><button id="supBtn">보충해서 다시 분석</button></div>
+    </div>
+    <div>
+      <div class="sec fact"><h3>🗄 조회 사실 (DB 기록)</h3>${factsHtml(a.facts, x.target)}</div>
+      <div class="sec fact"><h3>LLM 요약</h3><p>${esc(s.fact_summary)}</p></div>
+    </div>
+  </div>
+  <div class="meta">처리 ${m.latency_total}초 (분류 ${m.classify.latency} · 추출 ${m.extract.latency} · 조회·채점 ${m.score.latency}) ·
+    토큰 입력 ${usage.input} / 캐시 읽기 ${usage.cache_read} / 캐시 쓰기 ${usage.cache_write} / 출력 ${usage.output} · 비용 약 $${cost.toFixed(5)} ·
+    도구 호출 ${m.score.tool_calls.map(t => t.tool).join(" → ")}</div>`;
+  const btn = document.getElementById("supBtn");
+  if (btn) btn.onclick = async () => {
+    const note = document.getElementById("sup").value.trim(); if (!note) return;
+    await fetch(`/api/reports/${d.report_id}/supplement`, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({note})});
+    loadList(); loadDetail();
+  };
+}
+loadList(); loadDetail();
+setInterval(() => { loadList(); if (selected) fetch("/api/reports/" + selected).then(r => r.json()).then(d => { if (d.status !== "done" || !document.querySelector(".score")) loadDetail(); }); }, 5000);
+</script>
+</body>
+</html>

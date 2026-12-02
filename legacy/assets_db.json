@@ -1,0 +1,149 @@
+{
+  "assets": {
+    "NB-20231": {
+      "type": "노트북",
+      "model": "Lenovo ThinkPad T14",
+      "os": "Windows 11 23H2",
+      "status": "정상",
+      "owner": "영업1팀 김민수",
+      "location": "본사 5층",
+      "last_checked": "2026-11-12",
+      "note": "Wi-Fi 드라이버 모니터링 중"
+    },
+    "MB-0457": {
+      "type": "노트북",
+      "model": "MacBook Pro 14",
+      "os": "macOS Sonoma 14.5",
+      "status": "점검 필요",
+      "owner": "개발2팀 이서연",
+      "location": "본사 7층",
+      "last_checked": "2026-11-05",
+      "note": "VPN 클라이언트 구버전 설치"
+    },
+    "DT-10882": {
+      "type": "데스크톱",
+      "model": "Dell OptiPlex 7090",
+      "os": "Windows 10 22H2",
+      "status": "수리 대기",
+      "owner": "경영지원팀 박준호",
+      "location": "본사 3층",
+      "last_checked": "2026-11-18",
+      "note": "메모리 모듈 교체 예정"
+    },
+    "NB-30915": {
+      "type": "노트북",
+      "model": "HP EliteBook 840 G9",
+      "os": "Windows 11 23H2",
+      "status": "정상",
+      "owner": "마케팅팀 최유진",
+      "location": "본사 4층",
+      "last_checked": "2026-11-15",
+      "note": ""
+    },
+    "SV-0093": {
+      "type": "서버",
+      "model": "Dell PowerEdge R650",
+      "os": "Ubuntu 22.04 LTS",
+      "status": "경고",
+      "owner": "인프라팀",
+      "location": "IDC 2번 랙",
+      "last_checked": "2026-11-20",
+      "note": "디스크 사용률 92%"
+    },
+    "NB-11204": {
+      "type": "노트북",
+      "model": "Samsung Galaxy Book3 Pro",
+      "os": "Windows 11 23H2",
+      "status": "정상",
+      "owner": "재무팀 정하늘",
+      "location": "본사 6층",
+      "last_checked": "2026-11-10",
+      "note": ""
+    },
+    "PR-3F-02": {
+      "type": "복합기",
+      "model": "Canon imageRUNNER C3226",
+      "os": "해당 없음",
+      "status": "장애",
+      "owner": "총무팀",
+      "location": "본사 3층 복도",
+      "last_checked": "2026-11-21",
+      "note": "프린트 서버 연결 불안정"
+    },
+    "NB-50221": {
+      "type": "노트북",
+      "model": "Lenovo ThinkPad T14",
+      "os": "Windows 11 23H2",
+      "status": "정상",
+      "owner": "영업2팀 오지훈",
+      "location": "본사 5층",
+      "last_checked": "2026-11-14",
+      "note": ""
+    }
+  },
+  "known_issues": [
+    {
+      "issue_id": "KI-101",
+      "title": "Windows 11 업데이트 후 Wi-Fi 연결이 반복적으로 끊김",
+      "affects": { "asset_ids": ["NB-20231"], "models": [] },
+      "severity": "중간",
+      "status": "조치 중",
+      "workaround": "Wi-Fi 어댑터 드라이버를 이전 버전(22.220.0)으로 롤백",
+      "reported": "2026-11-10"
+    },
+    {
+      "issue_id": "KI-102",
+      "title": "VPN 클라이언트 v4.1이 macOS Sonoma에서 실행 직후 종료됨",
+      "affects": { "asset_ids": ["MB-0457"], "models": [] },
+      "severity": "높음",
+      "status": "해결 방법 있음",
+      "workaround": "VPN 클라이언트를 v4.2 이상으로 업데이트",
+      "reported": "2026-11-03"
+    },
+    {
+      "issue_id": "KI-103",
+      "title": "메모리 모듈 불량으로 블루스크린 후 자동 재부팅 반복",
+      "affects": { "asset_ids": ["DT-10882"], "models": [] },
+      "severity": "높음",
+      "status": "부품 교체 대기",
+      "workaround": "교체 전까지 중요 작업 파일을 공유 드라이브에 저장하고 대체 PC 사용",
+      "reported": "2026-11-17"
+    },
+    {
+      "issue_id": "KI-104",
+      "title": "로그 로테이션 미설정으로 디스크 사용률 급증",
+      "affects": { "asset_ids": ["SV-0093"], "models": [] },
+      "severity": "중간",
+      "status": "조치 예정",
+      "workaround": "오래된 로그 압축·삭제 후 logrotate 설정 적용 (인프라팀 처리 예정)",
+      "reported": "2026-11-19"
+    },
+    {
+      "issue_id": "KI-105",
+      "title": "Office 업데이트 이후 Excel이 대용량 파일에서 응답 없음 상태가 됨",
+      "affects": { "asset_ids": [], "models": ["Samsung Galaxy Book3 Pro"] },
+      "severity": "중간",
+      "status": "해결 방법 있음",
+      "workaround": "Office 최신 핫픽스를 설치하고 Excel 하드웨어 그래픽 가속 옵션을 끔",
+      "reported": "2026-11-08"
+    },
+    {
+      "issue_id": "KI-106",
+      "title": "프린트 서버 스풀러 정체로 출력 작업이 대기 상태에 머묾",
+      "affects": { "asset_ids": ["PR-3F-02"], "models": [] },
+      "severity": "높음",
+      "status": "조치 중",
+      "workaround": "대기열의 문서를 삭제하고 복합기를 재부팅. 반복되면 IT 지원 요청",
+      "reported": "2026-11-20"
+    },
+    {
+      "issue_id": "KI-107",
+      "title": "비밀번호 변경 후 사내 메일 앱에서 인증 오류 0x80070005 발생",
+      "affects": { "asset_ids": [], "models": ["Lenovo ThinkPad T14"] },
+      "severity": "중간",
+      "status": "해결 방법 있음",
+      "workaround": "자격 증명 관리자에서 저장된 메일 계정 정보를 삭제한 뒤 다시 로그인",
+      "reported": "2026-11-18"
+    }
+  ]
+}

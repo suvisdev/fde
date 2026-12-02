@@ -1,0 +1,12 @@
+[
+  {"id": "q01", "question": "사랑니도 영구치로 인정되나요?", "in_policy": true},
+  {"id": "q02", "question": "치아 교정 때문에 이를 뽑았는데 발치치료로 보상받을 수 있나요?", "in_policy": true},
+  {"id": "q03", "question": "약관에서 말하는 신경치료는 어떤 치료인가요?", "in_policy": true},
+  {"id": "q04", "question": "스케일링 보험금은 1년에 몇 번까지 받을 수 있나요?", "in_policy": true},
+  {"id": "q05", "question": "충전치료 재료인 아말감이 뭔가요?", "in_policy": true},
+  {"id": "q06", "question": "가입하고 처음 2년 동안 크라운 치료는 몇 개까지 보장되나요?", "in_policy": true},
+  {"id": "q07", "question": "보험금을 줄지 말지 회사와 의견이 다르면 어떻게 하나요?", "in_policy": true},
+  {"id": "q08", "question": "장해지급률이 50% 이상이 되면 보험료는 어떻게 되나요?", "in_policy": true},
+  {"id": "q09", "question": "해외여행 중에 휴대품을 도난당하면 보상되나요?", "in_policy": false},
+  {"id": "q10", "question": "자동차 사고로 차량 수리비를 보상받을 수 있나요?", "in_policy": false}
+]

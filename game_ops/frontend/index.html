@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>신고 접수</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#1c2128;--sub:#5f6b76;--line:#d8dde3;--acc:#0f7b72}
+@media (prefers-color-scheme:dark){:root{--bg:#14181c;--card:#1d2328;--ink:#e6e9ec;--sub:#9aa5ae;--line:#343c43;--acc:#4fc1b5}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:32px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+h1{font-size:22px;margin:0 0 4px}
+p.sub{color:var(--sub);margin:0 0 18px;font-size:14px}
+label{display:block;font-weight:600;margin:14px 0 6px;font-size:14px}
+input,textarea,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:130px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}.chk label{display:flex;align-items:center;gap:5px;font-weight:400;margin:0}.chk input{width:auto}
+button{margin-top:16px;width:100%;padding:12px;border:0;border-radius:8px;background:var(--acc);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+button:disabled{opacity:.5}
+#result{margin-top:16px;font-size:14px}
+.samples button{width:auto;margin:6px 6px 0 0;padding:6px 10px;font-size:12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font-weight:500}
+a{color:var(--acc)}
+@media (max-width:520px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <h1>로스트아크 유저 신고</h1>
+    <p class="sub">접수하면 자동으로 분류하고 게임 기록을 조회해 운영자 검토 큐에 올립니다. <a href="/review">검토 화면 →</a></p>
+    <div class="row2">
+      <div><label for="reporter">신고자 닉네임</label><input id="reporter" maxlength="40"></div>
+      <div><label for="type">신고 유형</label><select id="type">
+        <option value="">선택</option><option>욕설·비매너</option><option>고의 트롤</option><option>거래 사기</option>
+        <option>작업장·매크로</option><option>현금 거래</option><option>버그 악용</option><option>기타</option></select></div>
+    </div>
+    <div class="row2">
+      <div><label for="occurred_at">발생 시각</label><input id="occurred_at" type="datetime-local"></div>
+      <div><label for="target">대상 닉네임</label><input id="target" maxlength="40"></div>
+    </div>
+    <div class="chk" style="margin-top:6px"><label><input type="checkbox" id="target_unknown"> 닉네임을 모름</label></div>
+    <label>증거</label>
+    <div class="chk" id="evidence"><label><input type="checkbox" value="스크린샷"> 스크린샷</label><label><input type="checkbox" value="영상"> 영상</label>
+      <label><input type="checkbox" value="채팅 로그"> 채팅 로그</label><label><input type="checkbox" value="거래 내역"> 거래 내역</label></div>
+    <label for="detail">상세 내용</label>
+    <textarea id="detail" maxlength="3000" placeholder="무슨 일이 있었는지 적어 주세요."></textarea>
+    <div class="samples" id="samples"></div>
+    <button id="send">신고하기</button>
+    <div id="result"></div>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const SAMPLES = [
+  {type: "고의 트롤", target: "", detail: "어제 저녁 카멘에서 소서리스가 일부러 계속 죽었어요. 일부러라고 채팅도 쳤어요"},
+  {type: "거래 사기", target: "", detail: "버스비 우편으로 먼저 보냈는데 기사가 잠수탔어요"},
+  {type: "기타", target: "", detail: "지난주 넣은 신고 처리 결과 알려주세요"},
+];
+SAMPLES.forEach(s => { const b = document.createElement("button"); b.type = "button"; b.textContent = s.detail.slice(0, 16) + "…";
+  b.onclick = () => { for (const k of ["type", "target", "detail"]) $(k).value = s[k]; }; $("samples").appendChild(b); });
+$("target_unknown").onchange = e => { $("target").disabled = e.target.checked; if (e.target.checked) $("target").value = ""; };
+
+$("send").onclick = async () => {
+  const out = $("result"), detail = $("detail").value.trim();
+  if (detail.length < 2) { out.textContent = "상세 내용을 적어 주세요."; return; }
+  const body = {reporter: $("reporter").value, type: $("type").value, target: $("target").value,
+    target_unknown: $("target_unknown").checked, occurred_at: $("occurred_at").value.replace("T", " "),
+    evidence: [...document.querySelectorAll("#evidence input:checked")].map(i => i.value), detail};
+  $("send").disabled = true; out.textContent = "접수 중…";
+  try {
+    const r = await fetch("/api/reports", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+    if (!r.ok) throw new Error(await r.text());
+    const d = await r.json();
+    out.innerHTML = `접수됐습니다. 접수번호 <b>${d.report_id}</b> · 분석 중…`;
+    poll(d.report_id);
+  } catch (e) { out.textContent = "접수 실패: " + e.message; }
+  $("send").disabled = false;
+};
+
+async function poll(id) {
+  for (let i = 0; i < 60; i++) {
+    await new Promise(r => setTimeout(r, 2000));
+    const d = await (await fetch("/api/reports/" + id + "/status")).json();
+    if (d.status === "done") {
+      $("result").innerHTML = `접수번호 <b>${id}</b> 분석 완료 · 유형 <b>${d.primary}</b>${d.type_mismatch ? " (고른 유형과 다름)" : ""} · 검토 우선순위 <b>${d.priority}</b>. <a href="/review#${id}">검토 화면에서 보기 (운영자 로그인)</a>`;
+      return;
+    }
+    if (d.status === "error") { $("result").textContent = "분석 오류: " + d.error; return; }
+  }
+}
+</script>
+</body>
+</html>

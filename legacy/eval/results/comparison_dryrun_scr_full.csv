@@ -1,0 +1,2 @@
+﻿run_id,n,n_error,n_correct,accuracy,lat_mean,lat_p50,lat_p95,lat_max,input_tokens,output_tokens,cache_read,cache_write,total_cost_usd,cost_per_1k_usd,cost_per_correct_usd,d_accuracy_pp,lat_p50_ratio,lat_p95_ratio,cost_ratio,baseline
+dryrun_scr_full,100,0,80,0.8,0.01791,0.018,0.03,0.031,0,0,0,0,0.0,0.0,0.0,0.0,1.0,1.0,,dryrun_scr_full

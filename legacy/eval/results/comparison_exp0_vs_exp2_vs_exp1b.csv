@@ -1,0 +1,5 @@
+﻿run_id,n,n_error,n_correct,accuracy,lat_mean,lat_p50,lat_p95,lat_max,input_tokens,output_tokens,cache_read,cache_write,total_cost_usd,cost_per_1k_usd,cost_per_correct_usd,d_accuracy_pp,lat_p50_ratio,lat_p95_ratio,cost_ratio,baseline
+exp0_baseline_llm_cls,100,0,80,0.8,1.0592,0.98,1.461,2.47,38710,12194,0,0,0.009968,0.09968,0.000125,-11.0,0.285298,0.2295,0.19443,exp1b_llm_cls_v2_retry
+exp1_llm_cls_v2,100,9,86,0.86,3.2734,3.215,4.3605,5.18,200110,51063,0,0,0.045542,0.455425,0.00053,-5.0,0.935953,0.684967,0.888327,exp1b_llm_cls_v2_retry
+exp1b_llm_cls_v2_retry,100,0,91,0.91,3.7002,3.435,6.366,10.9,222167,58102,0,0,0.051268,0.512677,0.000563,0.0,1.0,1.0,1.0,exp1b_llm_cls_v2_retry
+exp2_llm_cls_v3,100,4,90,0.9,3.32,2.96,6.725,8.9,324802,48921,0,0,0.056941,0.569407,0.000633,-1.0,0.861718,1.056393,1.110654,exp1b_llm_cls_v2_retry

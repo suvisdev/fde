@@ -1,0 +1,4 @@
+﻿id,difficulty,tags,text,error,gold_primary,pred_primary,gold_labels,pred_labels,labels_exact
+gm-037,medium,기타,지난주에 신고한 거 처리 결과는 언제 나오나요?,,기타,판단불가,기타,,0
+gm-036,medium,기타,닉네임이 '패드립장인'인 사람 있어요. 닉네임이 너무 불쾌해요,,기타,욕설·비매너,기타,욕설·비매너,0
+gm-014,medium,잠수·트롤,MT-60457 초보탈출이 게임 내내 잠수 탔어요. 한 번도 안 움직임,,욕설·비매너,기타,욕설·비매너,기타,0

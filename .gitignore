@@ -1,0 +1,67 @@
+# ---- 비밀 값 (절대 올리지 않음) ----
+.env
+.env.*
+!.env.example
+.mcp.json
+.claude/settings.local.json
+
+# ---- 개인 파일 ----
+사진_50KB이하.jpg
+
+# ---- 파이썬·환경 ----
+venv/
+venv_*/
+__pycache__/
+*.pyc
+.headless_cwd/
+.ipynb_checkpoints/
+
+# ---- 받은 데이터·큰 파일 (다시 받거나 다시 만들 수 있음) ----
+external_data/
+**/chroma_db/
+**/cache/
+rag/best/models/
+rag/best/train_groups.json
+rag/best/train.log
+*.pt
+*.safetensors
+*.bin
+*.tmp
+
+# ---- 대회·수업에서 받은 원본 문서 (공개 저장소에 올리지 않음) ----
+rag/**/policy.pdf
+rag/**/*.pdf
+rag/**/submission_template.json
+# 약관 전문을 풀어 놓은 파일 (원본과 같은 내용)
+rag/**/pages*.json
+rag/**/chunks*.jsonl
+rag/**/chunks*.json
+rag/contest/check_data.json
+rag/contest/submission.json
+rag/contest/submit_check.html
+rag/backend/work/
+rag/backend/eval2/work/
+rag/mine/work/
+rag/mine/compare/
+# 문항별 결과 덤프·제출 파일 (약관 문단이 통째로 들어 있고 용량이 큼). 요약 숫자는 runs/log.jsonl·RUNLOG.md에 있음
+rag/**/runs/*.json
+rag/**/runs/*.html
+rag/**/submissions/
+rag/**/logs/
+rag/best/train_q.jsonl
+rag/backend/**/md/
+rag/backend/eval2/leaf_chunks.jsonl
+rag/backend/*.log
+rag/frontend/pdf_parser_compare.html
+rag/frontend/eval2/data.json
+
+# ---- 공개 데이터셋 원본 (받는 방법은 README) ----
+advanced/**/data/
+
+# ---- 실제 GitHub 이슈 작성자 이메일이 든 데이터·결과 (개인정보) ----
+bug_triage/backend/data/
+bug_triage/backend/runs/
+bug_triage/backend/eval_design/
+bug_triage/backend/analysis/
+bug_triage/frontend/review_page/
+bug_triage/frontend/study/

@@ -1,0 +1,3 @@
+{"timestamp": "2026-11-25T10:43:23", "run_id": "hl_score_v3_dev@심사v2", "n": 100, "judge_errors": 0, "faithful_rate": 0.89, "unsupported_claims": 13}
+{"timestamp": "2026-11-25T10:45:32", "run_id": "hl_score_v3c_dev@심사v2", "n": 100, "judge_errors": 0, "faithful_rate": 0.99, "unsupported_claims": 1}
+{"timestamp": "2026-11-25T10:50:02", "run_id": "hl_pipe_final_test@심사v2", "n": 200, "judge_errors": 0, "faithful_rate": 0.945, "unsupported_claims": 11}

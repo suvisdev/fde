@@ -1,0 +1,144 @@
+run=hl_pipe_final_codex100 items=100 이미 끝남=0 남음=100
+{
+ "run_id": "hl_pipe_final_codex100",
+ "task": "pipe",
+ "variant": "cv2-ev3-sv3c",
+ "split": "dev",
+ "n": 100,
+ "errors": 0,
+ "accuracy": 0.98,
+ "all_ok": 0.97,
+ "primary_ok": 0.98,
+ "secondary_ok": 0.99,
+ "mismatch_ok": 0.98,
+ "related_id_ok": 1.0,
+ "target_ok": 1.0,
+ "target_unknown_ok": 1.0,
+ "occurred_date_ok": 1.0,
+ "fact_ok": 1.0,
+ "priority_ok": 1.0,
+ "by_difficulty": {
+  "보통": {
+   "n": 30,
+   "acc": 1.0
+  },
+  "쉬움": {
+   "n": 40,
+   "acc": 0.95
+  },
+  "어려움": {
+   "n": 30,
+   "acc": 1.0
+  }
+ },
+ "by_trap": {
+  "abuse_missing_target": {
+   "n": 10,
+   "acc": 1.0
+  },
+  "auction_price": {
+   "n": 10,
+   "acc": 0.8
+  },
+  "bug_missing_record": {
+   "n": 10,
+   "acc": 1.0
+  },
+  "bus_missing_record": {
+   "n": 10,
+   "acc": 1.0
+  },
+  "feature_request": {
+   "n": 10,
+   "acc": 1.0
+  },
+  "macro_session": {
+   "n": 10,
+   "acc": 1.0
+  },
+  "mixed_missing_record": {
+   "n": 10,
+   "acc": 1.0
+  },
+  "raid_missing_record": {
+   "n": 10,
+   "acc": 1.0
+  },
+  "rmt_missing_record": {
+   "n": 10,
+   "acc": 1.0
+  },
+  "support_question": {
+   "n": 10,
+   "acc": 1.0
+  }
+ },
+ "by_mod": {
+  "(없음)": {
+   "n": 80,
+   "acc": 0.975
+  },
+  "form_mismatch": {
+   "n": 20,
+   "acc": 1.0
+  }
+ },
+ "by_type": {
+  "기타": {
+   "n": 20,
+   "acc": 1.0
+  },
+  "고의 트롤": {
+   "n": 20,
+   "acc": 1.0
+  },
+  "욕설·비매너": {
+   "n": 10,
+   "acc": 1.0
+  },
+  "거래 사기": {
+   "n": 20,
+   "acc": 0.9
+  },
+  "현금 거래": {
+   "n": 10,
+   "acc": 1.0
+  },
+  "버그 악용": {
+   "n": 10,
+   "acc": 1.0
+  },
+  "작업장·매크로": {
+   "n": 10,
+   "acc": 1.0
+  }
+ },
+ "confusion_primary": {
+  "거래 사기 → 기타": 2
+ },
+ "confusion_fact": {
+  "unverifiable → unverifiable": 80,
+  "contradicted → contradicted": 10,
+  "supported → supported": 10
+ },
+ "confusion_priority": {
+  "낮음 → 낮음": 90,
+  "높음 → 높음": 10
+ },
+ "high_recall": 1.0,
+ "avg_tool_calls": 1.71,
+ "latency": {
+  "mean": 17.51466,
+  "p50": 17.0685,
+  "p95": 22.15005,
+  "max": 25.877
+ },
+ "cost": {
+  "total_cost_usd": 0.18337876,
+  "avg_cost_usd": 0.0018337876000000001,
+  "cost_per_1k_usd": 1.8337876000000002,
+  "cost_per_correct_usd": 0.001871211836734694
+ },
+ "note": "Codex 추가 100건(확인 불가 80) 시험 측정, 최종 조합",
+ "timestamp": "2026-11-25T11:20:36"
+}

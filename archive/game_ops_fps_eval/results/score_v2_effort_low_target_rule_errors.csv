@@ -1,0 +1,3 @@
+﻿id,difficulty,tags,text,error,gold_priority,pred_priority,rule_priority,self_consistent,gold_fact,pred_fact,fact_ok,gold_repeat,pred_repeat,repeat_ok,gold_level,pred_level,level_ok,gold_E,pred_E,E_exact,E_within1,tool_calls
+gm-055,easy,기본,버그헌터 신고합니다 MT-61002 사막기지에서 맵 이탈 버그 사용. 23시경. 리플레이 있음,,높음,보통,보통,1,supported,unverifiable,0,1,0,0,2,2,1,"{""E1"": 2, ""E2"": 2, ""E3"": 2, ""E4"": 2}","{""E1"": 1, ""E2"": 1, ""E3"": 2, ""E4"": 2}",0.5,1.0,get_match_record > submit_review
+gm-049,hard,기록 불일치,도토리묵이 MT-62790에서 저 계속 따라다니면서 죽였어요. 핵인 듯,,낮음,보통,보통,1,contradicted,unverifiable,0,0,0,1,1,1,1,"{""E1"": 2, ""E2"": 1, ""E3"": 0, ""E4"": 0}","{""E1"": 2, ""E2"": 2, ""E3"": 0, ""E4"": 0}",0.75,1.0,get_match_record > get_player_history > submit_review

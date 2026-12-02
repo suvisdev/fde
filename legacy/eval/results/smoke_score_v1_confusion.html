@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>혼동 행렬 smoke_score_v1</title>
+<style>
+body{font-family:'Malgun Gothic',sans-serif;margin:24px}
+table{border-collapse:collapse} th,td{border:1px solid #bbb;padding:8px 14px;text-align:center;min-width:64px}
+th{background:#f3f4f6} small{font-weight:normal;opacity:.8}
+.legend span{display:inline-block;padding:2px 10px;margin-right:8px;border:1px solid #bbb}
+</style></head><body>
+<h2>혼동 행렬 (종합 점수 0/1/2)</h2>
+<p>run_id: smoke_score_v1 / 모듈: llm_scoring / 모델: claude-haiku-5-5 / 완료 5/5 /
+정확도 100.0% / macro F1 0.6667 / MAE 0.000</p>
+<p class="legend"><span style="background:rgba(37,99,235,.5)">대각선(정답)</span><span style="background:rgba(220,38,38,.5)">비대각선(오답)</span> 칸: 개수, 아래는 행(정답) 기준 비율. INVALID=파싱 실패, 오류=API 오류</p>
+<table><tr><th>정답＼예측</th><th>0</th><th>1</th><th>2</th><th>INVALID</th><th>오류</th></tr>
+<tr><th>0점 <small>(n=0)</small></th><td style="background:rgba(37,99,235,0.00);color:#111"><b>0</b><br><small>0%</small></td><td style="background:rgba(220,38,38,0.00);color:#111"><b>0</b><br><small>0%</small></td><td style="background:rgba(220,38,38,0.00);color:#111"><b>0</b><br><small>0%</small></td><td style="background:rgba(220,38,38,0.00);color:#111"><b>0</b><br><small>0%</small></td><td style="background:rgba(220,38,38,0.00);color:#111"><b>0</b><br><small>0%</small></td></tr><tr><th>1점 <small>(n=4)</small></th><td style="background:rgba(220,38,38,0.00);color:#111"><b>0</b><br><small>0%</small></td><td style="background:rgba(37,99,235,0.80);color:#fff"><b>4</b><br><small>100%</small></td><td style="background:rgba(220,38,38,0.00);color:#111"><b>0</b><br><small>0%</small></td><td style="background:rgba(220,38,38,0.00);color:#111"><b>0</b><br><small>0%</small></td><td style="background:rgba(220,38,38,0.00);color:#111"><b>0</b><br><small>0%</small></td></tr><tr><th>2점 <small>(n=1)</small></th><td style="background:rgba(220,38,38,0.00);color:#111"><b>0</b><br><small>0%</small></td><td style="background:rgba(220,38,38,0.00);color:#111"><b>0</b><br><small>0%</small></td><td style="background:rgba(37,99,235,0.80);color:#fff"><b>1</b><br><small>100%</small></td><td style="background:rgba(220,38,38,0.00);color:#111"><b>0</b><br><small>0%</small></td><td style="background:rgba(220,38,38,0.00);color:#111"><b>0</b><br><small>0%</small></td></tr>
+</table>
+</body></html>

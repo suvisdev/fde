@@ -1,0 +1,1 @@
+﻿id,difficulty,tags,text,error,gold_priority,pred_priority,rule_priority,self_consistent,gold_fact,pred_fact,fact_ok,gold_repeat,pred_repeat,repeat_ok,gold_level,pred_level,level_ok,gold_E,pred_E,E_exact,E_within1,tool_calls

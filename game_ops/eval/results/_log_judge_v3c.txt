@@ -1,0 +1,1 @@
+{"timestamp": "2026-11-25T09:49:18", "run_id": "hl_score_v3c_dev", "n": 100, "judge_errors": 0, "faithful_rate": 0.91, "unsupported_claims": 11}

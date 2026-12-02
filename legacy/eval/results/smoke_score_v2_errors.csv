@@ -1,0 +1,2 @@
+﻿id,category,question,gold_scores,pred_scores,gold_total,pred_total,parse_ok,error
+scr-003,장애,메일이 안 와요. 오늘 오전부터 받은편지함이 비어 있어요. 스팸함도 확인했는데 없습니다. 급한 거래처 메일을 기다리는 중이에요.,m1=1;m2=2;m3=1;m4=2;m5=1;m6=1;m7=2,m1=1;m2=2;m3=1;m4=2;m5=2;m6=1;m7=2,1,2,True,

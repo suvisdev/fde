@@ -1,0 +1,265 @@
+<title>치아보험 RAG 2차 평가</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 레이아웃: 위에서 아래로 읽는 감사 보고서. 요약 수치 → 만든 방법 → 찾은 것 → 문항별 원장(ledger) */
+:root{
+  --paper:#f5f6f4; --sheet:#ffffff; --ink:#1c2420; --sub:#5d6862; --rule:#dfe3df; --tint:#eef2ef;
+  --accent:#1f6f5c; --accent-ink:#ffffff;
+  --good:#1d7a3e; --good-bg:#e4f3e9; --mid:#966a00; --mid-bg:#fbf1d6; --bad:#b4372c; --bad-bg:#fbe6e3; --hold:#5b4fc4; --hold-bg:#ecebfb;
+  --f-body:"IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#141816; --sheet:#1b201d; --ink:#e3e8e4; --sub:#9aa59f; --rule:#2e3531; --tint:#222925;
+  --accent:#5cc2a6; --accent-ink:#0d1411;
+  --good:#5ccf84; --good-bg:#16301f; --mid:#e0b444; --mid-bg:#3a3015; --bad:#ff8577; --bad-bg:#3b1d19; --hold:#aea6ff; --hold-bg:#27244a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#141816; --sheet:#1b201d; --ink:#e3e8e4; --sub:#9aa59f; --rule:#2e3531; --tint:#222925;
+  --accent:#5cc2a6; --accent-ink:#0d1411;
+  --good:#5ccf84; --good-bg:#16301f; --mid:#e0b444; --mid-bg:#3a3015; --bad:#ff8577; --bad-bg:#3b1d19; --hold:#aea6ff; --hold-bg:#27244a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:15px/1.65 var(--f-body)}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:22px}
+h1{font-size:26px;line-height:1.3;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:18px;margin:0 0 10px;text-wrap:balance}
+h3{font-size:15px;margin:0 0 6px}
+p{margin:0}
+.sub{color:var(--sub);font-size:13px}
+.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--accent);font-weight:600}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+section.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:18px 20px;min-width:0}
+.lede{max-width:70ch;color:var(--sub)}
+/* 요약 수치 */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.kpi{background:var(--sheet);padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.kpi .k{font-size:12.5px;color:var(--sub)}
+.kpi .v{font:600 26px/1.2 var(--f-mono)}
+.kpi .d{font-size:12px;color:var(--sub)}
+.kpi .d b{color:var(--ink);font-weight:500}
+/* 만든 방법 */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.step{border:1px solid var(--rule);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.step .n{font:500 12px var(--f-mono);color:var(--accent)}
+.step b{font-size:14px}
+.step span{font-size:12.5px;color:var(--sub)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+/* 찾은 것 */
+.finds{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+.finds li{border-left:3px solid var(--accent);padding:2px 0 2px 12px}
+.finds li b{display:block}
+.finds .ex{margin-top:4px;font-size:13px;color:var(--sub)}
+/* 매트릭스 */
+.matrix{display:grid;grid-template-columns:auto 1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:8px;overflow:hidden;font-size:13.5px}
+.matrix>div{background:var(--sheet);padding:10px 12px;min-width:0}
+.matrix .h{background:var(--tint);font-weight:600;font-size:12.5px}
+.matrix .cell b{font:600 22px var(--f-mono);display:block}
+/* 표 */
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;background:var(--sheet)}
+th,td{padding:7px 9px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{background:var(--tint);font-size:12px;font-weight:600;color:var(--sub);white-space:nowrap;position:sticky;top:0}
+td.c,th.c{text-align:center}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:var(--tint)}
+tbody tr.on td{background:var(--tint);box-shadow:inset 0 0 0 0 var(--accent)}
+tbody tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.pill{display:inline-block;font:500 12px var(--f-mono);padding:1px 7px;border-radius:999px;white-space:nowrap}
+.g{background:var(--good-bg);color:var(--good)} .m{background:var(--mid-bg);color:var(--mid)} .b{background:var(--bad-bg);color:var(--bad)} .h{background:var(--hold-bg);color:var(--hold)}
+.bar{display:flex;align-items:center;gap:8px}
+.bar i{display:block;height:8px;border-radius:4px;background:var(--accent)}
+.bar .track{flex:1;background:var(--tint);border-radius:4px;min-width:60px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+select,button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--sheet);color:var(--ink)}
+button{cursor:pointer}
+button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* 상세 */
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:14px}
+.box{border:1px solid var(--rule);border-radius:8px;padding:12px 14px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.label{font-size:12px;color:var(--sub);font-weight:600;letter-spacing:.02em}
+.quote{background:var(--tint);border-radius:6px;padding:8px 10px;font-size:13.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ans sup{color:var(--accent);font-weight:600}
+.chunk{border-top:1px solid var(--rule);padding-top:6px;font-size:12.5px}
+.chunk .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--sub)}
+.chunk pre{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.55 var(--f-mono);color:var(--ink);max-height:7.5em;overflow:auto}
+.chunk.cut{opacity:.5}
+details summary{cursor:pointer;font-size:13px;color:var(--sub)}
+.note{font-size:12.5px;color:var(--sub)}
+@media (max-width:820px){.two,.detail{grid-template-columns:1fr}.matrix{font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:6px">
+    <div class="eyebrow">RAG 수업 · 실습 8</div>
+    <h1>치아보험 약관 RAG, 어려운 평가셋으로 다시 재기</h1>
+    <p class="lede">policy.pdf 294쪽 중 랜덤 100쪽에서 리프 섹션 40개를 뽑아 Claude Haiku 5.5로 가입자 말투의 질문을 만들고, 이전 실습의 베이스라인 RAG(하이브리드 검색 → 리랭커 → 근거 답변)로 평가했습니다.</p>
+    <p class="sub" id="runinfo"></p>
+  </header>
+
+  <div class="kpis" id="kpis" aria-label="요약 수치"></div>
+
+  <section class="sheet">
+    <h2>무엇을 찾았나</h2>
+    <ul class="finds" id="finds"></ul>
+  </section>
+
+  <section class="sheet">
+    <h2>검색과 답변을 같이 보면</h2>
+    <p class="sub" style="margin-bottom:10px">질문 40개를 검색 성공 여부(정답 쪽이 Top-5에 있나)와 답변 결과로 나눈 것. <span id="mxrun"></span></p>
+    <div class="matrix" id="matrix"></div>
+  </section>
+
+  <section class="sheet">
+    <h2>질문 유형별</h2>
+    <div class="tablewrap"><table id="bytype"></table></div>
+  </section>
+
+  <section class="sheet">
+    <h2>평가셋을 만든 방법</h2>
+    <div class="flow" id="flow"></div>
+    <div class="two" style="margin-top:14px">
+      <div class="box"><div class="label">RAG에 넣은 청크 (베이스라인과 같은 방식)</div><p id="ragdesc" class="note"></p></div>
+      <div class="box"><div class="label">문제 생성에만 쓴 청크 (RAG에는 안 씀)</div><p id="leafdesc" class="note"></p></div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <h2>문항별 결과</h2>
+    <div class="controls">
+      <label class="sub" for="runSel">실행</label><select id="runSel"></select>
+      <span class="sub">·</span>
+      <button data-f="all" class="on">전체</button><button data-f="miss">검색 실패</button><button data-f="wrong">정답 일치 0~1</button><button data-f="held">보류</button>
+    </div>
+    <div class="tablewrap"><table id="ledger"></table></div>
+    <div id="detail"></div>
+  </section>
+
+  <p class="sub">점수: 정답 일치 = 모범답안과 비교 (2 일치 / 1 일부 / 0 틀림·보류), 근거 충실도 = 답변기가 받은 청크로 뒷받침되나 (2 모두 / 1 일부 / 0 어긋남). 채점은 모두 Claude Haiku 5.5. 정답 쪽 = 100쪽 코퍼스 중 근거 문장이 들어 있는 쪽 전부.</p>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pct = x => `${Math.round(x * 100)}%`;
+const f2 = x => x == null ? '-' : x.toFixed(2);
+const pill = (s, txt) => `<span class="pill ${s === 2 ? 'g' : s === 1 ? 'm' : 'b'}">${txt ?? s}</span>`;
+let D, run, filter = 'all', cur = null;
+
+fetch('data.json').then(r => r.json()).then(d => { D = d; init(); }).catch(e => { $('#kpis').innerHTML = `<div class="kpi"><span class="k">data.json을 읽지 못했습니다</span><span class="d">${esc(e.message)}</span></div>`; });
+
+const ver = r => r.config.module === 'answer_v1' ? 'v1' : 'v2';
+function avg(runs, fn) { return runs.reduce((a, r) => a + fn(r), 0) / runs.length; }
+
+function init() {
+  const base = D.runs.filter(r => ver(r) === 'v2'), v1 = D.runs.filter(r => ver(r) === 'v1');
+  const S = (rs, k) => avg(rs, r => r.summary[k]);
+  $('#runinfo').textContent = `베이스라인 = 현재 answer.py(v2) ${base.length}번, 비교용 처음 버전(v1) ${v1.length}번 실행 · 수치는 실행 평균`;
+  const k = [
+    ['Hit@5', pct(S(base, 'hit5')), `정답 쪽이 Top-5에 하나라도`, `v1 ${pct(S(v1, 'hit5'))} · 1차 100%`],
+    ['MRR', f2(S(base, 'mrr')), '첫 정답 순위의 역수 평균', `v1 ${f2(S(v1, 'mrr'))} · 1차 1.00`],
+    ['정답 일치', f2(S(base, 'correct_avg')), '0~2, 모범답안 기준', `v1 ${f2(S(v1, 'correct_avg'))}`],
+    ['근거 충실도', f2(S(base, 'faith_avg')), '0~2, 답한 문항만', `v1 ${f2(S(v1, 'faith_avg'))} · 1차 1.89`],
+    ['보류', `${S(base, 'held').toFixed(1)}개`, '40개 모두 답이 있는 질문', `v1 ${S(v1, 'held').toFixed(1)}개`],
+    ['quote 검사 통과', pct(avg(base, r => r.summary.quote_ok / Math.max(1, r.summary.quote_n))), '인용 문장이 청크 원문에 있음', `v1 ${pct(avg(v1, r => r.summary.quote_ok / Math.max(1, r.summary.quote_n)))}`],
+  ];
+  $('#kpis').innerHTML = k.map(([a, b, c, d]) => `<div class="kpi"><span class="k">${a}</span><span class="v">${b}</span><span class="d">${c}</span><span class="d"><b>${d}</b></span></div>`).join('');
+  $('#finds').innerHTML = FINDINGS.map(([t, x]) => `<li><b>${t}</b><div class="ex">${x}</div></li>`).join('');
+
+  const st = D.stats;
+  $('#flow').innerHTML = [
+    ['1', '랜덤 100쪽', `294쪽 중 seed ${D.pages.seed}로 100쪽. 이어진 쪽 묶음 ${st.runs}개`],
+    ['2', 'Docling 파싱', 'CPU, OCR 끔, 기본 파이프라인 (실습 2와 같은 파서)'],
+    ['3', '리프 섹션 청킹', `마크다운 제목 아래 본문이 있는 섹션만, 100자 미만 제외 → ${st.leaf_chunks}개`],
+    ['4', '40개 랜덤 추출', '같은 seed로 리프 섹션 40개'],
+    ['5', 'Haiku 5.5로 출제', '구어체 질문 · 모범답안 · 근거 문장. 근거 문장이 원문에 있는지 코드로 확인 (40/40)'],
+    ['6', '정답 쪽', `근거 문장이 들어 있는 쪽 전부. 같은 조항이 특약마다 반복돼 여러 쪽인 문항 ${D.eval_set.filter(q => q.gold_pages.length > 1).length}개`],
+  ].map(([n, b, s]) => `<div class="step"><span class="n">${n}</span><b>${b}</b><span>${s}</span></div>`).join('');
+  $('#ragdesc').textContent = `같은 100쪽 md를 이어진 쪽끼리 붙이고 '제n조'·'제n관'에서 자른 뒤 조 안에서 200자/40자 겹침. ${st.rag_chunks}개, 평균 ${st.rag_avg}자. 조 제목을 못 찾은 청크 ${st.rag_no_clause}개(요약서·부표·법령 등). e5-small 벡터 + BM25(kiwi) → RRF → 리랭커 Top-5 → threshold −3, 1위−4 상대 컷.`;
+  $('#leafdesc').textContent = `마크다운 제목(#) 구조의 리프 섹션 ${st.leaf_chunks}개, 평균 ${st.leaf_avg}자, 최대 ${st.leaf_max}자. 섹션 하나가 완결된 내용이라 질문·모범답안·근거가 한 덩어리 안에서 나오게 하려는 것. RAG 청킹과 분리해서, 검색 방식이 시험 문제를 미리 보지 않게 함.`;
+
+  $('#runSel').innerHTML = D.runs.map((r, i) => `<option value="${i}">${r.tag} (${ver(r)}${ver(r) === 'v2' ? ', 베이스라인' : ''})</option>`).join('');
+  $('#runSel').value = String(D.runs.indexOf(base[0]));
+  $('#runSel').onchange = () => { cur = null; render(); };
+  document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filter = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.classList.toggle('on', x === b)); render(); });
+  render();
+}
+
+function render() {
+  run = D.runs[+$('#runSel').value];
+  const R = run.results;
+  // 매트릭스
+  const cnt = (hit, fn) => R.filter(x => x.hit === hit && fn(x)).length;
+  const c2 = x => !x.held && x.correct.score === 2, c1 = x => !x.held && x.correct.score < 2, ch = x => x.held;
+  $('#mxrun').textContent = `(${run.tag} 실행 기준)`;
+  $('#matrix').innerHTML = `<div class="h"></div><div class="h">검색 성공 (Top-5에 정답 쪽)</div><div class="h">검색 실패</div>` +
+    [['정답 일치 2', c2], ['답했지만 0~1점', c1], ['보류', ch]].map(([lab, fn]) =>
+      `<div class="h">${lab}</div><div class="cell"><b>${cnt(true, fn)}</b></div><div class="cell"><b>${cnt(false, fn)}</b></div>`).join('');
+  // 유형별
+  const types = [...new Set(D.eval_set.map(q => q.qtype))];
+  $('#bytype').innerHTML = `<thead><tr><th>유형</th><th class="c">문항</th><th>Hit@5</th><th>정답 일치 평균</th><th class="c">보류</th></tr></thead><tbody>` + types.map(t => {
+    const xs = R.filter(x => x.qtype === t), h = xs.filter(x => x.hit).length / xs.length, c = xs.reduce((a, x) => a + x.correct.score, 0) / xs.length;
+    return `<tr style="cursor:default"><td>${t}</td><td class="c num">${xs.length}</td><td><div class="bar"><div class="track"><i style="width:${h * 100}%"></i></div><span class="num">${pct(h)}</span></div></td><td><div class="bar"><div class="track"><i style="width:${c / 2 * 100}%"></i></div><span class="num">${c.toFixed(2)}</span></div></td><td class="c num">${xs.filter(x => x.held).length}</td></tr>`;
+  }).join('') + '</tbody>';
+  // 원장
+  const keep = x => filter === 'all' || (filter === 'miss' && !x.hit) || (filter === 'wrong' && x.correct.score < 2) || (filter === 'held' && x.held);
+  const rows = R.filter(keep);
+  $('#ledger').innerHTML = `<thead><tr><th>id</th><th>질문</th><th>유형</th><th class="c">정답 쪽</th><th class="c">첫 정답 순위</th><th class="c">정답 일치</th><th class="c">근거 충실도</th></tr></thead><tbody>` +
+    rows.map(x => `<tr data-id="${x.id}" class="${cur === x.id ? 'on' : ''}" tabindex="0"><td class="num">${x.id}</td><td>${esc(x.question)}</td><td>${x.qtype}</td><td class="c num">${x.gold_pages.join(', ')}</td>
+      <td class="c">${x.first_hit ? `<span class="pill ${x.first_hit === 1 ? 'g' : 'm'}">${x.first_hit}위</span>` : '<span class="pill b">없음</span>'}</td>
+      <td class="c">${x.held ? '<span class="pill h">보류</span>' : pill(x.correct.score)}</td><td class="c">${x.faith ? pill(x.faith.score) : '-'}</td></tr>`).join('') +
+    (rows.length ? '' : '<tr><td colspan="7" class="sub">해당 문항 없음</td></tr>') + '</tbody>';
+  document.querySelectorAll('#ledger tbody tr[data-id]').forEach(tr => {
+    const go = () => { cur = tr.dataset.id; render(); document.getElementById('detail').scrollIntoView({block: 'nearest'}); };
+    tr.onclick = go; tr.onkeydown = e => { if (e.key === 'Enter') go(); };
+  });
+  showDetail();
+}
+
+function showDetail() {
+  const x = run.results.find(r => r.id === cur);
+  if (!x) { $('#detail').innerHTML = '<p class="note" style="margin-top:10px">행을 누르면 모범답안, 근거 문장, 검색된 청크, 답변과 채점 이유가 여기에 나옵니다.</p>'; return; }
+  const q = D.eval_set.find(e => e.id === x.id), gold = new Set(x.gold_pages);
+  const chunks = x.ranked.map((c, i) => {
+    const hit = c.pages.some(p => gold.has(p)), kept = x.kept.includes(c.chunk_id);
+    return `<div class="chunk ${kept ? '' : 'cut'}"><div class="meta"><span class="num">${i + 1}위 · 리랭커 ${c.score.toFixed(2)}</span><span>${c.pages.join('~')}쪽</span>${hit ? '<span class="pill g">정답 쪽</span>' : ''}<span>${esc(c.clause || '(조항 없음)')}</span>${kept ? '' : '<span class="pill b">컷</span>'}</div><pre>${esc(c.text)}…</pre></div>`;
+  }).join('');
+  const cites = x.citations.map(c => `<div class="note">[${c.n}] p.${c.page} ${esc(c.clause)} · ${c.quote_check === 'missing' ? '<span class="pill b">원문에 없음</span>' : '<span class="pill g">원문 확인</span>'}<div class="quote" style="margin-top:3px">${esc(c.quote)}</div></div>`).join('');
+  $('#detail').innerHTML = `<div class="detail">
+    <div class="box">
+      <div class="label">${x.id} · ${x.qtype} · 출처 ${esc(q.source_path)} (${q.source_pages[0]}${q.source_pages[1] !== q.source_pages[0] ? '~' + q.source_pages[1] : ''}쪽)</div>
+      <h3>${esc(x.question)}</h3>
+      <div class="label">모범답안</div><div class="quote">${esc(q.gold_answer)}</div>
+      <div class="label">근거 문장 (원문 그대로)</div><div class="quote">${esc(q.evidence)}</div>
+      <details><summary>출제에 쓴 리프 섹션 원문</summary><div class="quote" style="margin-top:6px;max-height:16em;overflow:auto">${esc(q.source_text)}</div></details>
+      <div class="label">검색 Top-5 (정답 쪽 ${x.gold_pages.join(', ')})</div>${chunks}
+    </div>
+    <div class="box">
+      <div class="label">답변 ${x.held ? '<span class="pill h">보류</span>' : ''}</div>
+      <div class="quote ans">${esc(x.answer).replace(/\[(\d+)\]/g, '<sup>[$1]</sup>')}</div>
+      ${x.held ? `<div class="note">보류 이유: ${esc(x.hold_reason)}</div>` : cites}
+      <div class="label">정답 일치 ${pill(x.correct.score)}</div><div class="note">${esc(x.correct.reason)}</div>
+      ${x.faith ? `<div class="label">근거 충실도 ${pill(x.faith.score)} ${x.faith.citation_ok ? '' : '<span class="pill b">인용 번호 어긋남</span>'}</div><div class="note">${esc(x.faith.reason)}</div>
+        ${x.faith.unsupported.length ? `<div class="label">근거 없는 문장</div>${x.faith.unsupported.map(u => `<div class="quote">${esc(u)}</div>`).join('')}` : ''}` : ''}
+    </div></div>`;
+}
+
+const FINDINGS = [
+  ['검색은 여전히 강하다',
+   'Hit@5 95%, MRR 0.86 (1차 평가는 1.00). 근거 문장 자체가 Top-5 청크 안에 들어온 문항은 37/40, 1위 청크에 들어온 문항은 25/40. 검색에서 놓친 건 e01(목차 쪽), e21(임플란트 뼈이식 정의) 두 개뿐이다.'],
+  ['점수를 깎은 건 대부분 보류다',
+   '40문항 모두 답이 약관 안에 있는데 베이스라인은 13~14개를 "약관에서 찾을 수 없습니다"로 보류했다. 정답 일치 0점 14~15개 중 13~14개가 보류다. 답한 문항만 보면 정답 일치 2점 비율이 78~85%로, 답을 하면 대체로 맞는다.'],
+  ['threshold −3이 정답 청크를 7개 잘랐다 (4번 실행 모두 같음)',
+   'e16·e21·e24·e34·e37·e38·e39는 리랭커 1위 점수가 −3 미만이라 LLM을 부르기 전에 보류됐다. 그중 6개는 정답 쪽이 Top-5에 있었다. e37("넘어진 게 아니라 원래 몸이 안 좋았는데 작은 자극으로 나빠졌어요")은 근거 문장이 든 청크가 1위인데 점수가 −5.2였다. 구어체 질문은 약관 문장과 표현이 멀어 리랭커 점수가 낮게 나온다. −3은 1차 16문항(36~45쪽, 치과 용어 질문)에 맞춘 값이라 평가셋이 바뀌자 맞지 않았다.'],
+  ['모델도 5~7개를 스스로 보류했다',
+   'e31(상급종합병원 지정 기준)은 근거 청크가 리랭커 5.68로 1위였는데도 보류했다. 부록의 의료법 조문이라 "보험 약관 상담원" 역할과 "약관 문서만 근거" 규칙 아래에서 관련 없다고 본 것으로 보인다 (추정). e06(가입 전 충치 → 신경치료)은 "지급하지 않는 사유" 표가 200자로 잘려 해당 칸이 다른 청크로 갔다.'],
+  ['200자 고정 청크가 조건과 결과를 갈라놓는다',
+   'e03(간편심사 가입 후 3개월 안에 일반심사 가입)은 청크에 조건 목록만 있고 "무효"라는 결과는 앞 청크 제목에 있었다. 모델은 "효력은 확인할 수 없다"고 정직하게 답해 근거 충실도는 1점, 정답 일치는 0점이었다. 근거에 충실한 답이라도 정답을 맞힌다는 보장은 없다.'],
+  ['v2 수정은 인용을 깨끗하게 했지만 보류를 늘렸다',
+   'quote 검사 통과 v1 약 72% → v2 100%, 인용 번호 맞음 v1 약 64% → v2 약 94%. 대신 보류가 v1 12개 → v2 평균 13.5개로 늘어 정답 일치는 v1 1.28 → v2 1.18로 낮다. "인용이 원문에 없으면 보류"와 상대 컷이 정답까지 일부 걸러낸 것. 실행 2번씩이라 0.1 차이는 흔들림 안일 수 있다.'],
+  ['다음에 바꿔 볼 것',
+   '① threshold를 낮추거나 없애고 보류를 모델 판단에만 맡겨 보기. 보류 점검 질문(1차 h01~h06)과 같이 재야 놓침과 헛답을 함께 볼 수 있다. ② 조 단위 청크를 200자로 자르지 말고 키우기, 또는 표를 통째로 두기. ③ 역할 문구를 "약관(부록 법령 포함)"으로 넓히기. 각 변경은 이 평가셋으로 다시 재서 비교한다.'],
+];
+</script>

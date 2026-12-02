@@ -1,0 +1,104 @@
+run_id=pipe_final_target_rule task=pipe variant=v2 effort=default history=selected 전체 60 · 이미 끝남 0 · 실행 60
+[1/60] gm-012 O 11.121s 
+[2/60] gm-024 O 11.325s 
+[3/60] gm-039 O 11.802s 
+[4/60] gm-055 X 20.776s 
+[5/60] gm-017 O 11.303s 
+[6/60] gm-056 O 10.699s 
+[7/60] gm-021 O 11.213s 
+[8/60] gm-059 O 7.179s 
+[9/60] gm-034 O 8.374s 
+[10/60] gm-010 O 9.631s 
+[11/60] gm-020 O 12.309s 
+[12/60] gm-037 O 7.005s 
+[13/60] gm-032 O 5.907s 
+[14/60] gm-046 O 9.784s 
+[15/60] gm-050 O 8.005s 
+[16/60] gm-031 O 11.591s 
+[17/60] gm-004 O 9.901s 
+[18/60] gm-022 O 9.999s 
+[19/60] gm-051 O 10.392s 
+[20/60] gm-030 O 9.521s 
+[21/60] gm-005 O 10.944s 
+[22/60] gm-011 O 8.625s 
+[23/60] gm-060 O 9.548s 
+[24/60] gm-042 O 8.324s 
+[25/60] gm-023 O 10.285s 
+[26/60] gm-025 O 9.59s 
+[27/60] gm-001 O 10.016s 
+[28/60] gm-026 O 9.891s 
+[29/60] gm-045 O 11.373s 
+[30/60] gm-019 O 10.165s 
+[31/60] gm-053 O 13.272s 
+[32/60] gm-029 O 9.937s 
+[33/60] gm-040 O 10.389s 
+[34/60] gm-027 O 10.464s 
+[35/60] gm-036 O 8.971s 
+[36/60] gm-049 O 13.303s 
+[37/60] gm-013 O 11.261s 
+[38/60] gm-033 O 6.317s 
+[39/60] gm-043 O 10.961s 
+[40/60] gm-054 O 10.912s 
+[41/60] gm-014 O 11.592s 
+[42/60] gm-047 O 9.467s 
+[43/60] gm-058 O 10.878s 
+[44/60] gm-003 O 9.265s 
+[45/60] gm-028 O 10.263s 
+[46/60] gm-038 O 11.598s 
+[47/60] gm-052 O 6.296s 
+[48/60] gm-035 O 8.834s 
+[49/60] gm-006 O 11.034s 
+[50/60] gm-044 O 11.201s 
+[51/60] gm-009 O 9.6s 
+[52/60] gm-057 O 10.277s 
+[53/60] gm-007 O 11.483s 
+[54/60] gm-016 O 9.64s 
+[55/60] gm-015 O 10.88s 
+[56/60] gm-048 X 9.216s 
+[57/60] gm-018 O 10.603s 
+[58/60] gm-041 O 9.684s 
+[59/60] gm-002 O 11.431s 
+[60/60] gm-008 O 11.301s 
+
+============================================================
+요약 (finished) run_id=pipe_final_target_rule
+  status: finished
+  task: pipe
+  model: claude-haiku-5-5
+  variant: v2
+  effort: default
+  history_mode: selected
+  n_total: 60
+  n_done: 60
+  error_count: 0
+  accuracy: 0.9667
+  macro_f1: 0.9642
+  f1_높음: 0.9615
+  f1_보통: 0.9524
+  f1_낮음: 0.9787
+  game_id_ok: 1.0
+  target_ok: 1.0
+  self_consistent: 0.9833
+  fact_ok: 0.9333
+  repeat_ok: 1.0
+  level_ok: 0.9667
+  E_exact: 0.9333
+  E_within1: 1.0
+  acc_easy: 0.9167
+  acc_medium: 1.0
+  acc_hard: 0.963
+  lat_mean: 10.282
+  lat_p50: 10.281
+  lat_p95: 12.357
+  lat_max: 20.776
+  total_input_tokens: 75676
+  total_cache_read_tokens: 539391
+  total_cache_write_tokens: 25129
+  total_output_tokens: 91895
+  total_cost_usd: 0.06205
+  avg_cost_usd: 0.001034
+  cost_per_1k_usd: 1.034169
+  cost_per_correct_usd: 0.00107
+  refusals: 0
+결과: C:\Users\suteagy\Documents\fde\game_ops\eval\results\pipe_final_target_rule_items.csv
+요약: C:\Users\suteagy\Documents\fde\game_ops\eval\results\pipe_summary.csv

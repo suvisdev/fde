@@ -1,0 +1,133 @@
+{
+  "_comment": "게임 운영 신고 검토 서비스용 더미 DB. 기준일은 2026-11-23. 모든 값은 가상 데이터.",
+  "players": {
+    "불꽃난다":   {"player_id": "P1001", "level": 87, "joined": "2025-03-02"},
+    "조용한늑대": {"player_id": "P1002", "level": 54, "joined": "2024-11-19"},
+    "xXSniperXx": {"player_id": "P1003", "level": 120, "joined": "2023-07-08"},
+    "감자도둑":   {"player_id": "P1004", "level": 33, "joined": "2026-08-14"},
+    "버그헌터":   {"player_id": "P1005", "level": 66, "joined": "2025-12-01"},
+    "달빛기사":   {"player_id": "P1006", "level": 78, "joined": "2024-05-23"},
+    "초보탈출":   {"player_id": "P1007", "level": 12, "joined": "2026-10-30"},
+    "Raven":      {"player_id": "P1008", "level": 140, "joined": "2022-02-11"},
+    "파란하늘":   {"player_id": "P1009", "level": 45, "joined": "2025-06-17"},
+    "민트초코":   {"player_id": "P1010", "level": 39, "joined": "2025-09-05"},
+    "핑크곰":     {"player_id": "P1011", "level": 58, "joined": "2024-12-25"},
+    "냥냥펀치":   {"player_id": "P1012", "level": 71, "joined": "2024-08-08"},
+    "검은고양이": {"player_id": "P1013", "level": 95, "joined": "2023-10-10"},
+    "도토리묵":   {"player_id": "P1014", "level": 22, "joined": "2026-09-21"}
+  },
+  "matches": {
+    "MT-58213": {
+      "mode": "랭크 5대5", "map": "폐공장", "date": "2026-11-21 21:14",
+      "participants": [
+        {"nickname": "불꽃난다",   "team": "A", "kills": 31, "deaths": 2,  "headshot_rate": 0.91, "anticheat_flags": ["aim_snap", "wall_track"]},
+        {"nickname": "조용한늑대", "team": "A", "kills": 8,  "deaths": 11, "headshot_rate": 0.22, "anticheat_flags": []},
+        {"nickname": "파란하늘",   "team": "B", "kills": 6,  "deaths": 14, "headshot_rate": 0.19, "anticheat_flags": []},
+        {"nickname": "민트초코",   "team": "B", "kills": 9,  "deaths": 13, "headshot_rate": 0.25, "anticheat_flags": []}
+      ],
+      "chat_log": [
+        {"t": "03:12", "nickname": "파란하늘", "msg": "저 사람 벽 너머로 따라오는데?"},
+        {"t": "11:40", "nickname": "민트초코", "msg": "헤드만 계속 맞네"},
+        {"t": "18:02", "nickname": "불꽃난다", "msg": "ㅋㅋ 실력임"}
+      ]
+    },
+    "MT-60457": {
+      "mode": "일반 5대5", "map": "항구", "date": "2026-11-22 19:30",
+      "participants": [
+        {"nickname": "xXSniperXx", "team": "A", "kills": 12, "deaths": 9,  "headshot_rate": 0.33, "anticheat_flags": []},
+        {"nickname": "초보탈출",   "team": "A", "kills": 0,  "deaths": 3,  "headshot_rate": 0.0,  "anticheat_flags": [], "afk_seconds": 540},
+        {"nickname": "핑크곰",     "team": "A", "kills": 7,  "deaths": 10, "headshot_rate": 0.21, "anticheat_flags": []},
+        {"nickname": "냥냥펀치",   "team": "B", "kills": 15, "deaths": 6,  "headshot_rate": 0.29, "anticheat_flags": []}
+      ],
+      "chat_log": [
+        {"t": "02:05", "nickname": "핑크곰",     "msg": "초보탈출님 어디 계세요?"},
+        {"t": "04:47", "nickname": "xXSniperXx", "msg": "야 이 XX 같은 놈아 게임 접어라"},
+        {"t": "05:10", "nickname": "xXSniperXx", "msg": "니네 부모님은 뭐하시냐"},
+        {"t": "09:31", "nickname": "핑크곰",     "msg": "욕 좀 그만하세요"},
+        {"t": "12:58", "nickname": "xXSniperXx", "msg": "닥쳐 XX아"}
+      ]
+    },
+    "MT-61002": {
+      "mode": "랭크 5대5", "map": "사막기지", "date": "2026-11-20 23:05",
+      "participants": [
+        {"nickname": "버그헌터",   "team": "A", "kills": 24, "deaths": 1,  "headshot_rate": 0.41, "anticheat_flags": [], "out_of_bounds_seconds": 410},
+        {"nickname": "검은고양이", "team": "B", "kills": 5,  "deaths": 17, "headshot_rate": 0.27, "anticheat_flags": []},
+        {"nickname": "냥냥펀치",   "team": "B", "kills": 7,  "deaths": 15, "headshot_rate": 0.30, "anticheat_flags": []}
+      ],
+      "chat_log": [
+        {"t": "06:20", "nickname": "검은고양이", "msg": "맵 밖에서 쏘는 거 같은데"},
+        {"t": "06:55", "nickname": "버그헌터",   "msg": "여기 벽 뚫리는 거 몰랐음?"}
+      ]
+    },
+    "MT-61550": {
+      "mode": "일반 5대5", "map": "설원", "date": "2026-11-22 14:12",
+      "participants": [
+        {"nickname": "달빛기사", "team": "A", "kills": 10, "deaths": 8,  "headshot_rate": 0.28, "anticheat_flags": []},
+        {"nickname": "도토리묵", "team": "B", "kills": 4,  "deaths": 12, "headshot_rate": 0.15, "anticheat_flags": []},
+        {"nickname": "핑크곰",   "team": "B", "kills": 9,  "deaths": 9,  "headshot_rate": 0.24, "anticheat_flags": []}
+      ],
+      "chat_log": [
+        {"t": "01:30", "nickname": "달빛기사", "msg": "다들 화이팅"},
+        {"t": "08:44", "nickname": "도토리묵", "msg": "아 또 죽었네"},
+        {"t": "15:02", "nickname": "달빛기사", "msg": "gg 수고하셨습니다"}
+      ]
+    },
+    "MT-62018": {
+      "mode": "랭크 5대5", "map": "폐공장", "date": "2026-11-23 10:48",
+      "participants": [
+        {"nickname": "Raven",      "team": "A", "kills": 18, "deaths": 7,  "headshot_rate": 0.38, "anticheat_flags": []},
+        {"nickname": "검은고양이", "team": "A", "kills": 11, "deaths": 9,  "headshot_rate": 0.31, "anticheat_flags": []},
+        {"nickname": "민트초코",   "team": "B", "kills": 7,  "deaths": 13, "headshot_rate": 0.20, "anticheat_flags": []}
+      ],
+      "chat_log": [
+        {"t": "07:15", "nickname": "Raven",    "msg": "에임 연습 좀 하고 오셈 ㅋ"},
+        {"t": "07:40", "nickname": "민트초코", "msg": "핵 아님?"},
+        {"t": "16:20", "nickname": "Raven",    "msg": "gg"}
+      ]
+    },
+    "MT-62790": {
+      "mode": "일반 5대5", "map": "항구", "date": "2026-11-23 13:20",
+      "participants": [
+        {"nickname": "초보탈출",   "team": "A", "kills": 1, "deaths": 15, "headshot_rate": 0.05, "anticheat_flags": [], "team_damage": 1240},
+        {"nickname": "조용한늑대", "team": "A", "kills": 9, "deaths": 8,  "headshot_rate": 0.24, "anticheat_flags": []},
+        {"nickname": "도토리묵",   "team": "B", "kills": 13, "deaths": 5, "headshot_rate": 0.27, "anticheat_flags": []}
+      ],
+      "chat_log": [
+        {"t": "03:02", "nickname": "조용한늑대", "msg": "왜 저를 쏘세요?"},
+        {"t": "03:30", "nickname": "초보탈출",   "msg": "ㅋㅋㅋ 재밌네"},
+        {"t": "10:11", "nickname": "조용한늑대", "msg": "팀킬 계속하시네요"}
+      ]
+    }
+  },
+  "trades": {
+    "TR-7781": {"date": "2026-11-21 18:02", "seller": "감자도둑", "buyer": "파란하늘", "item": "전설 무기 스킨 '용의 숨결'", "price_gold": 50000, "buyer_paid": true, "item_delivered": false, "status": "미완료(판매자 미전달)"},
+    "TR-7802": {"date": "2026-11-22 12:40", "seller": "냥냥펀치", "buyer": "도토리묵", "item": "희귀 캐릭터 의상 '눈꽃'", "price_gold": 12000, "buyer_paid": true, "item_delivered": true, "status": "완료"},
+    "TR-7815": {"date": "2026-11-22 20:15", "seller": "감자도둑", "buyer": "민트초코", "item": "전설 무기 스킨 '용의 숨결'", "price_gold": 48000, "buyer_paid": true, "item_delivered": false, "status": "미완료(판매자 미전달)"}
+  },
+  "report_history": [
+    {"report_id": "RP-1001", "date": "2026-10-28", "target": "불꽃난다",   "type": "핵·부정행위", "result": "검토중",   "summary": "에임봇 의심 신고"},
+    {"report_id": "RP-1002", "date": "2026-11-05", "target": "불꽃난다",   "type": "핵·부정행위", "result": "검토중",   "summary": "벽 너머 추적 의심"},
+    {"report_id": "RP-0874", "date": "2026-10-12", "target": "불꽃난다",   "type": "욕설·비매너", "result": "기각",     "summary": "채팅 도발, 욕설 없음"},
+    {"report_id": "RP-0990", "date": "2026-09-14", "target": "xXSniperXx", "type": "욕설·비매너", "result": "제재",     "summary": "패드립 채팅"},
+    {"report_id": "RP-1010", "date": "2026-11-02", "target": "xXSniperXx", "type": "욕설·비매너", "result": "제재",     "summary": "반복 욕설"},
+    {"report_id": "RP-1033", "date": "2026-11-18", "target": "xXSniperXx", "type": "욕설·비매너", "result": "검토중",   "summary": "팀원 비하"},
+    {"report_id": "RP-1040", "date": "2026-11-21", "target": "감자도둑",   "type": "사기·거래",   "result": "검토중",   "summary": "아이템 미전달"},
+    {"report_id": "RP-0951", "date": "2026-08-30", "target": "버그헌터",   "type": "버그 악용",   "result": "제재",     "summary": "사막기지 벽 통과 버그 사용"},
+    {"report_id": "RP-1050", "date": "2026-11-20", "target": "달빛기사",   "type": "욕설·비매너", "result": "기각",     "summary": "욕설 신고, 로그 확인 결과 욕설 없음"},
+    {"report_id": "RP-0201", "date": "2024-03-03", "target": "Raven",      "type": "핵·부정행위", "result": "기각",     "summary": "에임 의심, 정상 판정"},
+    {"report_id": "RP-0233", "date": "2024-04-17", "target": "Raven",      "type": "욕설·비매너", "result": "제재",     "summary": "욕설 채팅"},
+    {"report_id": "RP-0290", "date": "2024-06-01", "target": "Raven",      "type": "핵·부정행위", "result": "기각",     "summary": "에임 의심, 정상 판정"},
+    {"report_id": "RP-0315", "date": "2024-07-22", "target": "Raven",      "type": "욕설·비매너", "result": "제재",     "summary": "도발 채팅"},
+    {"report_id": "RP-0402", "date": "2024-10-09", "target": "Raven",      "type": "핵·부정행위", "result": "기각",     "summary": "에임 의심, 정상 판정"},
+    {"report_id": "RP-0457", "date": "2025-01-15", "target": "Raven",      "type": "욕설·비매너", "result": "기각",     "summary": "도발, 욕설 없음"},
+    {"report_id": "RP-1061", "date": "2026-11-22", "target": "초보탈출",   "type": "욕설·비매너", "result": "검토중",   "summary": "잠수(AFK)"}
+  ],
+  "sanctions": [
+    {"target": "불꽃난다",   "date": "2026-10-20", "type": "계정 정지 7일", "reason": "부정 프로그램 의심(자동 탐지)", "active": false},
+    {"target": "xXSniperXx", "date": "2026-09-15", "type": "채팅 금지 3일", "reason": "욕설",                          "active": false},
+    {"target": "xXSniperXx", "date": "2026-11-03", "type": "채팅 금지 14일", "reason": "반복 욕설",                    "active": false},
+    {"target": "버그헌터",   "date": "2026-08-31", "type": "계정 정지 3일", "reason": "버그 악용",                     "active": false},
+    {"target": "Raven",      "date": "2024-04-18", "type": "채팅 금지 1일", "reason": "욕설",                          "active": false},
+    {"target": "Raven",      "date": "2024-07-23", "type": "채팅 금지 3일", "reason": "도발",                          "active": false}
+  ]
+}

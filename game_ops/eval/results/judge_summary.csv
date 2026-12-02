@@ -1,0 +1,6 @@
+﻿timestamp,run_id,n,judge_errors,faithful_rate,unsupported_claims
+2026-11-25T09:40:22,hl_score_v3_dev,100,0,0.77,33
+2026-11-25T09:49:18,hl_score_v3c_dev,100,0,0.91,11
+2026-11-25T10:43:23,hl_score_v3_dev@심사v2,100,0,0.89,13
+2026-11-25T10:45:32,hl_score_v3c_dev@심사v2,100,0,0.99,1
+2026-11-25T10:50:02,hl_pipe_final_test@심사v2,200,0,0.945,11

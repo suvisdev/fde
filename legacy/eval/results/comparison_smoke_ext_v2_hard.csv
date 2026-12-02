@@ -1,0 +1,3 @@
+﻿run_id,n,n_error,n_correct,accuracy,lat_mean,lat_p50,lat_p95,lat_max,input_tokens,output_tokens,cache_read,cache_write,total_cost_usd,cost_per_1k_usd,cost_per_correct_usd,d_accuracy_pp,lat_p50_ratio,lat_p95_ratio,cost_ratio,baseline
+smoke_ext_v2_hard,6,0,6,1.0,2.956667,2.955,3.3425,3.36,15038,2879,0,0,0.002943,0.49055,0.000491,0.0,1.0,1.0,1.0,smoke_ext_v2_hard
+smoke_ext_v1_hard,6,0,5,0.833333,2.476667,2.035,4.4125,5.15,656,2532,0,0,0.001332,0.221933,0.000266,-16.666667,0.688663,1.32012,0.452417,smoke_ext_v2_hard

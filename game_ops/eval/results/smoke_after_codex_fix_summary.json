@@ -1,0 +1,107 @@
+{
+ "run_id": "smoke_after_codex_fix",
+ "task": "pipe",
+ "variant": "cv2-ev3-sv3c",
+ "split": "dev",
+ "n": 3,
+ "errors": 0,
+ "accuracy": 1.0,
+ "all_ok": 1.0,
+ "primary_ok": 1.0,
+ "secondary_ok": 1.0,
+ "mismatch_ok": 1.0,
+ "related_id_ok": 1.0,
+ "target_ok": 1.0,
+ "target_unknown_ok": 1.0,
+ "occurred_date_ok": 1.0,
+ "fact_ok": 1.0,
+ "priority_ok": 1.0,
+ "by_difficulty": {
+  "보통": {
+   "n": 2,
+   "acc": 1.0
+  },
+  "어려움": {
+   "n": 1,
+   "acc": 1.0
+  }
+ },
+ "by_kind": {
+  "insult_not_in_log": {
+   "n": 1,
+   "acc": 1.0
+  },
+  "insult_reporter_first": {
+   "n": 1,
+   "acc": 1.0
+  },
+  "macro_farm": {
+   "n": 1,
+   "acc": 1.0
+  }
+ },
+ "by_trap": {
+  "-": {
+   "n": 1,
+   "acc": 1.0
+  },
+  "T02": {
+   "n": 1,
+   "acc": 1.0
+  },
+  "④": {
+   "n": 1,
+   "acc": 1.0
+  }
+ },
+ "by_mod": {
+  "(없음)": {
+   "n": 1,
+   "acc": 1.0
+  },
+  "slang": {
+   "n": 1,
+   "acc": 1.0
+  },
+  "wrong_id": {
+   "n": 1,
+   "acc": 1.0
+  }
+ },
+ "by_type": {
+  "욕설·비매너": {
+   "n": 2,
+   "acc": 1.0
+  },
+  "작업장·매크로": {
+   "n": 1,
+   "acc": 1.0
+  }
+ },
+ "confusion_primary": {},
+ "confusion_fact": {
+  "supported → supported": 2,
+  "unverifiable → unverifiable": 1
+ },
+ "confusion_priority": {
+  "보통 → 보통": 1,
+  "낮음 → 낮음": 1,
+  "높음 → 높음": 1
+ },
+ "high_recall": 1.0,
+ "avg_tool_calls": 4.0,
+ "latency": {
+  "mean": 24.155999999999995,
+  "p50": 22.107,
+  "p95": 27.880499999999998,
+  "max": 28.522
+ },
+ "cost": {
+  "total_cost_usd": 0.007969745,
+  "avg_cost_usd": 0.0026565816666666666,
+  "cost_per_1k_usd": 2.656581666666667,
+  "cost_per_correct_usd": 0.0026565816666666666
+ },
+ "note": "Codex 리뷰 수정 후 동작 확인 3건",
+ "timestamp": "2026-11-25T11:13:12"
+}

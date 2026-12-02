@@ -1,0 +1,144 @@
+run_id=full_ext_v1  모듈=llm_extract  대상 100개 중 이미 완료 0개, 실행 100개
+[1/100] ext-002 자산 NB-38804->NB-38804O OS -->-O kw 1.00 => O 1.78s
+[2/100] ext-001 자산 DT-70081->DT-70081O OS -->-O kw 1.00 => O 2.35s
+[3/100] ext-004 자산 SV-1044->SV-1044O OS CentOS 7->CentOS 7O kw 1.00 => O 2.38s
+[4/100] ext-005 자산 -->-O OS -->-O kw 1.00 => O 1.45s
+[5/100] ext-003 자산 -->-O OS -->-O kw 1.00 => O 3.91s
+[6/100] ext-007 자산 MB-0612->MB-0612O OS macOS Sonoma->macOS SonomaO kw 1.00 => O 2.05s
+[7/100] ext-008 자산 -->-O OS -->-O kw 1.00 => O 1.25s
+[8/100] ext-006 자산 -->-O OS Android 13->Android 13O kw 1.00 => O 2.4s
+[9/100] ext-009 자산 SV-0395->SV-0395O OS Windows Server 2019->Windows Server 2019O kw 1.00 => O 1.57s
+[10/100] ext-012 자산 NB-27719->NB-27719O OS Windows 11 Pro->Windows 11 ProO kw 1.00 => O 1.55s
+[11/100] ext-010 자산 -->-O OS -->-O kw 0.00 => X 2.22s
+[12/100] ext-011 자산 -->-O OS -->iPadOSX kw 0.00 => X 2.31s
+[13/100] ext-014 자산 -->-O OS macOS Ventura->macOS VenturaO kw 1.00 => O 1.75s
+[14/100] ext-013 자산 -->-O OS Windows 11 Enterprise->Windows 11 EnterpriseO kw 1.00 => O 2.67s
+[15/100] ext-016 자산 -->-O OS Windows 11->Windows 11O kw 1.00 => O 1.51s
+[16/100] ext-017 자산 -->-O OS Ubuntu 22.04->Ubuntu 22.04O kw 1.00 => O 1.98s
+[17/100] ext-019 자산 -->-O OS -->-O kw 1.00 => O 2.01s
+[18/100] ext-015 자산 -->-O OS -->macOSX kw 1.00 => X 3.94s
+[19/100] ext-021 자산 MN-2041->MN-2041O OS -->-O kw 1.00 => O 1.4s
+[20/100] ext-020 자산 CB-0115->CB-0115O OS -->-O kw 0.00 => X 2.05s
+[21/100] ext-022 자산 NB-12088->NB-12088O OS Windows 10->Windows 10O kw 1.00 => O 2.04s
+[22/100] ext-024 자산 -->-X OS -->-X kw 0.00 파싱실패 => X 1.09s
+[23/100] ext-023 자산 MB-0971->MB-0971O OS -->-O kw 0.00 => X 2.08s
+[24/100] ext-018 자산 -->-O OS -->-O kw 1.00 => O 6.27s
+[25/100] ext-026 자산 -->-O OS iOS 17->iOS 17O kw 1.00 => O 1.94s
+[26/100] ext-025 자산 -->-O OS -->-O kw 1.00 => O 2.86s
+[27/100] ext-028 자산 NB-23345->NB-23345O OS -->-O kw 1.00 => O 1.31s
+[28/100] ext-027 자산 -->-O OS -->-O kw 1.00 => O 2.87s
+[29/100] ext-029 자산 -->-O OS -->-O kw 1.00 => O 1.65s
+[30/100] ext-030 자산 PH-1203->PH-1203O OS -->iOSX kw 1.00 => X 1.92s
+[31/100] ext-032 자산 -->-O OS 윈도우 10->Windows 10O kw 1.00 => O 1.72s
+[32/100] ext-031 자산 DT-20973->DT-20973O OS Windows 10->Windows 10O kw 1.00 => O 2.87s
+[33/100] ext-033 자산 -->-O OS Windows 11->Windows 11O kw 1.00 => O 2.28s
+[34/100] ext-036 자산 NB-46672->NB-46672O OS -->-O kw 1.00 => O 1.57s
+[35/100] ext-034 자산 -->-X OS -->-X kw 0.00 파싱실패 => X 2.85s
+[36/100] ext-037 자산 -->-O OS -->-O kw 1.00 => O 1.64s
+[37/100] ext-039 자산 NB-30982->NB-30982O OS -->-O kw 1.00 => O 1.66s
+[38/100] ext-040 자산 MB-0833->MB-0833O OS macOS Ventura->macOS VenturaO kw 1.00 => O 2.36s
+[39/100] ext-035 자산 -->-O OS -->-O kw 1.00 => O 4.81s
+[40/100] ext-041 자산 DT-62230->DT-62230O OS -->-O kw 1.00 => O 1.3s
+[41/100] ext-038 자산 -->-O OS Windows 10->Windows 10O kw 1.00 => O 3.8s
+[42/100] ext-043 자산 NB-15526->NB-15526O OS -->-O kw 0.00 => X 1.33s
+[43/100] ext-045 자산 DT-40066->DT-40066O OS Windows 11 23H2->Windows 11 23H2O kw 1.00 => O 1.66s
+[44/100] ext-042 자산 WS-0071->WS-0071O OS 우분투 24.04->우분투 24.04O kw 1.00 => O 2.68s
+[45/100] ext-046 자산 -->-O OS -->-O kw 1.00 => O 1.32s
+[46/100] ext-044 자산 PR-2F-15->PR-2F-15O OS -->-O kw 0.00 => X 2.86s
+[47/100] ext-047 자산 -->-O OS -->-O kw 1.00 => O 1.57s
+[48/100] ext-048 자산 -->-O OS -->-O kw 1.00 => O 1.94s
+[49/100] ext-049 자산 NB-40551->NB-40551O OS Windows 11->Windows 11O kw 0.00 => X 2.21s
+[50/100] ext-051 자산 -->-O OS -->-O kw 1.00 => O 1.89s
+[51/100] ext-050 자산 TB-3402->TB-3402O OS -->-O kw 1.00 => O 3.67s
+[52/100] ext-053 자산 DT-11520->DT-11520O OS Windows 10->Windows 10O kw 1.00 => O 2.07s
+[53/100] ext-052 자산 -->-O OS macOS Sonoma->macOS SonomaO kw 1.00 => O 2.81s
+[54/100] ext-054 자산 -->-O OS 윈도우 11->Windows 11O kw 1.00 => O 1.59s
+[55/100] ext-055 자산 NB-61340->NB-61340O OS Ubuntu 20.04->Ubuntu 20.04O kw 1.00 => O 1.51s
+[56/100] ext-056 자산 TB-3307->TB-3307O OS -->-O kw 1.00 => O 1.55s
+[57/100] ext-057 자산 -->-O OS 윈도우11->Windows 11O kw 1.00 => O 2.0s
+[58/100] ext-059 자산 DT-55102->DT-55102O OS Windows 11->Windows 11O kw 1.00 => O 1.85s
+[59/100] ext-058 자산 -->-O OS -->-O kw 0.00 => X 2.74s
+[60/100] ext-060 자산 -->-O OS -->-O kw 1.00 => O 1.78s
+[61/100] ext-061 자산 SV-2208->SV-2208O OS Ubuntu 22.04->Ubuntu 22.04O kw 1.00 => O 2.47s
+[62/100] ext-062 자산 TB-3315->TB-3315O OS Android 14->Android 14O kw 1.00 => O 2.21s
+[63/100] ext-064 자산 -->-O OS -->-O kw 1.00 => O 2.1s
+[64/100] ext-065 자산 -->-O OS -->-O kw 1.00 => O 1.98s
+[65/100] ext-063 자산 PH-0718->PH-0718O OS iOS 17->iOS 17O kw 1.00 => O 3.88s
+[66/100] ext-067 자산 -->-O OS -->-O kw 1.00 => O 2.02s
+[67/100] ext-066 자산 NB-70214->NB-70214O OS Windows 10->Windows 10O kw 1.00 => O 2.34s
+[68/100] ext-071 자산 NB-21407->NB-21407O OS Windows 11->Windows 11O kw 1.00 => O 1.22s
+[69/100] ext-068 자산 SV-0761->SV-0761O OS -->-O kw 1.00 => O 2.0s
+[70/100] ext-069 자산 NB-60028->NB-60028O OS -->-O kw 1.00 => O 1.66s
+[71/100] ext-070 자산 NB-80931->NB-80931O OS Windows 11->Windows 11O kw 1.00 => O 1.96s
+[72/100] ext-072 자산 -->-X OS -->-X kw 0.00 파싱실패 => X 1.6s
+[73/100] ext-073 자산 -->-O OS Windows 10->Windows 10O kw 1.00 => O 1.7s
+[74/100] ext-074 자산 -->-X OS -->(OS)X kw 0.00 파싱실패 => X 1.81s
+[75/100] ext-077 자산 PR-3F-07->PR-3F-07O OS -->-O kw 1.00 => O 1.42s
+[76/100] ext-076 자산 NB-77310->NB-77310O OS -->-O kw 1.00 => O 1.71s
+[77/100] ext-078 자산 -->-O OS -->-O kw 0.00 => X 2.38s
+[78/100] ext-080 자산 -->INC-20231X OS -->(OS)X kw 1.00 => X 2.28s
+[79/100] ext-075 자산 -->-O OS macOS Monterey->macOS MontereyO kw 1.00 => O 5.08s
+[80/100] ext-079 자산 -->-O OS -->-O kw 1.00 => O 3.31s
+[81/100] ext-081 자산 -->-O OS -->-O kw 0.00 => X 2.54s
+[82/100] ext-083 자산 DT-12904->DT-12904O OS -->-O kw 1.00 => O 1.18s
+[83/100] ext-082 자산 SV-0558->SV-0558O OS -->-O kw 1.00 => O 1.57s
+[84/100] ext-084 자산 MB-1350->MB-1350O OS -->-O kw 0.00 => X 1.51s
+[85/100] ext-085 자산 -->-O OS -->Windows 10X kw 0.00 => X 1.5s
+[86/100] ext-087 자산 -->-O OS 우분투->우분투O kw 1.00 => O 1.62s
+[87/100] ext-086 자산 NB-33018->NB-33018O OS 윈도우 11->윈도우 11O kw 0.00 => X 2.13s
+[88/100] ext-088 자산 -->-O OS -->-O kw 1.00 => O 2.33s
+[89/100] ext-089 자산 LT-5082->LT-5082O OS Windows 11->Windows 11O kw 1.00 => O 2.02s
+[90/100] ext-090 자산 -->-O OS -->-O kw 1.00 => O 2.39s
+[91/100] ext-091 자산 DT-81145->DT-81145O OS -->-O kw 1.00 => O 2.49s
+[92/100] ext-092 자산 NB-52206->NB-52206O OS Windows 11->Windows 11O kw 1.00 => O 1.72s
+[93/100] ext-093 자산 MB-1129->MB-1129O OS macOS Sonoma 14.5->macOS Sonoma 14.5O kw 1.00 => O 2.05s
+[94/100] ext-095 자산 PJ-0302->PJ-0302O OS -->-O kw 1.00 => O 1.7s
+[95/100] ext-094 자산 NB-44120->NB-44120O OS -->-O kw 1.00 => O 2.37s
+[96/100] ext-096 자산 NB-90117->NB-90117O OS -->-O kw 1.00 => O 1.64s
+[97/100] ext-097 자산 -->-O OS -->-O kw 0.00 => X 2.05s
+[98/100] ext-098 자산 SV-0217->SV-0217O OS Ubuntu 22.04->Ubuntu 22.04O kw 1.00 => O 2.22s
+[99/100] ext-100 자산 -->-O OS -->-O kw 1.00 => O 1.9s
+[100/100] ext-099 자산 DT-31187->DT-31187O OS 윈도우10->Windows 10O kw 1.00 => O 2.16s
+
+============================================================
+정보 추출 평가 요약 (finished)  run_id=full_ext_v1  모델=claude-haiku-5-5  모듈=llm_extract
+============================================================
+완료 문항: 100/100   오류: 0   파싱 실패: 4
+전체 strict 정확도(자산번호·OS·증상 모두 맞음): 79.0% (79/100)
+[자산번호] 정확도 95.0%   값 있는 문항 100.0% (n=50)   없는 문항(없다고 답함) 90.0% (n=50)
+[OS]       정확도 91.0%   값 있는 문항 100.0% (n=40)   없는 문항(없다고 답함) 85.0% (n=60)
+[환각률]   자산번호 1.0%   OS 5.0%   (분모: 전체 완료 문항)
+[증상]     키워드 정확도 82.0%
+[난이도별 strict] easy 75.0%  medium 86.7%  hard 76.7%
+[속도] 평균 2.17s / p50 2.00s / p95 3.88s / 최대 6.27s
+[토큰] 입력/캐시읽기/캐시쓰기/출력: 11357/0/0/36103
+[비용] 총 $0.0192, 요청당 $0.000192, 1,000건당 $0.1919, 정답당 $0.000243  (토큰x단가 추정, 모델 claude-haiku-5-5)
+
+[틀린 문항] 21개  (틀린 필드 / 정답 자산번호,OS -> 예측)
+  ext-010  [symptom]  -,- -> -,-  ThinkPad T14 모델 추가 구매가 가능한지 문의드립니다.
+  ext-011  [os|symptom]  -,- -> -,iPadOS  아이패드로 사내 메일 확인이 안 돼요.
+  ext-015  [os]  -,- -> -,macOS  맥북에서 사내 프린터 추가하는 방법 알려주세요.
+  ext-020  [symptom]  CB-0115,- -> CB-0115,-  크롬북 CB-0115 화면이 터치에 반응하지 않아요.
+  ext-023  [symptom]  MB-0971,- -> MB-0971,-  맥북 MB-0971 쓰는데 와이파이가 자꾸 끊겨요.
+  ext-024  [parse|asset|os|symptom]  -,- -> -,-  급합니다. 빨리 확인 부탁드려요.
+  ext-030  [os]  PH-1203,- -> PH-1203,iOS  아이폰 업무폰 PH-1203에서 메일이 안 받아져요.
+  ext-034  [parse|asset|os|symptom]  -,- -> -,-  엑셀에서 피벗 테이블 만드는 법 알려주세요.
+  ext-043  [symptom]  NB-15526,- -> NB-15526,-  NB-15526 노트북 키보드에 커피를 쏟았어요. 일부 키가 안 
+  ext-044  [symptom]  PR-2F-15,- -> PR-2F-15,-  PR-2F-15 복합기로 스캔한 파일을 내 PC 폴더로 받는 방법
+  ext-049  [symptom]  NB-40551,Windows 11 -> NB-40551,Windows 11  NB-40551 노트북에 Windows 11 깔려 있는데 재무팀 
+  ext-058  [symptom]  -,- -> -,-  그룹웨어 결재선 지정하는 방법 좀 알려주세요.
+  ext-072  [parse|asset|os|symptom]  -,- -> -,-  지난번에 요청한 거 진행됐나요?
+  ext-074  [parse|asset|os|symptom]  -,- -> -,(OS)  그거 또 안 돼요.
+  ext-078  [symptom]  -,- -> -,-  ERP 구매 모듈 접근 권한 요청합니다.
+  ext-080  [asset|os]  -,- -> INC-20231,(OS)  INC-20231 건 처리 상황 알려주세요. 지난주에 VPN 오류
+  ext-081  [symptom]  -,- -> -,-  신규 입사자 노트북은 언제 받을 수 있나요?
+  ext-084  [symptom]  MB-1350,- -> MB-1350,-  자산번호 MB-1350 맥북이에요. OS 버전은 몰라요. 키체인 
+  ext-085  [os|symptom]  -,- -> -,Windows 10  로그인 쪽 문의예요.
+  ext-086  [symptom]  NB-33018,윈도우 11 -> NB-33018,윈도우 11  자산번호 NB-33018 / 윈도우 11 / 화면 밝기 조절 키가
+  ext-097  [symptom]  -,- -> -,-  노트북 관련해서 연락드려요.
+
+[결과 파일]
+  C:\Users\suteagy\Documents\fde\eval\results\full_ext_v1_items.csv
+  C:\Users\suteagy\Documents\fde\eval\results\ext_summary.csv
+  C:\Users\suteagy\Documents\fde\eval\results\full_ext_v1_by_tag.csv
+  C:\Users\suteagy\Documents\fde\eval\results\full_ext_v1_errors.csv

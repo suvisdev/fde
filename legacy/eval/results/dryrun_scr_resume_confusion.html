@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>혼동 행렬 dryrun_scr_resume</title>
+<style>
+body{font-family:'Malgun Gothic',sans-serif;margin:24px}
+table{border-collapse:collapse} th,td{border:1px solid #bbb;padding:8px 14px;text-align:center;min-width:64px}
+th{background:#f3f4f6} small{font-weight:normal;opacity:.8}
+.legend span{display:inline-block;padding:2px 10px;margin-right:8px;border:1px solid #bbb}
+</style></head><body>
+<h2>혼동 행렬 (종합 점수 0/1/2)</h2>
+<p>run_id: dryrun_scr_resume / 모듈: llm_scoring_v2 / 모델: dry-run / 완료 100/100 /
+정확도 80.0% / macro F1 0.8199 / MAE 0.181</p>
+<p class="legend"><span style="background:rgba(37,99,235,.5)">대각선(정답)</span><span style="background:rgba(220,38,38,.5)">비대각선(오답)</span> 칸: 개수, 아래는 행(정답) 기준 비율. INVALID=파싱 실패, 오류=API 오류</p>
+<table><tr><th>정답＼예측</th><th>0</th><th>1</th><th>2</th><th>INVALID</th><th>오류</th></tr>
+<tr><th>0점 <small>(n=24)</small></th><td style="background:rgba(37,99,235,0.62);color:#fff"><b>18</b><br><small>75%</small></td><td style="background:rgba(220,38,38,0.20);color:#111"><b>4</b><br><small>17%</small></td><td style="background:rgba(220,38,38,0.11);color:#111"><b>1</b><br><small>4%</small></td><td style="background:rgba(220,38,38,0.11);color:#111"><b>1</b><br><small>4%</small></td><td style="background:rgba(220,38,38,0.00);color:#111"><b>0</b><br><small>0%</small></td></tr><tr><th>1점 <small>(n=41)</small></th><td style="background:rgba(220,38,38,0.12);color:#111"><b>2</b><br><small>5%</small></td><td style="background:rgba(37,99,235,0.69);color:#fff"><b>35</b><br><small>85%</small></td><td style="background:rgba(220,38,38,0.10);color:#111"><b>1</b><br><small>2%</small></td><td style="background:rgba(220,38,38,0.13);color:#111"><b>3</b><br><small>7%</small></td><td style="background:rgba(220,38,38,0.00);color:#111"><b>0</b><br><small>0%</small></td></tr><tr><th>2점 <small>(n=35)</small></th><td style="background:rgba(220,38,38,0.12);color:#111"><b>2</b><br><small>6%</small></td><td style="background:rgba(220,38,38,0.16);color:#111"><b>4</b><br><small>11%</small></td><td style="background:rgba(37,99,235,0.64);color:#fff"><b>27</b><br><small>77%</small></td><td style="background:rgba(220,38,38,0.12);color:#111"><b>2</b><br><small>6%</small></td><td style="background:rgba(220,38,38,0.00);color:#111"><b>0</b><br><small>0%</small></td></tr>
+</table>
+</body></html>

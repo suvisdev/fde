@@ -1,0 +1,12 @@
+{
+ "_note": "가상의 고객 계약 정보 (실습용, 실제 고객 아님). get_contract 도구가 읽는다.",
+ "C001": {"name": "고객A(가상)", "insured_age": 9, "contract_date": "2026-03-02", "main": "ThePride신한우리아이치아보험PlusⅢ(무배당, 갱신형)",
+          "riders": ["보철치료보장특약A10", "크라운치료보장특약A10"], "status": "정상", "revived": false, "premium_monthly": 21300,
+          "underwriting": "일반심사"},
+ "C002": {"name": "고객B(가상)", "insured_age": 15, "contract_date": "2025-07-15", "main": "ThePride신한우리아이치아보험PlusⅢ(무배당, 갱신형)",
+          "riders": ["특정임플란트치조골이식술치료보장특약A10", "표준하체인수특약"], "status": "정상", "revived": false, "premium_monthly": 18900,
+          "underwriting": "표준하체인수(삭감기간 1년)"},
+ "C003": {"name": "고객C(가상)", "insured_age": 12, "contract_date": "2024-11-01", "main": "ThePride신한우리아이치아보험PlusⅢ(무배당, 갱신형)",
+          "riders": ["보철치료보장특약A10", "특정신체부위·질병보장제한부 인수특약", "보험금 대리청구 지정서비스특약Ⅱ"], "status": "납입최고(연체 2개월)",
+          "revived": true, "revival_date": "2025-09-10", "premium_monthly": 24500, "underwriting": "특정부위 보장제한(하악 좌측 구치부, 2년)"}
+}

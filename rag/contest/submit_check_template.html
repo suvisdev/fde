@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제출 파일 점검</title>
+<style>
+:root{--bg:#f6f6f4;--card:#fff;--ink:#1d1f1e;--sub:#62686a;--line:#e0e2e0;--tint:#eef0ee;--accent:#2a5bd7;--ok:#1d7a3e;--okbg:#e4f3e9;--bad:#b4372c;--badbg:#fbe6e3;--warn:#8a6100;--warnbg:#fbf1d6;
+  --mono:ui-monospace,Consolas,"D2Coding",monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151716;--card:#1d201f;--ink:#e4e7e5;--sub:#9aa19e;--line:#2f3432;--tint:#252927;--accent:#7ea2ff;--ok:#5ccf84;--okbg:#16301f;--bad:#ff8577;--badbg:#3b1d19;--warn:#e0b444;--warnbg:#3a3015;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.6 "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+main{max-width:1200px;margin:0 auto;padding:24px 16px 60px;display:flex;flex-direction:column;gap:16px}
+h1{font-size:22px;margin:0}
+.sub{color:var(--sub);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tile{background:var(--card);padding:12px 14px}
+.tile .k{font-size:12px;color:var(--sub)} .tile .v{font:600 22px var(--mono)}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font:500 12px var(--mono);white-space:nowrap}
+.ok{background:var(--okbg);color:var(--ok)} .bad{background:var(--badbg);color:var(--bad)} .warn{background:var(--warnbg);color:var(--warn)}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.layout{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:16px;align-items:start}
+.list{max-height:75vh;overflow:auto;padding:0}
+.list input{width:calc(100% - 20px);margin:10px;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit}
+.q{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:inherit;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
+.q:hover{background:var(--tint)} .q.on{background:var(--tint);box-shadow:inset 3px 0 0 var(--accent)}
+.q b{font-family:var(--mono);margin-right:6px}
+.q .pg{display:block;color:var(--sub);font:12px var(--mono);margin-top:2px}
+.ctx{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px}
+.ctx:first-of-type{border-top:0}
+.rank{font:600 18px var(--mono);color:var(--accent)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--sub);margin-bottom:4px}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.6 var(--mono);background:var(--tint);border-radius:6px;padding:8px 10px}
+.bar{height:6px;border-radius:3px;background:var(--accent);display:inline-block;vertical-align:middle}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:800px){.layout{grid-template-columns:1fr}.list{max-height:40vh}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Baseline 제출 파일 점검</h1>
+    <p class="sub" id="cfg"></p>
+  </header>
+  <div class="tiles" id="tiles"></div>
+  <section class="card"><div class="checks" id="checks"></div><div id="errs" class="sub"></div></section>
+  <div class="layout">
+    <section class="card list"><input id="f" type="search" placeholder="질문·id 검색" aria-label="질문 검색"><div id="qs"></div></section>
+    <section class="card" id="detail"></section>
+  </div>
+</main>
+<script>
+const D = /*DATA*/null;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pg = t => t.page === t.page_end ? `p.${t.page}` : `p.${t.page}~${t.page_end}`;
+let cur = D.questions[0].id;
+const c = D.config, s = D.stats, v = D.validation;
+document.getElementById('cfg').textContent = `${c.parser} → ${c.splitter} → ${c.embedding} · ${c.db} · Top-${c.k}`;
+document.getElementById('tiles').innerHTML = [
+  ['질문', v.n], ['쪽', s.pages], ['청크', s.chunks.toLocaleString()], ['평균 청크 길이', s.avg_chars + '자'],
+  ['쪽 경계 걸친 청크', s.cross_page], ['파일 크기', (v.bytes / 1024 / 1024).toFixed(2) + 'MB'], ['검색 시간', s.search_ms_per_q + 'ms/질문'], ['전체 실행', s.total_s + '초'],
+].map(([k, x]) => `<div class="tile"><div class="k">${k}</div><div class="v">${x}</div></div>`).join('');
+const ids = new Set(D.questions.map(q => q.id));
+const chk = [
+  ['id q001~q250', v.n === 250 && [...Array(250)].every((_, i) => ids.has('q' + String(i + 1).padStart(3, '0')))],
+  ['중복 없음', ids.size === D.questions.length],
+  ['contexts 5개', D.questions.every(q => q.top.length === 5)],
+  [`500자 이하 (최대 ${v.max_chars}자)`, v.max_chars <= 500],
+  ['3MB 이하', v.bytes <= 3 * 1024 * 1024],
+];
+document.getElementById('checks').innerHTML = `<span class="pill ${v.ok ? 'ok' : 'bad'}">${v.ok ? '형식 검사 통과' : '형식 오류'}</span>` +
+  chk.map(([k, ok]) => `<span class="pill ${ok ? 'ok' : 'bad'}">${ok ? '✓' : '✗'} ${k}</span>`).join('');
+document.getElementById('errs').innerHTML = v.errors.map(esc).join('<br>') + (s.empty_pages.length ? `<br>빈 쪽(텍스트 0자): ${s.empty_pages.join(', ')}` : '');
+
+function list() {
+  const f = document.getElementById('f').value.trim();
+  document.getElementById('qs').innerHTML = D.questions.filter(q => !f || q.id.includes(f) || q.question.includes(f)).map(q =>
+    `<button class="q ${q.id === cur ? 'on' : ''}" data-id="${q.id}"><b>${q.id}</b>${esc(q.question)}<span class="pg">${q.top.map(pg).join(' · ')}</span></button>`).join('');
+  document.querySelectorAll('.q').forEach(b => b.onclick = () => { cur = b.dataset.id; list(); detail(); });
+}
+function detail() {
+  const q = D.questions.find(x => x.id === cur);
+  document.getElementById('detail').innerHTML = `<div class="sub">${q.id}</div><h2 style="font-size:16px;margin:2px 0 10px">${esc(q.question)}</h2>` +
+    q.top.map(t => `<div class="ctx"><div class="rank">${t.rank}</div><div><div class="meta"><span class="pill ${t.page === t.page_end ? 'ok' : 'warn'}">${pg(t)}</span>
+      <span>유사도 ${t.score.toFixed(3)}</span><span class="bar" style="width:${Math.max(4, (t.score - 0.7) / 0.3 * 120)}px"></span><span>${t.text.length}자 · ${t.chunk_id}</span></div><pre>${esc(t.text)}</pre></div></div>`).join('');
+}
+document.getElementById('f').oninput = list;
+list(); detail();
+</script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<title>나만의 RAG 구조</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: 기술 구조도, 동료에게 보여 줄 것
+   IDEA 지하철 노선도: 질문이 역(단계)을 지나 Top-5에 도착
+   PICTURE 두 노선(색인 / 질문 처리)의 역 지도, 역마다 고른 설정과 점수
+   COLOUR 짙은 초록 바탕 첫 화면, 흰색, 라임 화이트, 문제는 코랄
+   TYPE Inter Tight 700 숫자·제목 + Noto Sans KR 본문
+   LAYOUT 위: 결론 + 핵심 숫자 / 아래: 노선도 전체 폭 → 점수 계단 → 버린 것 · 진행 중 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1714);--ink:light-dark(#10201c,#e7f1ec);--mut:light-dark(#55665f,#9fb3aa);--line:light-dark(#d5e0db,#25362f);--panel:light-dark(#f2f7f4,#13221d);--green:#00463c;--lime:#e6f5c8;--accent:light-dark(#00806c,#5fd3b4);--coral:#ff6f59}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--green);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem)}
+h1{font:700 clamp(32px,5vw,48px)/1.08 "Inter Tight","Noto Sans KR",sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+h2{font:700 26px/1.2 "Inter Tight","Noto Sans KR",sans-serif;letter-spacing:-.01em;margin:0 0 6px}
+.lede{font-size:17px;color:var(--lime);max-width:62ch;margin:0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:1px;background:rgba(255,255,255,.18);margin-top:26px;border-top:1px solid rgba(255,255,255,.25)}
+.figs div{background:var(--green);padding:14px 4px 6px 0}
+.figs b{display:block;font:700 clamp(28px,4vw,38px)/1 "Inter Tight",sans-serif;white-space:nowrap}
+.figs span{font-size:14px;color:var(--lime)}
+.sub{color:var(--mut);margin:0 0 20px;max-width:70ch}
+.lane{margin-top:22px}
+.lane h3{font-size:15px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.lane h3 i{display:inline-block;width:28px;height:6px;border-radius:3px;background:var(--c)}
+.route{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));position:relative;padding-top:22px}
+.route::before{content:"";position:absolute;left:12px;right:12px;top:30px;height:6px;border-radius:3px;background:var(--c)}
+.st{position:relative;padding:28px 10px 0 0}
+.st::before{content:"";position:absolute;left:4px;top:0;width:22px;height:22px;border-radius:50%;background:var(--bg);border:5px solid var(--c);box-sizing:border-box}
+.st.end::before{background:var(--c)}
+.st b{display:block;font-size:15px;line-height:1.3}
+.st em{display:block;font-style:normal;font-size:13.5px;color:var(--mut);line-height:1.45;margin-top:3px}
+.st .r{display:inline-block;font:600 13px "Inter Tight",sans-serif;color:var(--accent);margin-top:4px;white-space:nowrap}
+.meet{margin-top:18px;padding:12px 14px;background:var(--panel);border-left:4px solid var(--accent);font-size:15px}
+.climb{display:grid;gap:6px;margin-top:8px}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3.2em;gap:12px;align-items:center;font-size:14.5px}
+.row .bar{height:20px;background:var(--line);border-radius:2px;position:relative}
+.row .bar i{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:2px}
+.row.key .bar i{background:var(--green)}
+:root[data-theme=dark] .row.key .bar i{background:#5fd3b4}
+.row .v{font:600 15px "Inter Tight",sans-serif;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.row small{color:var(--mut)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mut)}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums;font-family:"Inter Tight",sans-serif}
+.bad{color:var(--coral);font-weight:600}
+ul{margin:0;padding-left:1.1em}li{margin:4px 0}
+code{font-size:13.5px;background:var(--panel);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:12.5px;padding:1px 7px;border-radius:10px;background:var(--panel);color:var(--mut);margin-left:4px;white-space:nowrap}
+.tag.run{background:#fff1ee;color:#b23a26}
+:root[data-theme=dark] .tag.run{background:#3a1d18;color:#ffb3a5}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .row.key .bar i{background:#5fd3b4}:root:not([data-theme=light]) .tag.run{background:#3a1d18;color:#ffb3a5}}
+@media(max-width:860px){.route{grid-template-columns:1fr;padding-top:0;padding-left:34px}.route::before{left:13px;right:auto;top:8px;bottom:8px;width:6px;height:auto}.st{padding:0 0 16px 0}.st::before{left:-29px;top:2px}.two{grid-template-columns:1fr}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;font-size:13.5px}table{font-size:13px}}
+</style>
+
+<header class="band hero"><div class="wrap">
+<h1>나만의 RAG: dev MRR 0.620에서 0.923까지</h1>
+<p class="lede">보험 약관 294쪽에서 질문마다 근거 문단 5개를 찾는 검색기입니다. 파서·청킹·검색·필터·리랭커·중복 제거를 한 단계씩 직접 고르고 재며 쌓았습니다.</p>
+<div class="figs">
+<div><b>0.923</b><span>dev MRR@5 (r37, 기준점)</span></div>
+<div><b>0.889</b><span>dev Hit@1</span></div>
+<div><b>0.967</b><span>dev Hit@5</span></div>
+<div><b>0.898</b><span>리더보드 MRR (r36 제출)</span></div>
+</div>
+</div></header>
+
+<section class="band"><div class="wrap">
+<h2>구조: 두 노선이 만나 Top-5가 나옵니다</h2>
+<p class="sub">위 노선은 한 번만 미리 해 두는 색인 작업, 아래 노선은 질문이 들어올 때마다 지나는 단계입니다. 역마다 고른 설정과 그 단계까지의 dev MRR을 적었습니다.</p>
+
+<div class="lane" style="--c:#7aa89b">
+<h3><i></i>색인 (미리 한 번, 결과는 캐시)</h3>
+<div class="route" style="--n:5">
+<div class="st"><b>약관 PDF</b><em>294쪽, 버릴 쪽 빼고 259쪽</em></div>
+<div class="st"><b>파싱 · 정제</b><em>docling (OCR 끔), 쪽 번호·머리말 지움, 구간 이름·종류 붙임</em></div>
+<div class="st"><b>청킹</b><em>재귀 분할, <code>## 제목</code> 앞에서 먼저 자름, 제목만 있는 청크는 뒤에 붙임 · 500자 / 겹침 100</em><span class="r">r32 · 735청크</span></div>
+<div class="st"><b>꼬리표</b><em>청크 앞에 <code>[특약 이름]</code>, 제출 문단에도 넣음</em><span class="r">r10 · 0.734</span></div>
+<div class="st end"><b>색인 만들기</b><em>BM25 (kiwi 형태소) + bge-m3 벡터 (꼬리표 포함 임베딩)</em><span class="r">r12 벡터만 0.794</span></div>
+</div></div>
+
+<div class="lane" style="--c:var(--accent)">
+<h3><i></i>질문 처리 (질문마다)</h3>
+<div class="route" style="--n:6">
+<div class="st"><b>질문</b><em>dev 180문항 / 대회 250문항</em></div>
+<div class="st"><b>하이브리드 검색</b><em>BM25·벡터 각 Top-50, 0~1로 맞춰 0.5 : 0.5 점수 합</em><span class="r">r18 · 0.805</span></div>
+<div class="st"><b>특약 필터</b><em>질문에 특약 이름이 있으면 다른 특약은 거르고 그 특약 +0.1</em><span class="r">r21 · 0.814</span></div>
+<div class="st"><b>리랭커</b><em>상위 20개를 한국어 bge-reranker로 다시 채점, 리랭커 점수만 사용</em><span class="r">r37 · 0.923</span></div>
+<div class="st"><b>중복 제거</b><em>글자 겹침 60% 이상이면서 벡터 0.85 이상이면 점수 높은 것만, 빈자리는 후보로 채움</em></div>
+<div class="st end"><b>Top-5 제출</b><em>문단 5개, 각 500자 이하</em></div>
+</div></div>
+
+<div class="meet">실행은 <code>rag/mine/run.py rXX</code> 하나로 합니다. 설정마다 이름(r01~r43)을 붙여 두고, 임베딩과 리랭커 점수는 캐시해서 바뀐 부분만 다시 계산합니다. GPU가 있으면 자동으로 GPU(fp32)를 씁니다.</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>점수가 오른 계단</h2>
+<p class="sub">사용자가 고른 설정만 순서대로 놓았습니다. 리랭커 교체(r36, r37)가 가장 큰 계단입니다.</p>
+<div class="climb" id="climb"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+<div>
+<h2>재 보고 버린 것</h2>
+<p class="sub">같은 자리에서 더 낮게 나온 후보들입니다.</p>
+<div class="scroll"><table>
+<thead><tr><th>시도</th><th>dev MRR</th><th>그때 기준</th></tr></thead>
+<tbody>
+<tr><td>RRF로 합치기 (Top-20 / 50)</td><td class="n">0.791 / 0.789</td><td class="n">점수 합 0.805</td></tr>
+<tr><td>짧은 청크 모두 이웃과 합치기 (r31)</td><td class="n">0.856</td><td class="n">r29 0.869</td></tr>
+<tr><td>다양성 MMR λ 0.9 / 0.8 / 0.7</td><td class="n">0.866 / 0.866 / 0.865</td><td class="n">r29 0.869</td></tr>
+<tr><td>mmarco 리랭커 (r25, r29)</td><td class="n">0.866 / 0.869</td><td class="n">bge로 교체</td></tr>
+<tr><td>bge 리랭커 후보 30 / 50</td><td class="n">0.905 / 0.904</td><td class="n">후보 20 0.908</td></tr>
+<tr><td>표를 행마다 "머리글: 값"으로 (r41)</td><td class="n">0.920</td><td class="n">r37 0.923</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h2>리더보드 제출</h2>
+<p class="sub">사이트 점수는 비공개 정답으로 매깁니다.</p>
+<div class="scroll"><table>
+<thead><tr><th>파일</th><th>MRR@5</th><th>Hit@1</th><th>Hit@5</th></tr></thead>
+<tbody>
+<tr><td>r29 (mmarco)</td><td class="n">0.8237</td><td class="n">0.740</td><td class="n">0.936</td></tr>
+<tr><td><b>r36 (bge 단독)</b></td><td class="n"><b>0.8980</b></td><td class="n"><b>0.840</b></td><td class="n"><b>0.976</b></td></tr>
+</tbody></table></div>
+<p class="sub" style="margin-top:14px">r37(한국어 리랭커)은 아직 제출하지 않았습니다.</p>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+<div>
+<h2>지금 진행 중</h2>
+<ul>
+<li>그림 OCR (B안): 그림 속 글자를 한글 OCR로 읽어 <code>[그림] …</code>으로 넣음 → r42 (B), r43 (A+B) <span class="tag run">측정 중</span></li>
+<li>GPU를 메인으로: <code>venv</code>의 torch를 GPU용으로 바꾸고 <code>venv_gpu</code> 삭제 <span class="tag run">측정 뒤</span></li>
+</ul>
+<h2 style="margin-top:26px">남은 손실 0.077은 어디서</h2>
+<ul>
+<li>정답 옆 청크가 1위: 8문항 → 조항·항 단위 청킹 후보</li>
+<li>같은 내용이 요약서·다른 특약에도 있음: 6문항 <span class="bad">원리적 한계</span></li>
+<li>Top-5 밖: 6문항 (그림 글자 1, 풀어 쓴 특약 이름 1, 표현 차이 4)</li>
+</ul>
+</div>
+<div>
+<h2>파일</h2>
+<div class="scroll"><table>
+<tbody>
+<tr><td><code>parse.py</code></td><td>docling 파싱·정제 → <code>pages_clean.json</code> (<code>--ocr</code>면 <code>_ocr</code>)</td></tr>
+<tr><td><code>chunk_compare.py</code></td><td>청킹 방식들과 채점(근거 70% 겹침)</td></tr>
+<tr><td><code>run.py</code></td><td>설정 r01~r43, 검색 엔진 사슬, 채점, 비교 화면, 제출 파일</td></tr>
+<tr><td><code>cache/</code></td><td>임베딩 <code>emb_*.npy</code>, 리랭커 점수 <code>rr_*.json</code></td></tr>
+<tr><td><code>runs/</code></td><td>설정별 결과, <code>r29_vs_r31.html</code> 비교 화면</td></tr>
+<tr><td><code>submissions/</code></td><td>r25, r29, r36 제출 파일</td></tr>
+</tbody></table></div>
+</div>
+</div></section>
+
+<script>
+{
+const steps=[
+["r01 베이스라인","docling + 구조 청킹 + BM25",0.620],
+["r07 청킹","재귀 + 제목 앞 자르기",0.639],
+["r10 꼬리표","[특약 이름] 붙이기",0.734],
+["r12 벡터","bge-m3 단독",0.794],
+["r18 하이브리드","BM25 + 벡터 점수 합",0.805],
+["r21 특약 필터","거르기 + 가산점",0.814],
+["r25 리랭커","mmarco, 하이브리드와 섞기",0.866],
+["r29 중복 제거","글자 + 벡터 기준",0.869],
+["r32 청킹 보정","제목만 청크를 뒤에 붙이기",0.863],
+["r36 리랭커 교체","bge-reranker 단독",0.908,1],
+["r37 한국어 리랭커","bge-reranker-v2-m3-ko",0.923,1]];
+const lo=0.5,hi=1.0;
+document.getElementById('climb').innerHTML=steps.map(([a,b,v,k])=>
+`<div class="row${k?' key':''}"><div><b>${a}</b><br><small>${b}</small></div><div class="bar"><i style="width:${((v-lo)/(hi-lo)*100).toFixed(1)}%"></i></div><div class="v">${v.toFixed(3)}</div></div>`).join('');
+}
+</script>

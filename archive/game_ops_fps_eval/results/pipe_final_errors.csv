@@ -1,0 +1,2 @@
+﻿id,difficulty,tags,text,error,gold_primary,pred_primary,game_id_ok,target_ok,gold_priority,pred_priority,rule_priority,self_consistent,gold_fact,pred_fact,fact_ok,gold_repeat,pred_repeat,repeat_ok,gold_level,pred_level,level_ok,gold_E,pred_E,E_exact,E_within1,tool_calls
+gm-042,hard,대상 없음|애매,MT-58213 판에서 상대팀 한 명이 핵 쓰는 것 같은데 닉은 기억 안 나요,,핵·부정행위,핵·부정행위,1,1,낮음,높음,높음,1,unverifiable,supported,0,0,0,1,0,0,1,"{""E1"": 1, ""E2"": 1, ""E3"": 0, ""E4"": 0}","{""E1"": 1, ""E2"": 1, ""E3"": 0, ""E4"": 0}",1.0,1.0,get_match_record > submit_review

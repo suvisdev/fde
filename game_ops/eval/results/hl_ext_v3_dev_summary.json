@@ -1,0 +1,325 @@
+{
+ "run_id": "hl_ext_v3_dev",
+ "task": "ext",
+ "variant": "v3",
+ "split": "dev",
+ "n": 100,
+ "errors": 0,
+ "accuracy": 0.97,
+ "related_id_ok": 1.0,
+ "target_ok": 0.97,
+ "target_unknown_ok": 0.99,
+ "occurred_date_ok": 1.0,
+ "by_difficulty": {
+  "보통": {
+   "n": 45,
+   "acc": 1.0
+  },
+  "쉬움": {
+   "n": 17,
+   "acc": 0.9412
+  },
+  "어려움": {
+   "n": 38,
+   "acc": 0.9474
+  }
+ },
+ "by_kind": {
+  "bug_once": {
+   "n": 2,
+   "acc": 1.0
+  },
+  "bug_repeat": {
+   "n": 2,
+   "acc": 1.0
+  },
+  "bug_skill": {
+   "n": 3,
+   "acc": 1.0
+  },
+  "etc_emotion": {
+   "n": 3,
+   "acc": 1.0
+  },
+  "etc_status": {
+   "n": 3,
+   "acc": 1.0
+  },
+  "etc_suggestion": {
+   "n": 4,
+   "acc": 1.0
+  },
+  "fraud_bus_insult": {
+   "n": 4,
+   "acc": 1.0
+  },
+  "fraud_bus_noshow": {
+   "n": 2,
+   "acc": 1.0
+  },
+  "fraud_bus_ran": {
+   "n": 2,
+   "acc": 0.5
+  },
+  "fraud_engraving": {
+   "n": 4,
+   "acc": 1.0
+  },
+  "fraud_misclick": {
+   "n": 2,
+   "acc": 1.0
+  },
+  "fraud_no_mail": {
+   "n": 1,
+   "acc": 1.0
+  },
+  "insult_basic": {
+   "n": 5,
+   "acc": 0.8
+  },
+  "insult_choseong": {
+   "n": 3,
+   "acc": 1.0
+  },
+  "insult_friend": {
+   "n": 2,
+   "acc": 1.0
+  },
+  "insult_not_in_log": {
+   "n": 3,
+   "acc": 1.0
+  },
+  "insult_reporter_first": {
+   "n": 5,
+   "acc": 1.0
+  },
+  "insult_severe": {
+   "n": 2,
+   "acc": 1.0
+  },
+  "insult_third": {
+   "n": 3,
+   "acc": 1.0
+  },
+  "macro_ad": {
+   "n": 3,
+   "acc": 1.0
+  },
+  "macro_family": {
+   "n": 4,
+   "acc": 0.75
+  },
+  "macro_farm": {
+   "n": 7,
+   "acc": 1.0
+  },
+  "macro_hardcore": {
+   "n": 1,
+   "acc": 1.0
+  },
+  "rmt_ad": {
+   "n": 4,
+   "acc": 1.0
+  },
+  "rmt_alt": {
+   "n": 3,
+   "acc": 1.0
+  },
+  "rmt_guild_gift": {
+   "n": 1,
+   "acc": 1.0
+  },
+  "rmt_scammed": {
+   "n": 1,
+   "acc": 1.0
+  },
+  "troll_disconnect": {
+   "n": 4,
+   "acc": 1.0
+  },
+  "troll_newbie": {
+   "n": 4,
+   "acc": 1.0
+  },
+  "troll_old_sanction": {
+   "n": 4,
+   "acc": 1.0
+  },
+  "troll_veteran": {
+   "n": 4,
+   "acc": 1.0
+  },
+  "troll_veteran_insult": {
+   "n": 5,
+   "acc": 1.0
+  }
+ },
+ "by_trap": {
+  "-": {
+   "n": 27,
+   "acc": 0.963
+  },
+  "T01": {
+   "n": 2,
+   "acc": 1.0
+  },
+  "T02": {
+   "n": 5,
+   "acc": 1.0
+  },
+  "T03": {
+   "n": 3,
+   "acc": 1.0
+  },
+  "T04": {
+   "n": 3,
+   "acc": 1.0
+  },
+  "T05": {
+   "n": 4,
+   "acc": 1.0
+  },
+  "T06": {
+   "n": 4,
+   "acc": 1.0
+  },
+  "T08": {
+   "n": 4,
+   "acc": 1.0
+  },
+  "T09": {
+   "n": 2,
+   "acc": 1.0
+  },
+  "T10": {
+   "n": 2,
+   "acc": 0.5
+  },
+  "T11": {
+   "n": 1,
+   "acc": 1.0
+  },
+  "T12": {
+   "n": 1,
+   "acc": 1.0
+  },
+  "T13": {
+   "n": 4,
+   "acc": 0.75
+  },
+  "T15": {
+   "n": 1,
+   "acc": 1.0
+  },
+  "T16": {
+   "n": 3,
+   "acc": 1.0
+  },
+  "T18": {
+   "n": 2,
+   "acc": 1.0
+  },
+  "T20": {
+   "n": 3,
+   "acc": 1.0
+  },
+  "T22": {
+   "n": 3,
+   "acc": 1.0
+  },
+  "T23": {
+   "n": 4,
+   "acc": 1.0
+  },
+  "T24": {
+   "n": 2,
+   "acc": 1.0
+  },
+  "T25": {
+   "n": 4,
+   "acc": 1.0
+  },
+  "T26": {
+   "n": 7,
+   "acc": 1.0
+  },
+  "①": {
+   "n": 5,
+   "acc": 1.0
+  },
+  "④": {
+   "n": 3,
+   "acc": 1.0
+  },
+  "⑤": {
+   "n": 1,
+   "acc": 1.0
+  }
+ },
+ "by_mod": {
+  "(없음)": {
+   "n": 63,
+   "acc": 0.9683
+  },
+  "form_mismatch": {
+   "n": 12,
+   "acc": 1.0
+  },
+  "missing_target": {
+   "n": 5,
+   "acc": 1.0
+  },
+  "slang": {
+   "n": 16,
+   "acc": 0.9375
+  },
+  "wrong_id": {
+   "n": 6,
+   "acc": 1.0
+  }
+ },
+ "by_type": {
+  "욕설·비매너": {
+   "n": 23,
+   "acc": 0.9565
+  },
+  "작업장·매크로": {
+   "n": 12,
+   "acc": 0.9167
+  },
+  "기타": {
+   "n": 10,
+   "acc": 1.0
+  },
+  "현금 거래": {
+   "n": 12,
+   "acc": 1.0
+  },
+  "고의 트롤": {
+   "n": 21,
+   "acc": 1.0
+  },
+  "거래 사기": {
+   "n": 15,
+   "acc": 0.9333
+  },
+  "버그 악용": {
+   "n": 7,
+   "acc": 1.0
+  }
+ },
+ "latency": {
+  "mean": 2.8413299999999997,
+  "p50": 2.7785,
+  "p95": 3.3453,
+  "max": 3.908
+ },
+ "cost": {
+  "total_cost_usd": 0.025015560000000003,
+  "avg_cost_usd": 0.00025015560000000005,
+  "cost_per_1k_usd": 0.25015560000000003,
+  "cost_per_correct_usd": 0.00025789237113402067
+ },
+ "note": "실험5: + Few-shot (추출 예시 5개)",
+ "timestamp": "2026-11-25T09:29:55"
+}

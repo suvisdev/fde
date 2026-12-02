@@ -1,0 +1,301 @@
+run_id=full_cls_v2_gemini  대상 100개 중 이미 완료 0개, 실행 100개
+[1/100] cls-002 정답=권한 예측=권한 O 1.66s
+[2/100] cls-001 정답=권한 예측=권한 O 2.0s
+[3/100] cls-003 정답=빈 값 예측=빈 값 O 1.48s
+[4/100] cls-004 정답=장애 예측=장애 O 1.81s
+[5/100] cls-005 정답=사용법 예측=사용법 O 1.54s
+  [gemini 재시도 1] HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in de
+[6/100] cls-006 정답=사용법 예측=사용법 O 4.49s
+[7/100] cls-008 정답=기타 예측=기타 O 2.6s
+[8/100] cls-007 정답=장애 예측=장애 O 14.11s
+[9/100] cls-010 정답=기타 예측=기타 O 1.3s
+[10/100] cls-011 정답=기타 예측=기타 O 3.66s
+[11/100] cls-012 정답=장애 예측=장애 O 1.31s
+[12/100] cls-013 정답=사용법 예측=사용법 O 1.41s
+[13/100] cls-014 정답=사용법 예측=사용법 O 1.4s
+  [gemini 재시도 1] HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in de
+[14/100] cls-015 정답=기타 예측=기타 O 1.73s
+[15/100] cls-016 정답=권한 예측=권한 O 1.42s
+[16/100] cls-009 정답=장애 예측=장애 O 17.65s
+[17/100] cls-017 정답=권한 예측=빈 값 X 2.04s
+[18/100] cls-018 정답=빈 값 예측=빈 값 O 1.57s
+[19/100] cls-019 정답=기타 예측=기타 O 1.5s
+[20/100] cls-020 정답=권한 예측=기타 X 1.42s
+[21/100] cls-021 정답=권한 예측=권한 O 1.5s
+[22/100] cls-022 정답=장애 예측=장애 O 1.51s
+  [gemini 재시도 1] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+  [gemini 재시도 2] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+[23/100] cls-023 정답=권한 예측=권한 O 8.92s
+[24/100] cls-024 정답=빈 값 예측=빈 값 O 2.05s
+  [gemini 재시도 1] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+[25/100] cls-025 정답=기타 예측=기타 O 1.66s
+  [gemini 재시도 1] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+  [gemini 재시도 2] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+  [gemini 재시도 2] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+  [gemini 재시도 3] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+  [gemini 재시도 3] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+  [gemini 재시도 4] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+[26/100] cls-027 정답=기타 예측=기타 O 9.27s
+  [gemini 재시도 1] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+  [gemini 재시도 2] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+[27/100] cls-026 정답=권한 예측=권한 O 3.16s
+[28/100] cls-028 정답=장애 예측=장애 O 2.36s
+[29/100] cls-029 정답=빈 값 예측=빈 값 O 1.4s
+[30/100] cls-030 정답=권한 예측=권한 O 2.17s
+[31/100] cls-031 정답=장애 예측=장애 O 1.53s
+[32/100] cls-033 정답=사용법 예측=사용법 O 2.11s
+[33/100] cls-034 정답=사용법 예측=사용법 O 1.81s
+[34/100] cls-035 정답=기타 예측=기타 O 1.55s
+[35/100] cls-036 정답=권한 예측=권한 O 1.6s
+[36/100] cls-032 정답=권한 예측=빈 값 X 12.97s
+[37/100] cls-037 정답=빈 값 예측=사용법 X 6.19s
+[38/100] cls-039 정답=빈 값 예측=빈 값 O 1.53s
+[39/100] cls-038 정답=사용법 예측=사용법 O 3.42s
+[40/100] cls-040 정답=장애 예측=장애 O 1.91s
+[41/100] cls-042 정답=장애 예측=장애 O 1.33s
+[42/100] cls-043 정답=권한 예측=권한 O 1.41s
+  [gemini 재시도 1] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+  [gemini 재시도 2] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+  [gemini 재시도 3] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+[43/100] cls-044 정답=권한 예측=권한 O 2.34s
+  [gemini 재시도 1] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+  [gemini 재시도 2] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+  [gemini 재시도 3] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+  [gemini 재시도 4] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+[44/100] cls-045 정답=장애 예측=장애 O 3.03s
+[45/100] cls-046 정답=사용법 예측=사용법 O 1.58s
+[46/100] cls-047 정답=사용법 예측=사용법 O 1.63s
+[47/100] cls-048 정답=사용법 예측=사용법 O 1.37s
+[48/100] cls-049 정답=장애 예측=장애 O 1.45s
+[49/100] cls-050 정답=권한 예측=권한 O 1.72s
+[50/100] cls-051 정답=빈 값 예측=빈 값 O 1.36s
+[51/100] cls-052 정답=권한 예측=권한 O 1.95s
+[52/100] cls-053 정답=장애 예측=장애 O 1.52s
+[53/100] cls-054 정답=사용법 예측=사용법 O 1.41s
+[54/100] cls-041 정답=권한 예측=권한 O 81.04s
+[55/100] cls-055 정답=장애 예측=장애 O 15.61s
+[56/100] cls-057 정답=사용법 예측=사용법 O 1.38s
+[57/100] cls-056 정답=권한 예측=권한 O 3.21s
+[58/100] cls-058 정답=사용법 예측=빈 값 X 1.67s
+[59/100] cls-059 정답=장애 예측=장애 O 1.66s
+  [gemini 재시도 1] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+  [gemini 재시도 1] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+  [gemini 재시도 2] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+  [gemini 재시도 3] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+[60/100] cls-060 정답=사용법 예측=사용법 O 2.64s
+[61/100] cls-062 정답=장애 예측=장애 O 1.6s
+[62/100] cls-063 정답=장애 예측=장애 O 1.47s
+[63/100] cls-064 정답=사용법 예측=사용법 O 2.46s
+[64/100] cls-065 정답=기타 예측=기타 O 1.53s
+[65/100] cls-066 정답=장애 예측=장애 O 6.71s
+[66/100] cls-067 정답=기타 예측=기타 O 3.34s
+[67/100] cls-068 정답=권한 예측=권한 O 1.49s
+[68/100] cls-069 정답=빈 값 예측=빈 값 O 30.14s
+[69/100] cls-070 정답=장애 예측=장애 O 1.23s
+  [gemini 재시도 1] HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in de
+[70/100] cls-071 정답=장애 예측=장애 O 12.09s
+[71/100] cls-072 정답=빈 값 예측=빈 값 O 2.92s
+[72/100] cls-073 정답=사용법 예측=사용법 O 3.07s
+[73/100] cls-074 정답=빈 값 예측=빈 값 O 2.29s
+[74/100] cls-075 정답=사용법 예측=사용법 O 1.42s
+[75/100] cls-076 정답=빈 값 예측=빈 값 O 1.64s
+[76/100] cls-077 정답=장애 예측=장애 O 2.37s
+[77/100] cls-061 정답=장애 예측=장애 O 93.38s
+[78/100] cls-078 정답=기타 예측=기타 O 1.62s
+[79/100] cls-079 정답=빈 값 예측=빈 값 O 1.53s
+[80/100] cls-080 정답=기타 예측=기타 O 1.53s
+[81/100] cls-081 정답=사용법 예측=사용법 O 1.36s
+[82/100] cls-082 정답=장애 예측=장애 O 1.59s
+[83/100] cls-083 정답=장애 예측=장애 O 3.26s
+[84/100] cls-085 정답=빈 값 예측=빈 값 O 1.49s
+[85/100] cls-086 정답=장애 예측=장애 O 1.86s
+  [gemini 재시도 1] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+[86/100] cls-084 정답=빈 값 예측=빈 값 O 6.98s
+  [gemini 재시도 1] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+  [gemini 재시도 2] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+  [gemini 재시도 2] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+  [gemini 재시도 3] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi[87/100] cls-087 정답=사용법 예측=사용법 O 2.21s
+
+  [gemini 재시도 1] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+  [gemini 재시도 2] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+  [gemini 재시도 3] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+[88/100] cls-088 정답=기타 예측=기타 O 2.57s
+  [gemini 재시도 1] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+  [gemini 재시도 2] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+  [gemini 재시도 4] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+  [gemini 재시도 3] HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and bi
+[89/100] cls-090 정답=사용법 예측=사용법 O 7.56s
+[90/100] cls-089 정답=장애 예측=장애 O 3.01s
+[91/100] cls-091 정답=빈 값 예측=기타 X 6.57s
+[92/100] cls-093 정답=장애 예측=장애 O 1.49s
+[93/100] cls-094 정답=장애 예측=빈 값 X 2.49s
+[94/100] cls-095 정답=권한 예측=권한 O 1.49s
+  [gemini 재시도 1] HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in de
+[95/100] cls-096 정답=권한 예측=권한 O 4.67s
+[96/100] cls-097 정답=빈 값 예측=빈 값 O 1.43s
+[97/100] cls-098 정답=장애 예측=장애 O 17.19s
+[98/100] cls-099 정답=장애 예측=장애 O 7.46s
+[99/100] cls-100 정답=기타 예측=기타 O 1.28s
+[100/100] cls-092 정답=장애 예측=장애 O 84.35s
+
+============================================================
+평가 요약 (finished)  run_id=full_cls_v2_gemini  모델=gemini-3.1-flash-lite
+============================================================
+완료 문항: 100/100   오류: 0
+전체 정확도: 93.0% (93/100)   macro F1: 0.9218
+평균 지연: 5.98s   토큰 입력/캐시읽기/캐시쓰기/출력: 113299/0/0/19072
+[속도] 평균 5.98s / p50 1.77s / p95 17.21s / 최대 93.38s
+[비용] 총 $0.0569, 요청당 $0.000569, 1,000건당 $0.5693, 정답당 $0.000612  (토큰x단가 추정, 모델 gemini-3.1-flash-lite)
+
+[클래스별 F1]  (보조: 정밀도 / 재현율, 정답 문항수)
+  장애    F1 0.983   (P 1.000 / R 0.967, n=30)
+  권한    F1 0.919   (P 1.000 / R 0.850, n=20)
+  사용법   F1 0.950   (P 0.950 / R 0.950, n=20)
+  기타    F1 0.933   (P 0.875 / R 1.000, n=14)
+  빈 값   F1 0.824   (P 0.778 / R 0.875, n=16)
+
+[난이도별 정확도]
+  easy    97.4%
+  medium  100.0%
+  hard    80.6%
+
+[혼동 행렬] 행=정답, 열=예측
+              장애      권한     사용법      기타     빈 값 INVALID      오류
+  장애          29       0       0       0       1       0       0
+  권한           0      17       0       1       2       0       0
+  사용법          0       0      19       0       1       0       0
+  기타           0       0       0      14       0       0       0
+  빈 값          0       0       1       1      14       0       0
+
+[틀린 문항] 7개
+  cls-017  권한 -> 빈 값  2단계 인증 문자가 안 와서 로그인이 막혔어요. 인증 수단을 휴대폰 번호
+  cls-020  권한 -> 기타  인턴 계정을 만들어야 하는데 신청서는 어디서 받나요?
+  cls-032  권한 -> 빈 값  공유 폴더에 접속하면 '액세스가 거부되었습니다'가 떠요. 어제까지는 잘 
+  cls-037  빈 값 -> 사용법  메일 설정을 바꾸고 싶어요.
+  cls-058  사용법 -> 빈 값  새 노트북에서 사내 와이파이에 연결하는 방법을 알려주세요. 안 되면 계정
+  cls-091  빈 값 -> 기타  저번에 말씀드린 건 어떻게 됐나요?
+  cls-094  장애 -> 빈 값  회사 메일은 되는데 휴대폰 메일 앱에서만 동기화가 안 돼요. 어제 비밀번
+
+[가장 많이 틀린 정답->예측 상위 3]  권한->빈 값 2건, 권한->기타 1건, 빈 값->기타 1건
+
+[결과 파일]
+  C:\Users\suteagy\Documents\fde\eval\results\full_cls_v2_gemini_items.csv
+  C:\Users\suteagy\Documents\fde\eval\results\cls_summary.csv
+  C:\Users\suteagy\Documents\fde\eval\results\full_cls_v2_gemini_confusion.csv
+  C:\Users\suteagy\Documents\fde\eval\results\full_cls_v2_gemini_confusion_norm.csv
+  C:\Users\suteagy\Documents\fde\eval\results\full_cls_v2_gemini_confusion.html
+  C:\Users\suteagy\Documents\fde\eval\results\full_cls_v2_gemini_by_tag.csv

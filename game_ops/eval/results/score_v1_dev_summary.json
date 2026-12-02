@@ -1,0 +1,346 @@
+{
+ "run_id": "score_v1_dev",
+ "task": "score",
+ "variant": "v1",
+ "split": "dev",
+ "n": 100,
+ "errors": 0,
+ "accuracy": 0.44,
+ "fact_ok": 0.75,
+ "priority_ok": 0.55,
+ "by_difficulty": {
+  "보통": {
+   "n": 45,
+   "acc": 0.4222
+  },
+  "쉬움": {
+   "n": 17,
+   "acc": 0.5294
+  },
+  "어려움": {
+   "n": 38,
+   "acc": 0.4211
+  }
+ },
+ "by_kind": {
+  "bug_once": {
+   "n": 2,
+   "acc": 0.0
+  },
+  "bug_repeat": {
+   "n": 2,
+   "acc": 0.5
+  },
+  "bug_skill": {
+   "n": 3,
+   "acc": 0.3333
+  },
+  "etc_emotion": {
+   "n": 3,
+   "acc": 1.0
+  },
+  "etc_status": {
+   "n": 3,
+   "acc": 1.0
+  },
+  "etc_suggestion": {
+   "n": 4,
+   "acc": 1.0
+  },
+  "fraud_bus_insult": {
+   "n": 4,
+   "acc": 0.0
+  },
+  "fraud_bus_noshow": {
+   "n": 2,
+   "acc": 0.0
+  },
+  "fraud_bus_ran": {
+   "n": 2,
+   "acc": 0.5
+  },
+  "fraud_engraving": {
+   "n": 4,
+   "acc": 0.5
+  },
+  "fraud_misclick": {
+   "n": 2,
+   "acc": 0.5
+  },
+  "fraud_no_mail": {
+   "n": 1,
+   "acc": 0.0
+  },
+  "insult_basic": {
+   "n": 5,
+   "acc": 0.6
+  },
+  "insult_choseong": {
+   "n": 3,
+   "acc": 0.6667
+  },
+  "insult_friend": {
+   "n": 2,
+   "acc": 0.5
+  },
+  "insult_not_in_log": {
+   "n": 3,
+   "acc": 0.6667
+  },
+  "insult_reporter_first": {
+   "n": 5,
+   "acc": 0.2
+  },
+  "insult_severe": {
+   "n": 2,
+   "acc": 0.0
+  },
+  "insult_third": {
+   "n": 3,
+   "acc": 0.3333
+  },
+  "macro_ad": {
+   "n": 3,
+   "acc": 1.0
+  },
+  "macro_family": {
+   "n": 4,
+   "acc": 0.0
+  },
+  "macro_farm": {
+   "n": 7,
+   "acc": 0.8571
+  },
+  "macro_hardcore": {
+   "n": 1,
+   "acc": 1.0
+  },
+  "rmt_ad": {
+   "n": 4,
+   "acc": 0.0
+  },
+  "rmt_alt": {
+   "n": 3,
+   "acc": 0.3333
+  },
+  "rmt_guild_gift": {
+   "n": 1,
+   "acc": 0.0
+  },
+  "rmt_scammed": {
+   "n": 1,
+   "acc": 0.0
+  },
+  "troll_disconnect": {
+   "n": 4,
+   "acc": 0.25
+  },
+  "troll_newbie": {
+   "n": 4,
+   "acc": 0.25
+  },
+  "troll_old_sanction": {
+   "n": 4,
+   "acc": 0.0
+  },
+  "troll_veteran": {
+   "n": 4,
+   "acc": 0.25
+  },
+  "troll_veteran_insult": {
+   "n": 5,
+   "acc": 0.8
+  }
+ },
+ "by_trap": {
+  "-": {
+   "n": 27,
+   "acc": 0.5185
+  },
+  "T01": {
+   "n": 2,
+   "acc": 0.5
+  },
+  "T02": {
+   "n": 5,
+   "acc": 0.2
+  },
+  "T03": {
+   "n": 3,
+   "acc": 0.6667
+  },
+  "T04": {
+   "n": 3,
+   "acc": 0.3333
+  },
+  "T05": {
+   "n": 4,
+   "acc": 0.25
+  },
+  "T06": {
+   "n": 4,
+   "acc": 0.25
+  },
+  "T08": {
+   "n": 4,
+   "acc": 0.5
+  },
+  "T09": {
+   "n": 2,
+   "acc": 0.5
+  },
+  "T10": {
+   "n": 2,
+   "acc": 0.5
+  },
+  "T11": {
+   "n": 1,
+   "acc": 0.0
+  },
+  "T12": {
+   "n": 1,
+   "acc": 1.0
+  },
+  "T13": {
+   "n": 4,
+   "acc": 0.0
+  },
+  "T15": {
+   "n": 1,
+   "acc": 0.0
+  },
+  "T16": {
+   "n": 3,
+   "acc": 0.3333
+  },
+  "T18": {
+   "n": 2,
+   "acc": 0.0
+  },
+  "T20": {
+   "n": 3,
+   "acc": 0.3333
+  },
+  "T22": {
+   "n": 3,
+   "acc": 1.0
+  },
+  "T23": {
+   "n": 4,
+   "acc": 1.0
+  },
+  "T24": {
+   "n": 2,
+   "acc": 0.0
+  },
+  "T25": {
+   "n": 4,
+   "acc": 0.0
+  },
+  "T26": {
+   "n": 7,
+   "acc": 0.4286
+  },
+  "①": {
+   "n": 5,
+   "acc": 0.8
+  },
+  "④": {
+   "n": 3,
+   "acc": 0.6667
+  },
+  "⑤": {
+   "n": 1,
+   "acc": 0.0
+  }
+ },
+ "by_mod": {
+  "(없음)": {
+   "n": 63,
+   "acc": 0.4762
+  },
+  "form_mismatch": {
+   "n": 12,
+   "acc": 0.5833
+  },
+  "missing_target": {
+   "n": 5,
+   "acc": 0.0
+  },
+  "slang": {
+   "n": 16,
+   "acc": 0.5
+  },
+  "wrong_id": {
+   "n": 6,
+   "acc": 0.0
+  }
+ },
+ "by_type": {
+  "욕설·비매너": {
+   "n": 23,
+   "acc": 0.4348
+  },
+  "기타": {
+   "n": 10,
+   "acc": 1.0
+  },
+  "작업장·매크로": {
+   "n": 12,
+   "acc": 0.5833
+  },
+  "현금 거래": {
+   "n": 12,
+   "acc": 0.3333
+  },
+  "고의 트롤": {
+   "n": 21,
+   "acc": 0.3333
+  },
+  "거래 사기": {
+   "n": 15,
+   "acc": 0.2667
+  },
+  "버그 악용": {
+   "n": 7,
+   "acc": 0.2857
+  }
+ },
+ "confusion_fact": {
+  "supported → supported": 51,
+  "unverifiable → contradicted": 4,
+  "unverifiable → unverifiable": 14,
+  "contradicted → supported": 3,
+  "contradicted → contradicted": 10,
+  "supported → contradicted": 2,
+  "unverifiable → supported": 6,
+  "contradicted → unverifiable": 5,
+  "supported → unverifiable": 5
+ },
+ "confusion_priority": {
+  "보통 → 낮음": 8,
+  "보통 → 보통": 14,
+  "낮음 → 낮음": 30,
+  "높음 → 높음": 11,
+  "높음 → 보통": 21,
+  "낮음 → 보통": 11,
+  "높음 → 낮음": 2,
+  "낮음 → 높음": 3
+ },
+ "high_recall": 0.3235,
+ "avg_tool_calls": 3.19,
+ "latency": {
+  "mean": 6.40451,
+  "p50": 6.0865,
+  "p95": 10.510349999999999,
+  "max": 11.959
+ },
+ "cost": {
+  "total_cost_usd": 0.0799518,
+  "avg_cost_usd": 0.000799518,
+  "cost_per_1k_usd": 0.7995180000000001,
+  "cost_per_correct_usd": 0.0018170863636363637
+ },
+ "note": "v1 베이스라인 (정답 기준 3개 반영해 재채점)",
+ "timestamp": "2026-11-24T17:40:23"
+}

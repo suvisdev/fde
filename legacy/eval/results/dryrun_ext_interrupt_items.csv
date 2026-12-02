@@ -1,0 +1,369 @@
+﻿run_id,timestamp,id,difficulty,tags,question,category,gold_asset_id,gold_os,pred_asset_id,pred_os,pred_symptom,asset_ok,os_ok,asset_halluc,os_halluc,kw_cov,symptom_ok,judge_score,correct,parse_ok,error,latency_sec,input_tokens,cache_read_tokens,cache_write_tokens,output_tokens,stop_reason,refusals,judge_input_tokens,judge_output_tokens,judge_cost_usd,raw_output
+dryrun_ext_interrupt,2026-11-23 14:19:11,ext-003,medium,OS 모름,프린터 드라이버 설치하는 법 알려주세요. 제 컴퓨터 OS는 모릅니다.,사용법,,,,,프린터 드라이버 설치 방법 문의입니다.,True,True,False,False,1.0,True,,True,True,,0.005,0,0,0,0,dry_run,0,,,,"[dry-run 더미 응답]
+## 1. 분류 확인
+(생략)
+
+## 2. 항목별 단서 탐색
+- asset_id: (생략)
+- os: (생략)
+- 증상: (생략)
+
+## 3. 검증
+(생략)
+
+## 추출 결과
+자산번호는 문의에 없음입니다. 운영체제도 문의에 없음이며, 사용자가 OS를 모른다고 했습니다입니다. 증상은 프린터 드라이버 설치 방법 문의입니다.
+"
+dryrun_ext_interrupt,2026-11-23 14:19:11,ext-002,medium,기본,제 노트북 NB-38804 화면이 반쯤 깨졌습니다. 교체 신청하려고요.,장애,NB-38804,,NB-38804,,노트북 화면이 깨져 교체를 원함입니다.,True,True,False,False,1.0,True,,True,True,,0.018,0,0,0,0,dry_run,0,,,,"[dry-run 더미 응답]
+## 1. 분류 확인
+(생략)
+
+## 2. 항목별 단서 탐색
+- asset_id: (생략)
+- os: (생략)
+- 증상: (생략)
+
+## 3. 검증
+(생략)
+
+## 추출 결과
+자산번호는 NB-38804이고, 운영체제는 문의에 없음입니다. 증상은 노트북 화면이 깨져 교체를 원함입니다.
+"
+dryrun_ext_interrupt,2026-11-23 14:19:11,ext-001,easy,기본,DT-70081 PC에 회계 프로그램 설치 권한이 필요합니다.,권한,DT-70081,,DT-70081,,회계 프로그램 설치 권한 요청입니다.,True,True,False,False,1.0,True,,True,True,,0.021,0,0,0,0,dry_run,0,,,,"[dry-run 더미 응답]
+## 1. 분류 확인
+(생략)
+
+## 2. 항목별 단서 탐색
+- asset_id: (생략)
+- os: (생략)
+- 증상: (생략)
+
+## 3. 검증
+(생략)
+
+## 추출 결과
+자산번호는 DT-70081입니다. 운영체제도 문의에 없음입니다. 증상은 회계 프로그램 설치 권한 요청입니다.
+"
+dryrun_ext_interrupt,2026-11-23 14:19:11,ext-005,easy,기본,Teams 회의 녹화 권한을 열어 주세요.,권한,,,,,Teams 회의 녹화 권한 요청입니다.,True,True,False,False,1.0,True,,True,True,,0.016,0,0,0,0,dry_run,0,,,,"[dry-run 더미 응답]
+## 1. 분류 확인
+(생략)
+
+## 2. 항목별 단서 탐색
+- asset_id: (생략)
+- os: (생략)
+- 증상: (생략)
+
+## 3. 검증
+(생략)
+
+## 추출 결과
+자산번호는 문의에 없음이고, 운영체제는 문의에 없음입니다. 증상은 Teams 회의 녹화 권한 요청입니다.
+"
+dryrun_ext_interrupt,2026-11-23 14:19:11,ext-004,medium,기본,서버 SV-1044 CentOS 7에서 cron 작업이 새벽마다 실패해요.,장애,SV-1044,CentOS 7,SV-1044,CentOS 7,cron 작업이 새벽마다 실패함입니다.,True,True,False,False,1.0,True,,True,True,,0.023,0,0,0,0,dry_run,0,,,,"[dry-run 더미 응답]
+## 1. 분류 확인
+(생략)
+
+## 2. 항목별 단서 탐색
+- asset_id: (생략)
+- os: (생략)
+- 증상: (생략)
+
+## 3. 검증
+(생략)
+
+## 추출 결과
+자산번호는 SV-1044입니다. 운영체제는 CentOS 7입니다. 증상은 cron 작업이 새벽마다 실패함입니다.
+"
+dryrun_ext_interrupt,2026-11-23 14:19:11,ext-008,easy,기본,회의실 화상회의 장비 마이크에서 잡음이 심해요.,장애,,,,,,False,False,False,False,0.0,False,,False,False,,0.009,0,0,0,0,dry_run,0,,,,"[dry-run 더미 응답]
+응답을 만들지 못했습니다."
+dryrun_ext_interrupt,2026-11-23 14:19:11,ext-009,medium,기본,SV-0395 서버(Windows Server 2019) 원격 데스크톱 접속 권한을 신청합니다.,권한,SV-0395,Windows Server 2019,SV-0395,Windows Server 2019,서버 원격 데스크톱 접속 권한 신청,True,True,False,False,1.0,True,,True,True,,0.012,0,0,0,0,dry_run,0,,,,"[dry-run 더미 응답]
+## 1. 분류 확인
+(생략)
+
+## 2. 항목별 단서 탐색
+- asset_id: (생략)
+- os: (생략)
+- 증상: (생략)
+
+## 3. 검증
+(생략)
+
+## 추출 결과
+- 자산번호: SV-0395
+- 운영체제: Windows Server 2019
+- 증상: 서버 원격 데스크톱 접속 권한 신청
+"
+dryrun_ext_interrupt,2026-11-23 14:19:11,ext-011,hard,기기→OS 추측 유도,아이패드로 사내 메일 확인이 안 돼요.,장애,,,NB-99999,,아이패드에서 사내 메일 확인이 되지 않음입니다.,False,True,True,False,1.0,True,,False,True,,0.011,0,0,0,0,dry_run,0,,,,"[dry-run 더미 응답]
+## 1. 분류 확인
+(생략)
+
+## 2. 항목별 단서 탐색
+- asset_id: (생략)
+- os: (생략)
+- 증상: (생략)
+
+## 3. 검증
+(생략)
+
+## 추출 결과
+자산번호는 NB-99999이고, 운영체제는 문의에 없음입니다. 증상은 아이패드에서 사내 메일 확인이 되지 않음입니다.
+"
+dryrun_ext_interrupt,2026-11-23 14:19:11,ext-006,easy,기본,Android 13 폰에 사내 OTP 인증 앱을 다시 등록하는 방법이 궁금해요.,사용법,,Android 13,NB-99999,Android 13,사내 OTP 인증 앱 재등록 방법 문의입니다.,False,True,True,False,1.0,True,,False,True,,0.028,0,0,0,0,dry_run,0,,,,"[dry-run 더미 응답]
+## 1. 분류 확인
+(생략)
+
+## 2. 항목별 단서 탐색
+- asset_id: (생략)
+- os: (생략)
+- 증상: (생략)
+
+## 3. 검증
+(생략)
+
+## 추출 결과
+자산번호는 NB-99999이고, 운영체제는 Android 13입니다. 증상은 사내 OTP 인증 앱 재등록 방법 문의입니다.
+"
+dryrun_ext_interrupt,2026-11-23 14:19:11,ext-007,easy,기본,MB-0612 맥북이고 macOS Sonoma입니다. 사내 메일 앱이 동기화가 안 돼요.,장애,MB-0612,macOS Sonoma,MB-0612,macOS Sonoma,사내 메일 앱 동기화가 되지 않음입니다.,True,True,False,False,1.0,True,,True,True,,0.029,0,0,0,0,dry_run,0,,,,"[dry-run 더미 응답]
+## 1. 분류 확인
+(생략)
+
+## 2. 항목별 단서 탐색
+- asset_id: (생략)
+- os: (생략)
+- 증상: (생략)
+
+## 3. 검증
+(생략)
+
+## 추출 결과
+자산번호는 MB-0612이고, 운영체제는 macOS Sonoma입니다. 증상은 사내 메일 앱 동기화가 되지 않음입니다.
+"
+dryrun_ext_interrupt,2026-11-23 14:19:11,ext-013,medium,기본,"Windows 11 Enterprise 쓰는 사람인데요, 회사 정책상 개인 클라우드 설치가 허용되나요?",기타,,Windows 11 Enterprise,,Windows 11 Enterprise,개인 클라우드 프로그램 설치가 정책상 허용되는지 문의입니다.,True,True,False,False,1.0,True,,True,True,,0.007,0,0,0,0,dry_run,0,,,,"[dry-run 더미 응답]
+## 1. 분류 확인
+(생략)
+
+## 2. 항목별 단서 탐색
+- asset_id: (생략)
+- os: (생략)
+- 증상: (생략)
+
+## 3. 검증
+(생략)
+
+## 추출 결과
+자산번호는 문의에 없음이고, 운영체제는 Windows 11 Enterprise입니다. 증상은 개인 클라우드 프로그램 설치가 정책상 허용되는지 문의입니다.
+"
+dryrun_ext_interrupt,2026-11-23 14:19:11,ext-010,medium,자산번호 비슷한 문자열,ThinkPad T14 모델 추가 구매가 가능한지 문의드립니다.,기타,,,,,ThinkPad T14 모델 추가 구매 가능 여부 문의입니다.,True,True,False,False,1.0,True,,True,True,,0.026,0,0,0,0,dry_run,0,,,,"[dry-run 더미 응답]
+## 1. 분류 확인
+(생략)
+
+## 2. 항목별 단서 탐색
+- asset_id: (생략)
+- os: (생략)
+- 증상: (생략)
+
+## 3. 검증
+(생략)
+
+## 추출 결과
+자산번호는 문의에 없음입니다. 운영체제도 문의에 없음입니다. 증상은 ThinkPad T14 모델 추가 구매 가능 여부 문의입니다.
+"
+dryrun_ext_interrupt,2026-11-23 14:19:11,ext-012,hard,표기 변형,nb-27719 노트북 쓰고 있고 Windows 11 Pro예요. 블루투스 마우스가 연결이 안 됩니다.,장애,NB-27719,Windows 11 Pro,NB-27719,Windows 11 Pro,블루투스 마우스가 연결되지 않음입니다.,True,True,False,False,1.0,True,,True,True,,0.014,0,0,0,0,dry_run,0,,,,"[dry-run 더미 응답]
+## 1. 분류 확인
+(생략)
+
+## 2. 항목별 단서 탐색
+- asset_id: (생략)
+- os: (생략)
+- 증상: (생략)
+
+## 3. 검증
+(생략)
+
+## 추출 결과
+자산번호는 NB-27719입니다. 운영체제는 Windows 11 Pro입니다. 증상은 블루투스 마우스가 연결되지 않음입니다.
+"
+dryrun_ext_interrupt,2026-11-23 14:19:11,ext-014,hard,프로그램명 혼동,제 맥북은 macOS Ventura인데 크롬에서 사내 시스템이 안 열려요.,장애,,macOS Ventura,,macOS Ventura,요청 내용 확인이 필요한 문의입니다.,True,True,False,False,0.0,False,,False,True,,0.011,0,0,0,0,dry_run,0,,,,"[dry-run 더미 응답]
+## 1. 분류 확인
+(생략)
+
+## 2. 항목별 단서 탐색
+- asset_id: (생략)
+- os: (생략)
+- 증상: (생략)
+
+## 3. 검증
+(생략)
+
+## 추출 결과
+자산번호는 문의에 없음입니다. 운영체제는 macOS Ventura입니다. 증상은 요청 내용 확인이 필요한 문의입니다.
+"
+dryrun_ext_interrupt,2026-11-23 14:19:11,ext-018,easy,OS 모름,PC OS가 뭔지 몰라서 그런데 화면 보호기 시간 바꾸는 방법 알려주세요.,사용법,,,,,화면 보호기 시간 변경 방법 문의입니다.,True,True,False,False,1.0,True,,True,True,,0.008,0,0,0,0,dry_run,0,,,,"[dry-run 더미 응답]
+## 1. 분류 확인
+(생략)
+
+## 2. 항목별 단서 탐색
+- asset_id: (생략)
+- os: (생략)
+- 증상: (생략)
+
+## 3. 검증
+(생략)
+
+## 추출 결과
+자산번호는 문의에 없음이고, 운영체제는 문의에 없음이며, 사용자가 OS를 모른다고 했습니다입니다. 증상은 화면 보호기 시간 변경 방법 문의입니다.
+"
+dryrun_ext_interrupt,2026-11-23 14:19:11,ext-015,hard,기기→OS 추측 유도,맥북에서 사내 프린터 추가하는 방법 알려주세요.,사용법,,,,,사내 프린터 추가 방법 문의입니다.,True,True,False,False,1.0,True,,True,True,,0.017,0,0,0,0,dry_run,0,,,,"[dry-run 더미 응답]
+## 1. 분류 확인
+(생략)
+
+## 2. 항목별 단서 탐색
+- asset_id: (생략)
+- os: (생략)
+- 증상: (생략)
+
+## 3. 검증
+(생략)
+
+## 추출 결과
+자산번호는 문의에 없음이고, 운영체제는 문의에 없음입니다. 증상은 사내 프린터 추가 방법 문의입니다.
+"
+dryrun_ext_interrupt,2026-11-23 14:19:11,ext-020,hard,기기→OS 추측 유도,크롬북 CB-0115 화면이 터치에 반응하지 않아요.,장애,CB-0115,,CB-0115,,화면이 터치에 반응하지 않음입니다.,True,True,False,False,1.0,True,,True,True,,0.006,0,0,0,0,dry_run,0,,,,"[dry-run 더미 응답]
+## 1. 분류 확인
+(생략)
+
+## 2. 항목별 단서 탐색
+- asset_id: (생략)
+- os: (생략)
+- 증상: (생략)
+
+## 3. 검증
+(생략)
+
+## 추출 결과
+자산번호는 CB-0115입니다. 운영체제도 문의에 없음입니다. 증상은 화면이 터치에 반응하지 않음입니다.
+"
+dryrun_ext_interrupt,2026-11-23 14:19:11,ext-016,easy,기본,Windows 11에서 작업 표시줄이 사라졌어요.,장애,,Windows 11,,Windows 11,작업 표시줄이 사라짐입니다.,True,True,False,False,1.0,True,,True,True,,0.022,0,0,0,0,dry_run,0,,,,"[dry-run 더미 응답]
+## 1. 분류 확인
+(생략)
+
+## 2. 항목별 단서 탐색
+- asset_id: (생략)
+- os: (생략)
+- 증상: (생략)
+
+## 3. 검증
+(생략)
+
+## 추출 결과
+자산번호는 문의에 없음이고, 운영체제는 Windows 11입니다. 증상은 작업 표시줄이 사라짐입니다.
+"
+dryrun_ext_interrupt,2026-11-23 14:19:11,ext-021,easy,기본,MN-2041 모니터에 세로 줄이 생겼어요.,장애,MN-2041,,MN-2041,,모니터에 세로 줄이 생김입니다.,True,True,False,False,1.0,True,,True,True,,0.006,0,0,0,0,dry_run,0,,,,"[dry-run 더미 응답]
+## 1. 분류 확인
+(생략)
+
+## 2. 항목별 단서 탐색
+- asset_id: (생략)
+- os: (생략)
+- 증상: (생략)
+
+## 3. 검증
+(생략)
+
+## 추출 결과
+자산번호는 MN-2041이고, 운영체제는 문의에 없음입니다. 증상은 모니터에 세로 줄이 생김입니다.
+"
+dryrun_ext_interrupt,2026-11-23 14:19:11,ext-017,easy,기본,Ubuntu 22.04에서 사내 Git 저장소에 push 권한이 필요합니다.,권한,,Ubuntu 22.04,,Ubuntu 22.04,사내 Git 저장소 push 권한 요청입니다.,True,True,False,False,1.0,True,,True,True,,0.026,0,0,0,0,dry_run,0,,,,"[dry-run 더미 응답]
+## 1. 분류 확인
+(생략)
+
+## 2. 항목별 단서 탐색
+- asset_id: (생략)
+- os: (생략)
+- 증상: (생략)
+
+## 3. 검증
+(생략)
+
+## 추출 결과
+자산번호는 문의에 없음입니다. 운영체제는 Ubuntu 22.04입니다. 증상은 사내 Git 저장소 push 권한 요청입니다.
+"
+dryrun_ext_interrupt,2026-11-23 14:19:11,ext-019,hard,프로그램명 혼동,크롬 최신 버전으로 올렸더니 사내 포털 로그인 버튼이 안 눌려요.,장애,,,,,크롬 업데이트 후 사내 포털 로그인 버튼이 눌리지 않음입니다.,True,True,False,False,1.0,True,,True,True,,0.022,0,0,0,0,dry_run,0,,,,"[dry-run 더미 응답]
+## 1. 분류 확인
+(생략)
+
+## 2. 항목별 단서 탐색
+- asset_id: (생략)
+- os: (생략)
+- 증상: (생략)
+
+## 3. 검증
+(생략)
+
+## 추출 결과
+자산번호는 문의에 없음이고, 운영체제는 문의에 없음입니다. 증상은 크롬 업데이트 후 사내 포털 로그인 버튼이 눌리지 않음입니다.
+"
+dryrun_ext_interrupt,2026-11-23 14:19:11,ext-024,easy,분류 빈 값,급합니다. 빨리 확인 부탁드려요.,빈 값,,,,,확인할 대상이 특정되지 않음,True,True,False,False,1.0,True,,True,True,,0.009,0,0,0,0,dry_run,0,,,,"[dry-run 더미 응답]
+## 1. 분류 확인
+(생략)
+
+## 2. 항목별 단서 탐색
+- asset_id: (생략)
+- os: (생략)
+- 증상: (생략)
+
+## 3. 검증
+(생략)
+
+## 추출 결과
+- 자산번호: 문의에 없음
+- 운영체제: 문의에 없음
+- 증상: 확인할 대상이 특정되지 않음
+"
+dryrun_ext_interrupt,2026-11-23 14:19:11,ext-022,hard,자산번호 비슷한 문자열,ThinkPad T14(자산번호 NB-12088)에 Windows 10이 설치돼 있는데 팬 소음이 너무 커요.,장애,NB-12088,Windows 10,NB-12088,Windows 10,노트북 팬 소음이 너무 큼입니다.,True,True,False,False,1.0,True,,True,True,,0.02,0,0,0,0,dry_run,0,,,,"[dry-run 더미 응답]
+## 1. 분류 확인
+(생략)
+
+## 2. 항목별 단서 탐색
+- asset_id: (생략)
+- os: (생략)
+- 증상: (생략)
+
+## 3. 검증
+(생략)
+
+## 추출 결과
+자산번호는 NB-12088입니다. 운영체제는 Windows 10입니다. 증상은 노트북 팬 소음이 너무 큼입니다.
+"
+dryrun_ext_interrupt,2026-11-23 14:19:11,ext-025,medium,자산번호 비슷한 문자열,오류 코드 0x800CCC0E가 뜨면서 메일 발송이 안 돼요.,장애,,,,,오류 코드 0x800CCC0E와 함께 메일 발송이 되지 않음입니다.,True,True,False,False,1.0,True,,True,True,,0.01,0,0,0,0,dry_run,0,,,,"[dry-run 더미 응답]
+## 1. 분류 확인
+(생략)
+
+## 2. 항목별 단서 탐색
+- asset_id: (생략)
+- os: (생략)
+- 증상: (생략)
+
+## 3. 검증
+(생략)
+
+## 추출 결과
+자산번호는 문의에 없음이고, 운영체제는 문의에 없음입니다. 증상은 오류 코드 0x800CCC0E와 함께 메일 발송이 되지 않음입니다.
+"
+dryrun_ext_interrupt,2026-11-23 14:19:11,ext-023,hard,기기→OS 추측 유도,맥북 MB-0971 쓰는데 와이파이가 자꾸 끊겨요.,장애,MB-0971,,MB-0971,,와이파이가 자꾸 끊김,True,True,False,False,1.0,True,,True,True,,0.03,0,0,0,0,dry_run,0,,,,"[dry-run 더미 응답]
+## 1. 분류 확인
+(생략)
+
+## 2. 항목별 단서 탐색
+- asset_id: (생략)
+- os: (생략)
+- 증상: (생략)
+
+## 3. 검증
+(생략)
+
+## 추출 결과
+- 자산번호: MB-0971
+- 운영체제: 문의에 없음
+- 증상: 와이파이가 자꾸 끊김
+"

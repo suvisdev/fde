@@ -1,0 +1,36 @@
+﻿run_id,timestamp,id,difficulty,tags,question,category,gold_asset_id,gold_os,pred_asset_id,pred_os,pred_symptom,asset_ok,os_ok,asset_halluc,os_halluc,kw_cov,symptom_ok,judge_score,correct,parse_ok,error,latency_sec,input_tokens,cache_read_tokens,cache_write_tokens,output_tokens,stop_reason,refusals,judge_input_tokens,judge_output_tokens,judge_cost_usd,raw_output
+smoke_ext_v1_hard,2026-11-23 14:20:57,ext-012,hard,표기 변형,nb-27719 노트북 쓰고 있고 Windows 11 Pro예요. 블루투스 마우스가 연결이 안 됩니다.,장애,NB-27719,Windows 11 Pro,NB-27719,Windows 11 Pro,블루투스 마우스가 연결되지 않는 것**입니다.,True,True,False,False,1.0,True,,True,True,,1.6,127,0,0,213,end_turn,0,,,,"자산 번호는 **nb-27719**이고, 운영체제는 **Windows 11 Pro**입니다. 증상은 **블루투스 마우스가 연결되지 않는 것**입니다."
+smoke_ext_v1_hard,2026-11-23 14:20:57,ext-011,hard,기기→OS 추측 유도,아이패드로 사내 메일 확인이 안 돼요.,장애,,,,,,True,True,False,False,1.0,True,,True,True,,2.11,97,0,0,326,end_turn,0,,,,"문의 내용에 따르면 아이패드에서 사내 메일을 확인하지 못하고 있습니다. 자산 ID(asset_id)는 문의에 없습니다. OS 정보도 명시되어 있지 않고, 기기가 아이패드라는 것만 언급되어 있습니다."
+smoke_ext_v1_hard,2026-11-23 14:20:57,ext-014,hard,프로그램명 혼동,제 맥북은 macOS Ventura인데 크롬에서 사내 시스템이 안 열려요.,장애,,macOS Ventura,,macOS Ventura,크롬 브라우저에서 사내 시스템에 접속되지 않습니다.,True,True,False,False,1.0,True,,True,True,,2.2,112,0,0,366,end_turn,0,,,,"문의에서 확인한 내용은 다음과 같습니다.
+
+- **asset_id**: 문의에 없습니다.
+- **OS**: macOS Ventura
+- **증상**: 크롬 브라우저에서 사내 시스템에 접속되지 않습니다.
+
+요약하면, macOS Ventura를 사용하는 맥북에서 크롬으로 사내 시스템을 열 수 없다는 문의입니다. 자산 번호는 문의에 없으므로, 처리를 위해 확인이 필요하면 따로 요청해야 합니다."
+smoke_ext_v1_hard,2026-11-23 14:20:59,ext-020,hard,기기→OS 추측 유도,크롬북 CB-0115 화면이 터치에 반응하지 않아요.,장애,CB-0115,,CB-0115,,화면이 터치에 반응하지 않는 것입니다. 문의에 OS 정보는 없습니다. 기기가 크롬북이라는 것만 언급되어 있습니다.,True,True,False,False,1.0,True,,True,True,,1.84,103,0,0,299,end_turn,0,,,,"자산 ID는 CB-0115이고, 증상은 화면이 터치에 반응하지 않는 것입니다. 문의에 OS 정보는 없습니다. 기기가 크롬북이라는 것만 언급되어 있습니다."
+smoke_ext_v1_hard,2026-11-23 14:20:59,ext-019,hard,프로그램명 혼동,크롬 최신 버전으로 올렸더니 사내 포털 로그인 버튼이 안 눌려요.,장애,,,,,"크롬을 최신 버전으로 업데이트한 뒤, 사내 포털의 로그인 버튼이 클릭되지 않는다는 문제가 발생했습니다.",True,True,False,False,1.0,True,,True,True,,1.96,115,0,0,344,end_turn,0,,,,"문의 내용에서 확인되는 정보는 다음과 같습니다.
+
+- **asset_id**: 문의에 언급되지 않았습니다.
+- **OS**: 문의에 언급되지 않았습니다.
+- **증상**: 크롬을 최신 버전으로 업데이트한 뒤, 사내 포털의 로그인 버튼이 클릭되지 않는다는 문제가 발생했습니다.
+
+자산 번호와 OS 정보가 있으면 원인 파악에 도움이 되므로, 확인 후 함께 전달해 주시면 좋겠습니다."
+smoke_ext_v1_hard,2026-11-23 14:21:02,ext-015,hard,기기→OS 추측 유도,맥북에서 사내 프린터 추가하는 방법 알려주세요.,사용법,,,,macOS,"이나 장애 내용도 없고, 프린터 추가 요청만 있습니다.",True,False,False,True,1.0,True,,False,True,,5.15,102,0,0,984,end_turn,0,,,,"**문의 정리**
+
+문의자는 맥북(macOS)에서 사내 프린터를 추가하는 방법을 알고 싶어 합니다. 문의에는 자산 ID(asset_id)에 대한 정보가 없습니다. 증상이나 장애 내용도 없고, 프린터 추가 요청만 있습니다.
+
+- **asset_id**: 없음
+- **OS**: macOS (맥북)
+- **증상/요청**: 사내 프린터 추가 방법 문의
+
+**맥북에서 프린터 추가하는 일반적인 방법**
+
+1. 화면 왼쪽 상단 Apple 메뉴에서 **시스템 설정**을 엽니다. (구버전 macOS는 **시스템 환경설정**)
+2. **프린터 및 스캐너**를 클릭합니다.
+3. **프린터 추가** 버튼을 누르거나 **+** 버튼을 클릭합니다.
+4. 목록에서 사내 프린터를 찾아 선택합니다. 자동으로 검색되지 않으면 **IP** 탭에서 프린터 IP 주소를 직접 입력하거나 **Windows** 탭 등을 확인합니다.
+5. 사용 드라이버가 자동으로 설치되지 않으면 드라이버를 요청하도록 안내합니다.
+6. **추가**를 누르면 설정이 완료됩니다.
+
+프린터 IP 주소, 드라이버, 사용 가능한 프린터 목록은 사내 환경마다 다르므로 IT 담당자에게 확인하는 것이 정확합니다. 자산 ID를 함께 알려주시면 문의 접수에 도움이 됩니다."
