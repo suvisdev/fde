@@ -217,8 +217,11 @@ def _add_usage(total: dict, u) -> None:
 
 def call(system: str, user: str, *, schema: dict | None = None, effort: str | None = "low",
          tools: list[dict] | None = None, tool_runner: tuple[str, str] | None = None,
-         final_tools: list[str] | None = None, max_turns: int | None = None, timeout: float = 600) -> Result:
-    """한 번의 모델 호출 (도구가 있으면 도구 루프까지). 인자·반환은 call_headless와 같다."""
+         final_tools: list[str] | None = None, max_turns: int | None = None, timeout: float = 600,
+         model: str | None = None, on_text=None) -> Result:
+    """한 번의 모델 호출 (도구가 있으면 도구 루프까지). 인자·반환은 call_headless와 같다.
+    model: 기본은 Haiku 5.5. 다른 모델은 사용자가 명시적으로 허락한 곳에서만 넘긴다 (CLAUDE.md). 그때 cost_usd는 0 (Haiku 단가라 맞지 않음).
+    on_text: 주면 스트리밍으로 받아 글자 조각이 올 때마다 on_text(조각)을 부른다 (반환은 같음)."""
     if os.environ.get("CLAUDE_BACKEND") == "headless":
         return call_headless(system, user, schema=schema, effort=effort, tools=tools, tool_runner=tool_runner,
                              final_tools=final_tools, max_turns=max_turns, timeout=timeout)
@@ -227,7 +230,7 @@ def call(system: str, user: str, *, schema: dict | None = None, effort: str | No
 
     res = Result()
     t0 = time.time()
-    kw = {"model": MODEL, "max_tokens": MAX_TOKENS, "system": system}
+    kw = {"model": model or MODEL, "max_tokens": MAX_TOKENS, "system": system}
     oc = {}
     if effort:
         oc["effort"] = effort
@@ -244,7 +247,13 @@ def call(system: str, user: str, *, schema: dict | None = None, effort: str | No
     client = _client().with_options(timeout=timeout)
     try:
         for _ in range(max_turns or 20):
-            msg = client.messages.create(messages=messages, **kw)
+            if on_text:
+                with client.messages.stream(messages=messages, **kw) as s:
+                    for piece in s.text_stream:
+                        on_text(piece)
+                    msg = s.get_final_message()
+            else:
+                msg = client.messages.create(messages=messages, **kw)
             res.num_turns += 1
             _add_usage(res.usage, msg.usage)
             res.stop_reason = msg.stop_reason or ""
@@ -282,7 +291,7 @@ def call(system: str, user: str, *, schema: dict | None = None, effort: str | No
         res.error = f"{type(e).__name__}: {getattr(e, 'message', e)}"[:800]
         res.stop_reason = "error"
     res.latency = round(time.time() - t0, 3)
-    res.cost_usd = round(sum(res.usage[k] * PRICE[k] for k in PRICE) / 1e6, 6)
+    res.cost_usd = round(sum(res.usage[k] * PRICE[k] for k in PRICE) / 1e6, 6) if (model or MODEL) == MODEL else 0.0
     if res.stop_reason == "tool_use":
         res.stop_reason = "end_turn"
     if schema is not None and res.error is None:

@@ -69,3 +69,12 @@ bug_triage/frontend/study/
 # ---- 발표자료·대본 (올리지 않음) ----
 *발표자료*
 *발표대본*
+
+rag/mine/slides_week2/print.html
+
+# 챗봇 MVP 서버 로그
+rag/chatbot/mvp/server.log
+
+# 챗봇 발표 원본·서버 로그 (12-04)
+rag/chatbot/slides/
+rag/chatbot/app/server.log

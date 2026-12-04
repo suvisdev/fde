@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>약관 챗봇 MVP</title>
+<style>
+  :root { --bg:#f6f5f1; --card:#fff; --ink:#1f2328; --sub:#6b7280; --line:#e3e1da; --me:#1f4e79; --ok:#1a7f4b; --no:#b4541a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  .wrap { max-width:820px; margin:0 auto; padding:16px 16px 120px; }
+  header { display:flex; align-items:baseline; gap:12px; padding:8px 0 16px; }
+  h1 { font-size:18px; margin:0; }
+  header span { color:var(--sub); font-size:13px; }
+  header button { margin-left:auto; border:1px solid var(--line); background:var(--card); border-radius:8px; padding:6px 12px; cursor:pointer; font:inherit; font-size:13px; }
+  .q { margin:18px 0 8px auto; max-width:80%; width:fit-content; background:var(--me); color:#fff; padding:10px 14px; border-radius:14px 14px 4px 14px; white-space:pre-wrap; }
+  .a { background:var(--card); border:1px solid var(--line); border-radius:4px 14px 14px 14px; padding:14px 16px; }
+  .tag { display:inline-block; font-size:12px; font-weight:600; padding:1px 8px; border-radius:99px; margin-bottom:6px; }
+  .tag.ok { color:var(--ok); background:#e7f5ed; } .tag.no { color:var(--no); background:#fbeee4; }
+  .ans { white-space:pre-wrap; }
+  .meta { color:var(--sub); font-size:12.5px; margin-top:10px; font-variant-numeric:tabular-nums; }
+  details { margin-top:8px; border-top:1px solid var(--line); padding-top:8px; }
+  summary { cursor:pointer; font-size:13px; color:var(--sub); }
+  .ev { margin:8px 0; padding:8px 10px; border-left:3px solid var(--line); font-size:13px; background:#fbfaf7; }
+  .ev.used { border-left-color:var(--ok); }
+  .ev b { display:block; font-size:12.5px; margin-bottom:2px; }
+  .ev p { margin:0; color:#3b4046; white-space:pre-wrap; }
+  .steps { font-size:12.5px; color:#3b4046; white-space:pre-wrap; margin:6px 0 0; }
+  .wait { color:var(--sub); font-size:14px; padding:10px 2px; }
+  form { position:fixed; left:0; right:0; bottom:0; background:var(--bg); border-top:1px solid var(--line); padding:12px 16px; }
+  form div { max-width:820px; margin:0 auto; display:flex; gap:8px; }
+  textarea { flex:1; resize:none; height:52px; padding:12px; border:1px solid var(--line); border-radius:10px; font:inherit; background:var(--card); color:var(--ink); }
+  form button { border:0; background:var(--me); color:#fff; border-radius:10px; padding:0 20px; font:inherit; font-weight:600; cursor:pointer; }
+  form button:disabled { opacity:.5; cursor:default; }
+  .hint { color:var(--sub); font-size:13.5px; margin-top:24px; }
+  .hint button { display:block; margin:6px 0; text-align:left; border:1px solid var(--line); background:var(--card); border-radius:8px; padding:8px 12px; font:inherit; font-size:13.5px; cursor:pointer; color:var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>약관 챗봇 MVP</h1><span>치아보험 약관에서 근거를 찾아 답합니다</span><button id="reset">새 대화</button></header>
+  <div id="log"></div>
+  <div class="hint" id="hint">이렇게 물어보세요
+    <button>보철 특약이 보험료를 못 내서 해지됐는데 다시 살릴 수 있나요?</button>
+    <button>가입한 지 반년 됐는데 크라운 씌우면 얼마 나와요?</button>
+    <button>스케일링은 일 년에 몇 번까지 보험금 받을 수 있어요?</button>
+  </div>
+</div>
+<form id="f"><div><textarea id="m" placeholder="질문을 입력하세요 (Enter로 보내기, Shift+Enter로 줄바꿈)"></textarea><button id="send">보내기</button></div></form>
+<script>
+let sid = null;
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+async function ask(q) {
+  $("hint").style.display = "none";
+  $("log").append(el("div", "q", q));
+  const wait = el("div", "wait", "약관을 찾는 중…");
+  $("log").append(wait);
+  $("send").disabled = true;
+  wait.scrollIntoView({behavior: "smooth", block: "end"});
+  try {
+    const res = await fetch("/api/chat/stream", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({session_id: sid, message: q})});
+    if (!res.ok) throw new Error((await res.json()).detail || res.status);
+    const reader = res.body.getReader(), dec = new TextDecoder();
+    let buf = "", live = null, t0 = performance.now(), first = null;
+    while (true) {
+      const {value, done} = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, {stream: true});
+      let k;
+      while ((k = buf.indexOf("\n")) >= 0) {
+        const m = JSON.parse(buf.slice(0, k)); buf = buf.slice(k + 1);
+        if (m.t === "status") { if (!live) wait.textContent = m.text; }
+        else if (m.t === "delta") {
+          if (!live) { live = el("div", "a"); live.append(el("div", "ans", "")); wait.replaceWith(live); first = (performance.now() - t0) / 1000; }
+          live.firstChild.textContent += m.text;
+          live.scrollIntoView({block: "end"});
+        }
+        else if (m.t === "done") { sid = m.result.session_id; const box = render(m.result, first); (live || wait).replaceWith(box); }
+        else if (m.t === "error") throw new Error(m.text);
+      }
+    }
+  } catch (e) {
+    wait.textContent = "오류: " + e.message;
+  }
+  $("send").disabled = false;
+  $("m").focus();
+}
+
+function render(o, first) {
+  const box = el("div", "a");
+  box.append(el("span", "tag " + (o.found ? "ok" : "no"), o.found ? "약관 근거 있음" : "약관에서 찾지 못함"));
+  box.append(el("div", "ans", o.answer));
+  const total = Object.values(o.times).reduce((a, b) => a + b, 0);
+  box.append(el("div", "meta", (first != null ? `첫 글자 ${first.toFixed(1)}초 · ` : "") + `전체 ${total.toFixed(1)}초  (` + Object.entries(o.times).map(([k, v]) => `${k} ${v.toFixed(1)}`).join(" · ") + ")"));
+  const d = el("details");
+  d.append(el("summary", null, `근거 ${o.evidence.length}장과 찾은 과정 보기 (답에 쓴 근거: ${o.used.join(", ") || "없음"})`));
+  const steps = [];
+  if (o.search_question) steps.push("검색에 넣은 질문: " + o.search_question);
+  d.append(el("div", "steps", steps.concat(o.steps).join("\n")));
+  for (const c of o.evidence) {
+    const ev = el("div", "ev" + (o.used.includes(c.n) ? " used" : ""));
+    ev.append(el("b", null, `근거 ${c.n} · [${c.section}] ${c.title} (p.${c.page})`));
+    ev.append(el("p", null, c.text));
+    d.append(ev);
+  }
+  box.append(d);
+  return box;
+}
+
+$("f").addEventListener("submit", e => { e.preventDefault(); const q = $("m").value.trim(); if (q && !$("send").disabled) { $("m").value = ""; ask(q); } });
+$("m").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("f").requestSubmit(); } });
+$("reset").addEventListener("click", () => { sid = null; $("log").textContent = ""; $("hint").style.display = ""; });
+for (const b of document.querySelectorAll("#hint button")) b.addEventListener("click", () => ask(b.textContent));
+</script>
+</body>
+</html>
